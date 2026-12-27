@@ -1,13 +1,13 @@
 import { I18N } from '~/config';
 
-export const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat(I18N?.language, {
+export const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat(I18N.language, {
   year: 'numeric',
   month: 'short',
   day: 'numeric',
   timeZone: 'UTC',
 });
 
-export const getFormattedDate = (date: Date): string => (date ? formatter.format(date) : '');
+export const getFormattedDate = (date: Date): string => formatter.format(date);
 
 export const trim = (str = '', ch?: string) => {
   let start = 0,
@@ -25,28 +25,17 @@ export const toUiAmount = (amount: number) => {
 
   if (amount >= 1000000000) {
     const formattedNumber = (amount / 1000000000).toFixed(1);
-    if (Number(formattedNumber) === parseInt(formattedNumber)) {
-      value = parseInt(formattedNumber) + 'B';
-    } else {
-      value = formattedNumber + 'B';
-    }
+    if (Number(formattedNumber) === parseInt(formattedNumber, 10)) value = parseInt(formattedNumber, 10) + 'B';
+    else value = formattedNumber + 'B';
   } else if (amount >= 1000000) {
     const formattedNumber = (amount / 1000000).toFixed(1);
-    if (Number(formattedNumber) === parseInt(formattedNumber)) {
-      value = parseInt(formattedNumber) + 'M';
-    } else {
-      value = formattedNumber + 'M';
-    }
+    if (Number(formattedNumber) === parseInt(formattedNumber, 10)) value = parseInt(formattedNumber, 10) + 'M';
+    else value = formattedNumber + 'M';
   } else if (amount >= 1000) {
     const formattedNumber = (amount / 1000).toFixed(1);
-    if (Number(formattedNumber) === parseInt(formattedNumber)) {
-      value = parseInt(formattedNumber) + 'K';
-    } else {
-      value = formattedNumber + 'K';
-    }
-  } else {
-    value = Number(amount).toFixed(0);
-  }
+    if (Number(formattedNumber) === parseInt(formattedNumber, 10)) value = parseInt(formattedNumber, 10) + 'K';
+    else value = formattedNumber + 'K';
+  } else value = Number(amount).toFixed(0);
 
   return value;
 };

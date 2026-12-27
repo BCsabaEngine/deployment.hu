@@ -75,36 +75,36 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
   }));
 
   return {
-    id: id,
-    slug: slug,
+    id,
+    slug,
     permalink: await generatePermalink({ id, slug, publishDate, category: category?.slug }),
 
-    publishDate: publishDate,
-    updateDate: updateDate,
+    publishDate,
+    updateDate,
 
-    title: title,
-    subtitle: subtitle,
-    excerpt: excerpt,
-    image: image,
+    title,
+    subtitle,
+    excerpt,
+    image,
 
-    category: category,
-    tags: tags,
-    author: author,
+    category,
+    tags,
+    author,
 
-    draft: draft,
+    draft,
 
     metadata,
 
-    Content: Content,
+    Content,
     // or 'content' in case you consume from API
 
-    readingTime: remarkPluginFrontmatter?.readingTime,
+    readingTime: remarkPluginFrontmatter.readingTime,
   };
 };
 
 const load = async function (): Promise<Array<Post>> {
   const posts = await getCollection('post');
-  const normalizedPosts = posts.map(async (post) => await getNormalizedPost(post));
+  const normalizedPosts = posts.map(async (post) => getNormalizedPost(post));
 
   const results = (await Promise.all(normalizedPosts))
     .sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf())
@@ -113,7 +113,7 @@ const load = async function (): Promise<Array<Post>> {
   return results;
 };
 
-let _posts: Array<Post>;
+let _posts: Array<Post> | undefined;
 
 /** */
 export const isBlogEnabled = APP_BLOG.isEnabled;
@@ -128,16 +128,10 @@ export const blogPostRobots = APP_BLOG.post.robots;
 export const blogCategoryRobots = APP_BLOG.category.robots;
 export const blogTagRobots = APP_BLOG.tag.robots;
 
-export const blogPostsPerPage = APP_BLOG?.postsPerPage;
+export const blogPostsPerPage = APP_BLOG.postsPerPage;
 
 /** */
-export const fetchPosts = async (): Promise<Array<Post>> => {
-  if (!_posts) {
-    _posts = await load();
-  }
-
-  return _posts;
-};
+export const fetchPosts = async (): Promise<Array<Post>> => (_posts ??= await load());
 
 /** */
 export const findPostsBySlugs = async (slugs: Array<string>): Promise<Array<Post>> => {
@@ -168,12 +162,8 @@ export const findPostsByIds = async (ids: Array<string>): Promise<Array<Post>> =
 };
 
 /** */
-export const findLatestPosts = async ({ count }: { count?: number }): Promise<Array<Post>> => {
-  const _count = count || 4;
-  const posts = await fetchPosts();
-
-  return posts ? posts.slice(0, _count) : [];
-};
+export const findLatestPosts = async ({ count = 4 }: { count?: number }): Promise<Array<Post>> =>
+  (await fetchPosts()).slice(0, count);
 
 /** */
 export const getStaticPathsBlogList = async ({ paginate }: { paginate: PaginateFunction }) => {
@@ -201,15 +191,13 @@ export const getStaticPathsBlogCategory = async ({ paginate }: { paginate: Pagin
 
   const posts = await fetchPosts();
   const categories: Record<string, Taxonomy> = {};
-  posts.map((post) => {
-    if (post.category?.slug) {
-      categories[post.category.slug] = post.category;
-    }
+  posts.forEach((post) => {
+    if (post.category?.slug) categories[post.category.slug] = post.category;
   });
 
   return Array.from(Object.keys(categories)).flatMap((categorySlug) =>
     paginate(
-      posts.filter((post) => post.category?.slug && categorySlug === post.category?.slug),
+      posts.filter((post) => categorySlug === post.category?.slug),
       {
         params: { category: categorySlug, blog: CATEGORY_BASE || undefined },
         pageSize: blogPostsPerPage,
@@ -225,21 +213,19 @@ export const getStaticPathsBlogTag = async ({ paginate }: { paginate: PaginateFu
 
   const posts = await fetchPosts();
   const tags: Record<string, Taxonomy> = {};
-  posts.map((post) => {
-    if (Array.isArray(post.tags)) {
-      post.tags.map((tag) => {
-        tags[tag.slug] = tag;
-      });
-    }
-  });
+  posts.forEach((post) =>
+    post.tags?.forEach((tag) => {
+      tags[tag.slug] = tag;
+    })
+  );
 
-  return Array.from(Object.keys(tags)).flatMap((tagSlug) =>
+  return Object.entries(tags).flatMap(([tagSlug, tag]) =>
     paginate(
       posts.filter((post) => Array.isArray(post.tags) && post.tags.find((elem) => elem.slug === tagSlug)),
       {
         params: { tag: tagSlug, blog: TAG_BASE || undefined },
         pageSize: blogPostsPerPage,
-        props: { tag: tags[tagSlug] },
+        props: { tag },
       }
     )
   );
@@ -254,15 +240,12 @@ export async function getRelatedPosts(originalPost: Post, maxResults: number = 4
     if (iteratedPost.slug === originalPost.slug) return acc;
 
     let score = 0;
-    if (iteratedPost.category && originalPost.category && iteratedPost.category.slug === originalPost.category.slug) {
+    if (iteratedPost.category && originalPost.category && iteratedPost.category.slug === originalPost.category.slug)
       score += 5;
-    }
 
     if (iteratedPost.tags) {
       iteratedPost.tags.forEach((tag) => {
-        if (originalTagsSet.has(tag.slug)) {
-          score += 1;
-        }
+        if (originalTagsSet.has(tag.slug)) score += 1;
       });
     }
 
@@ -272,12 +255,5 @@ export async function getRelatedPosts(originalPost: Post, maxResults: number = 4
 
   postsWithScores.sort((a, b) => b.score - a.score);
 
-  const selectedPosts: Post[] = [];
-  let i = 0;
-  while (selectedPosts.length < maxResults && i < postsWithScores.length) {
-    selectedPosts.push(postsWithScores[i].post);
-    i++;
-  }
-
-  return selectedPosts;
+  return postsWithScores.slice(0, maxResults).map(({ post }) => post);
 }

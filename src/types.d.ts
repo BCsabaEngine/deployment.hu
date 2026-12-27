@@ -1,5 +1,6 @@
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
-import type { HTMLAttributes, ImageMetadata } from 'astro/types';
+import type { ImageMetadata } from 'astro';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Post {
   /** Unique ID identifying the post. */
@@ -130,11 +131,11 @@ export interface Testimonial {
   testimonial?: string;
   name?: string;
   job?: string;
-  image?: string | unknown;
+  image?: unknown;
 }
 
 export interface Input {
-  type: HTMLInputTypeAttribute | 'select';
+  type: NonNullable<HTMLAttributes<'input'>['type']> | 'select';
   name: string;
   label?: string;
   autocomplete?: string;
@@ -201,7 +202,7 @@ export interface Testimonials extends Omit<Headline, 'classes'>, Widget {
 }
 
 export interface Features extends Omit<Headline, 'classes'>, Widget {
-  image?: string | unknown;
+  image?: unknown;
   items?: Array<Item>;
   columns?: number;
   defaultIcon?: string;
@@ -219,7 +220,7 @@ export interface Steps extends Omit<Headline, 'classes'>, Widget {
 export interface Content extends Omit<Headline, 'classes'>, Widget {
   content?: string;
   content2?: string;
-  image?: string | unknown;
+  image?: unknown;
   items?: Array<Item>;
   columns?: number;
   isReversed?: boolean;

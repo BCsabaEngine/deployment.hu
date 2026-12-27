@@ -16,7 +16,7 @@ export const GET = async () => {
 
   const rss = await getRssString({
     title: `${SITE.name} blog`,
-    description: METADATA?.description || '',
+    description: METADATA.description || '',
     site: import.meta.env.SITE,
 
     items: posts.map((post) => ({

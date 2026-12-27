@@ -52,11 +52,11 @@ export const adaptOpenGraphImages = async (
   openGraph: MetaDataOpenGraph = {},
   astroSite: URL | undefined = new URL('')
 ): Promise<MetaDataOpenGraph> => {
-  if (!openGraph?.images?.length) return openGraph;
+  if (!openGraph.images?.length) return openGraph;
 
   const adaptedImages = await Promise.all(
     openGraph.images.map(async (image) => {
-      if (!image?.url) return { url: '' };
+      if (!image.url) return { url: '' };
 
       const resolved = await findImage(image.url);
       if (!resolved) return { url: '' };

@@ -8,15 +8,15 @@ deployment.hu presents services, background, and a blog for prospective clients 
 
 ## Development
 
-Requires Node.js ≥ 24.
+Requires [Bun](https://bun.com) 1.5 (`.bun-version`).
 
 ```bash
-npm install
-npm run dev        # start local dev server (http://localhost:4321)
-npm run build       # build for production (static output in dist/)
-npm run preview     # preview the production build
-npm run check       # astro check + eslint + prettier --check (also run by CI on pull requests)
-npm run fix         # eslint --fix + prettier --write
+bun install
+bun run dev       # start local dev server (http://localhost:4321)
+bun run build     # build for production (static output in dist/)
+bun run preview   # preview the production build
+bun run check     # type check + lint + format check (CI runs this and the build on pull requests)
+bun run fix       # lint fix + format
 ```
 
 ## Structure
@@ -28,6 +28,11 @@ npm run fix         # eslint --fix + prettier --write
 - `public/` — `robots.txt`, `_headers`, `llms.txt`
 
 All user-facing copy is Hungarian.
+
+## Not finished yet
+
+- The contact form (`ContactForm.astro`) has no backend: submitting it sends nothing.
+- The blog posts in `src/data/post/` still have `TODO` placeholders for their lead and body.
 
 ## License
 

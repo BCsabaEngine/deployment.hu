@@ -7,31 +7,16 @@ export const readingTimeRemarkPlugin: RemarkPlugin = () => {
     const textOnPage = toString(tree);
     const readingTime = Math.ceil(getReadingTime(textOnPage).minutes);
 
-    if (typeof file?.data?.astro?.frontmatter !== 'undefined') {
-      file.data.astro.frontmatter.readingTime = readingTime;
-    }
+    if (file.data.astro?.frontmatter) file.data.astro.frontmatter.readingTime = readingTime;
   };
 };
 
 export const responsiveTablesRehypePlugin: RehypePlugin = () => {
   return function (tree) {
-    if (!tree.children) return;
-
-    for (let i = 0; i < tree.children.length; i++) {
-      const child = tree.children[i];
-
-      if (child.type === 'element' && child.tagName === 'table') {
-        tree.children[i] = {
-          type: 'element',
-          tagName: 'div',
-          properties: {
-            style: 'overflow:auto',
-          },
-          children: [child],
-        };
-
-        i++;
-      }
-    }
+    tree.children = tree.children.map((child) =>
+      child.type === 'element' && child.tagName === 'table'
+        ? { type: 'element', tagName: 'div', properties: { style: 'overflow:auto' }, children: [child] }
+        : child
+    );
   };
 };

@@ -1,0 +1,5 @@
+// What `bun run typecheck` checks: the tsconfig plus `.astro` files. Separate, because `bun lint` cannot run content mappers.
+{
+  "extends": "./tsconfig.json",
+  "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }]
+}

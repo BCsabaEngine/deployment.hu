@@ -65,17 +65,14 @@ if (resolved && typeof resolved === 'object' && 'width' in resolved && 'height' 
   if (!w && !h) {
     w = srcW;
     h = srcH;
-  } else if (w && !h) {
-    h = Math.round((w * srcH) / srcW);
-  } else if (h && !w) {
-    w = Math.round((h * srcW) / srcH);
-  }
+  } else if (w && !h) h = Math.round((w * srcH) / srcW);
+  else if (h && !w) w = Math.round((h * srcW) / srcH);
 }
 
 const aspectRatio = w && h ? w / h : undefined;
 
 // --- Layout → inline style mapping -----------------------------------------
-const px = (v?: number) => (v == null ? undefined : `${v}px`);
+const px = (v?: number) => (v === undefined ? undefined : `${v}px`);
 const declarations: Array<[string, string | undefined]> = [
   ['object-fit', 'cover'],
   ['object-position', 'center'],

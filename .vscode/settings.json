@@ -1,11 +1,5 @@
 {
-  "css.customData": ["./vscode.tailwind.json"],
-  "eslint.validate": ["javascript", "javascriptreact", "astro", "typescript", "typescriptreact"],
-  "files.associations": {
-    "*.mdx": "markdown"
-  },
   "[astro]": {
     "editor.defaultFormatter": "astro-build.astro-vscode"
-  },
-  "eslint.useFlatConfig": true
+  }
 }

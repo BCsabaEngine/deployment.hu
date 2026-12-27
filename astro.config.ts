@@ -1,7 +1,5 @@
 import fs from 'node:fs';
 import os from 'node:os';
-import path from 'path';
-import { fileURLToPath } from 'url';
 
 import { defineConfig } from 'astro/config';
 
@@ -20,16 +18,14 @@ import { APP_BLOG, SITE } from './src/config';
 // Tag-listing pages are marked noindex via APP_BLOG.tag.robots in src/config.ts —
 // keep them out of the sitemap too, so search engines don't get mixed signals.
 // Mirrors the TAG_BASE/definitivePermalink logic in src/utils/permalinks.ts, which
-// can't be imported here directly since it resolves the `~` alias this config defines.
-const trimSlashes = (s: string) => s.replace(/^\/+|\/+$/g, '');
+// can't be imported here since the `~` alias isn't available while the config loads.
+const trimSlashes = (s: string) => s.replaceAll(/^\/+|\/+$/g, '');
 const tagBase =
   trimSlashes(APP_BLOG.tag.pathname)
     .split('/')
     .map((s) => slugify(s))
     .join('/') || 'tag';
 const tagBasePathname = `/${[trimSlashes(SITE.base ?? ''), tagBase].filter(Boolean).join('/')}`;
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Appends/updates the `Sitemap:` line in the built robots.txt once @astrojs/sitemap
 // has written sitemap-index.xml — Astro itself doesn't wire the two together.
@@ -100,11 +96,6 @@ export default defineConfig({
     appendSitemapToRobotsTxt(),
   ],
 
-  image: {
-    // Astro's default Sharp service handles local images. Remote images would need
-    // their hostname listed in `domains` (none are in use currently).
-  },
-
   markdown: {
     processor: unified({
       remarkPlugins: [readingTimeRemarkPlugin],
@@ -114,10 +105,5 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
-    resolve: {
-      alias: {
-        '~': path.resolve(__dirname, './src'),
-      },
-    },
   },
 });
