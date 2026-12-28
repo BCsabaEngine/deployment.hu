@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `bun run check` (typecheck + lint + format check) must pass before considering work done.
 
 - There is no test suite: `check` followed by `build` is exactly what `.github/workflows/pr.yaml` runs.
+- `.github/workflows/deploy.yaml` repeats those steps on every push to `main` and uploads the changed files of `dist/` over FTPS.
 - Don't add `package.json` scripts named `lint` or `astro`: `bun lint` would run the `lint` script instead of the linter, and an `astro` script calling `bun --bun astro` recurses forever.
 - Type checking uses `tsconfig.check.json` (content mapper for `.astro`); it is separate because `bun lint` cannot run content mappers. It reports only this project's files (`--no-follow-imports` with a file list), since `astro-seo`'s `.astro` sources don't type check.
 - `tsconfig.json` extends `astro/tsconfigs/strictest`; only `exactOptionalPropertyTypes` is off (third-party prop types don't pass it).
