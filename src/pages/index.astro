@@ -1,0 +1,102 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import HomeHero from '~/components/widgets/HomeHero.astro';
+import AboutStats from '~/components/widgets/AboutStats.astro';
+import ServiceCarousel from '~/components/widgets/ServiceCarousel.astro';
+import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
+import ContactCta from '~/components/widgets/ContactCta.astro';
+import OpenSourceNote from '~/components/ui/OpenSourceNote.astro';
+
+import { SOCIALS } from '~/config';
+import { getPermalink } from '~/utils/permalinks';
+
+const mediumUrl = SOCIALS.find(({ name }) => name === 'Medium')?.href;
+
+const metadata = {
+  title: 'deployment.hu – Tech-Lead bérlés, Platform-építés, AI megoldások',
+  ignoreTitleTemplate: true,
+  description:
+    'Tech-Lead bérlés, platform-építés és egyedi AI-megoldások – egy emberrel, aki a döntéstől a prod-ig végig veled marad.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HomeHero
+    heading="Balázs Csaba – szabadúszó termékfejlesztő"
+    ghost="SZABADÚSZÓ"
+    words={['TERMÉK', 'FEJLESZTŐ']}
+    subtitle="Tech-Lead bérlés, platform-építés és egyedi, saját tulajdonú AI-megoldások – Balázs Csaba szabadúszó termékfejlesztő oldala."
+    image={{ src: '~/assets/images/portre-cutout.png', alt: 'Balázs Csaba, szabadúszó termékfejlesztő portréja' }}
+    action={{ variant: 'primary', text: 'Foglalj időpontot', href: getPermalink('/kapcsolat') }}
+  />
+
+  <AboutStats
+    tagline="Rólam"
+    title="Prod-ra juttatjuk az alkalmazásodat!"
+    callToAction={{ text: 'Ismerd meg a teljes utat', href: getPermalink('/rolam') }}
+    stats={[
+      { value: 20, suffix: '+', label: 'év szakmai tapasztalat' },
+      { value: 15, label: 'év ERP-cég élén' },
+      { value: 5, label: 'év a bankszektorban' },
+    ]}
+  >
+    <p>
+      Balázs Csaba vagyok, szabadúszó termékfejlesztő – a Ferihegy 1-es kezdetektől egy hazai ERP-cég alapításán át a
+      bankszektor legszigorúbb éveiig. 2026 óta azokat a cégeket segítem, akik komolyan gondolják a tech-lead munkát és
+      az AI-bevezetést.
+    </p>
+  </AboutStats>
+
+  <ServiceCarousel
+    title="Amiben segíteni tudok"
+    items={[
+      {
+        tag: 'Szakmai szerepkör',
+        title: 'Mi az a tech lead?',
+        description:
+          'Szakmai irányító, karmester, aki a csapatot emberileg is vezeti – és garantálja, hogy a rendszer prod-ra is eljut.',
+        href: getPermalink('/tech-lead-berles'),
+        image: { src: '~/assets/images/tech-lead.jpg', alt: '' },
+      },
+      {
+        tag: 'Szakmai szerepkör',
+        title: 'Platform csapatra van szükséged?',
+        description: 'Közös alap, amitől minden csapat egyformán gyorsan halad.',
+        href: getPermalink('/platform-epites'),
+        image: { src: '~/assets/images/platform.jpg', alt: '' },
+      },
+      {
+        tag: 'AI szerepkör',
+        title: 'AI kerekasztal.',
+        description: 'Nem előadás, hanem kerekasztal – standup-os lazasággal, konkrét garanciával.',
+        href: getPermalink('/ai-kerekasztal'),
+        image: { src: '~/assets/images/ai-kerekasztal.jpg', alt: '' },
+      },
+      {
+        tag: 'AI szerepkör',
+        title: 'AI hibrid megoldás.',
+        lead: 'Eleged van a sablonos chat AI-okból?',
+        description: 'Bizalmas adat helyben, a többi hibrid felhőben.',
+        href: getPermalink('/ai-hibrid-megoldasok'),
+        image: { src: '~/assets/images/ai-hibrid.jpg', alt: '' },
+      },
+    ]}
+  />
+
+  <BlogLatestPosts title="Amiről mostanában írok" linkText="Összes bejegyzés megtekintése" count={3}>
+    <Fragment slot="information">
+      <OpenSourceNote short />
+      <br />
+      <a class="underline link-subtle" href={mediumUrl} target="_blank" rel="noopener noreferrer">
+        Nézd meg az írásaimat a medium.com-on
+      </a>
+    </Fragment>
+  </BlogLatestPosts>
+
+  <ContactCta
+    title="Elérhető vagyok új projektekre"
+    subtitle="Kérj egy 15–30 perces online találkozót – ismerjük meg egymást, mielőtt bármit is eldöntenénk."
+    button="Beszéljünk"
+  />
+</Layout>

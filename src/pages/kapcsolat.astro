@@ -1,0 +1,23 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ContactForm from '~/components/widgets/ContactForm.astro';
+import Notice from '~/components/ui/Notice.astro';
+import ContactDetails from '~/components/ui/ContactDetails.astro';
+
+const metadata = {
+  title: 'Kapcsolat',
+  description: 'Vedd fel velem a kapcsolatot egy 15–30 perces online egyeztetésre.',
+};
+---
+
+<Layout metadata={metadata}>
+  <ContactForm>
+    <Notice>
+      Fenntartom a jogot, hogy a folyamatban lévő és a lejárt szerződéseimből eredő titoktartási kötelezettségeimre
+      tekintettel – az érdeklődő cég és tevékenységi körének megismerését követően – a megkeresést vagy a
+      szerződéskötést indoklás nélkül visszautasítsam.
+    </Notice>
+
+    <ContactDetails class="mt-8" />
+  </ContactForm>
+</Layout>

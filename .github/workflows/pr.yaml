@@ -1,0 +1,35 @@
+name: PR pipeline
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Source Revision
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - name: Install Dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run Checks
+        run: bun run check
+
+      - name: Build
+        run: bun run build

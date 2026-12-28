@@ -1,0 +1,50 @@
+---
+import '~/assets/styles/fonts.css';
+import fontLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import fontLatinExt from '@fontsource-variable/inter-tight/files/inter-tight-latin-ext-wght-normal.woff2?url';
+---
+
+<link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
+
+<style is:inline>
+  :root {
+    --aw-font-sans: 'Inter Tight Variable';
+    --aw-font-serif: 'Inter Tight Variable';
+    --aw-font-heading: 'Inter Tight Variable';
+
+    --aw-color-primary: rgb(242 205 10);
+    --aw-color-on-primary: rgb(0 0 0);
+    --aw-color-band: rgb(0 0 0);
+
+    --aw-color-text-heading: rgb(10 10 10);
+    --aw-color-text-default: rgb(18 18 18);
+    --aw-color-text-muted: rgb(18 18 18 / 64%);
+    --aw-color-bg-page: rgb(250 245 238);
+
+    --aw-color-surface: rgb(255 255 255);
+    --aw-color-border: rgb(18 18 18 / 12%);
+    --aw-color-placeholder: rgb(229 223 214);
+    --aw-color-eyebrow: rgb(18 18 18);
+    --aw-color-link: rgb(10 10 10);
+
+    ::selection {
+      background-color: var(--aw-color-primary);
+      color: var(--aw-color-on-primary);
+    }
+  }
+
+  /* also used on the black bands, so they keep these values in light mode */
+  .dark {
+    --aw-color-text-heading: rgb(250 248 244);
+    --aw-color-text-default: rgb(236 233 227);
+    --aw-color-text-muted: rgb(236 233 227 / 64%);
+    --aw-color-bg-page: rgb(18 17 15);
+
+    --aw-color-surface: rgb(29 28 25);
+    --aw-color-border: rgb(255 255 255 / 14%);
+    --aw-color-placeholder: rgb(52 49 45);
+    --aw-color-eyebrow: rgb(242 205 10);
+    --aw-color-link: rgb(242 205 10);
+  }
+</style>

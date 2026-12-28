@@ -1,0 +1,8 @@
+dist
+node_modules
+.github
+.changeset
+.astro
+bun.lock
+README.md
+CLAUDE.md

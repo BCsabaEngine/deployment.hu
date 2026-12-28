@@ -1,0 +1,128 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from '~/components/Logo.astro';
+import ToggleTheme from '~/components/common/ToggleTheme.astro';
+import ToggleMenu from '~/components/common/ToggleMenu.astro';
+import Button from '~/components/ui/Button.astro';
+
+import { getHomePermalink } from '~/utils/permalinks';
+import { trimSlash, getAsset } from '~/utils/permalinks';
+import type { CallToAction } from '~/types';
+
+interface Link {
+  text?: string;
+  href?: string;
+  ariaLabel?: string;
+  icon?: string;
+}
+
+interface MenuLink extends Link {
+  links?: Array<MenuLink>;
+}
+
+export interface Props {
+  id?: string;
+  links?: Array<MenuLink>;
+  actions?: Array<CallToAction>;
+  isSticky?: boolean;
+  showToggleTheme?: boolean;
+  showRssFeed?: boolean;
+}
+
+const {
+  id = 'header',
+  links = [],
+  actions = [],
+  isSticky = false,
+  showToggleTheme = false,
+  showRssFeed = false,
+} = Astro.props;
+
+const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
+---
+
+<header
+  class:list={[{ sticky: isSticky, relative: !isSticky }, 'dark top-0 z-40 flex-none mx-auto w-full text-default']}
+  {...(isSticky ? { 'data-aw-sticky-header': true } : {})}
+  {...(id ? { id } : {})}
+>
+  <div class="absolute inset-0 bg-band"></div>
+  <div class="relative mx-auto w-full max-w-7xl py-3 px-4 md:px-6 lg:flex lg:items-center lg:justify-between lg:gap-4">
+    <div class="flex items-center justify-between">
+      <a class="flex items-center" href={getHomePermalink()}>
+        <Logo />
+      </a>
+      <div class="flex items-center lg:hidden">
+        <ToggleMenu />
+      </div>
+    </div>
+    <nav
+      class="items-center w-full lg:w-auto hidden lg:flex overflow-y-auto overflow-x-hidden lg:overflow-visible"
+      aria-label="Main navigation"
+    >
+      <ul class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-2xl lg:text-sm font-medium">
+        {links.map(({ text, href, links }) => (
+          <li class={links?.length ? 'dropdown' : ''}>
+            {links?.length ? (
+              <>
+                <button
+                  type="button"
+                  class="hover:text-link px-4 lg:px-2.5 xl:px-3 py-3 flex items-center whitespace-nowrap"
+                >
+                  {text}{' '}
+                  <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden lg:inline" />
+                </button>
+                <ul class="dropdown-menu rounded-2xl lg:absolute pl-4 lg:pl-0 lg:hidden font-medium lg:bg-surface lg:min-w-[200px] overflow-hidden">
+                  {links.map(({ text: text2, href: href2 }) => (
+                    <li>
+                      <a
+                        class:list={[
+                          'hover:text-link py-2 px-5 block whitespace-nowrap',
+                          { 'aw-link-active': href2 === currentPath },
+                        ]}
+                        href={href2}
+                      >
+                        {text2}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a
+                class:list={[
+                  'hover:text-link transition px-4 lg:px-2.5 xl:px-3 py-3 flex items-center whitespace-nowrap',
+                  { 'aw-link-active': href === currentPath },
+                ]}
+                href={href}
+              >
+                {text}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="hidden lg:flex items-center justify-between lg:justify-end fixed lg:static bottom-0 left-0 w-full lg:w-auto p-3 lg:p-0">
+      <div class="flex">
+        {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 lg:w-5 lg:h-5" />}
+        {showRssFeed && (
+          <a
+            class="text-muted hover:text-heading rounded-full p-2.5 inline-flex items-center"
+            aria-label="RSS Feed"
+            href={getAsset('/rss.xml')}
+          >
+            <Icon name="tabler:rss" class="w-5 h-5" />
+          </a>
+        )}
+      </div>
+      {actions.length > 0 && (
+        <span class="flex gap-2 lg:ml-3">
+          {actions.map((btnProps) => (
+            <Button {...btnProps} class="btn-sm" />
+          ))}
+        </span>
+      )}
+    </div>
+  </div>
+</header>

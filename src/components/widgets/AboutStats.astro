@@ -1,0 +1,43 @@
+---
+import Button from '~/components/ui/Button.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import type { CallToAction } from '~/types';
+import { REVEAL_ONCE } from '~/utils/classes';
+
+export interface Props {
+  tagline: string;
+  title: string;
+  callToAction: CallToAction;
+  stats: Array<{ value: number; suffix?: string; label: string }>;
+}
+
+const { tagline, title, callToAction, stats } = Astro.props;
+---
+
+<WidgetWrapper>
+  <div class="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-16">
+    <div class={REVEAL_ONCE}>
+      <p class="eyebrow mb-5">{tagline}</p>
+      <h2 class="font-heading text-3xl md:text-4xl font-medium leading-tight tracking-[-0.03em] text-heading">
+        {title}
+      </h2>
+      <Button variant="primary" class="mt-8" {...callToAction} />
+    </div>
+    <div class={REVEAL_ONCE}>
+      <div class="text-xl md:text-2xl font-light leading-relaxed text-muted">
+        <slot />
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4">
+        {stats.map(({ value, suffix, label }) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="mt-2 text-sm md:text-base text-heading">{label}</dt>
+            <dd class="text-5xl md:text-7xl font-light tracking-[-0.05em] text-heading">
+              {value}
+              {suffix && <span class="opacity-25">{suffix}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</WidgetWrapper>

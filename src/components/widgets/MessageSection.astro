@@ -1,0 +1,55 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import type { CallToAction } from '~/types';
+
+export interface Props {
+  srLabel: string;
+  title: string;
+  message: string;
+  description?: string;
+  actions?: CallToAction[];
+  linksTitle?: string;
+  links?: { text: string; href: string }[];
+}
+
+const { srLabel, title, message, description, actions = [], linksTitle, links = [] } = Astro.props;
+---
+
+<section class="dark bg-band text-default not-prose">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-24 text-center">
+    <h1 class="display leading-none text-8xl md:text-[14rem]">
+      <span class="sr-only">{srLabel}</span>
+      <span class="text-primary" aria-hidden="true">
+        {title}
+      </span>
+    </h1>
+    <p class="section-title mt-6">{message}</p>
+    {description && <p class="mt-4 text-xl text-muted">{description}</p>}
+    {actions.length > 0 && (
+      <div class="flex flex-col items-center justify-center gap-4 mt-8 sm:flex-row">
+        {actions.map((action) => (
+          <Button {...action} />
+        ))}
+      </div>
+    )}
+    {links.length > 0 && (
+      <div class="mt-14 md:mt-20">
+        {linksTitle && <p class="eyebrow mb-4">{linksTitle}</p>}
+        <ul class="grid gap-3 text-left sm:grid-cols-2">
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="card flex justify-between px-5 py-4 font-semibold text-heading transition hover:text-link motion-safe:hover:-translate-y-px"
+              >
+                {link.text}
+                <Icon name="tabler:arrow-up-right" class="size-5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>

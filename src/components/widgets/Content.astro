@@ -1,0 +1,100 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Image from '~/components/common/Image.astro';
+import type { Content as Props } from '~/types';
+import { REVEAL_ONCE } from '~/utils/classes';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  content = await Astro.slots.render('content'),
+  content2 = await Astro.slots.render('content2'),
+  callToAction,
+  items = [],
+  columns,
+  image = await Astro.slots.render('image'),
+  isReversed = false,
+  isAfterContent = false,
+  alignTop = false,
+
+  id,
+  isDark = false,
+  isTinted = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+
+const COLUMNS_CLASSES: Record<number, string> = {
+  2: 'sm:grid-cols-2',
+  3: 'lg:grid-cols-3 sm:grid-cols-2',
+  4: 'lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2',
+};
+const columnsClass = columns ? (COLUMNS_CLASSES[columns] ?? '') : '';
+---
+
+<WidgetWrapper
+  id={id}
+  isDark={isDark}
+  isTinted={isTinted}
+  containerClass={`${isAfterContent ? 'pt-0 md:pt-0 lg:pt-0' : ''} ${classes?.container ?? ''}`}
+  bg={bg}
+>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+
+  <div class={`md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:gap-16`}>
+    <div class:list={['md:basis-1/2', alignTop ? 'self-start' : 'self-center']}>
+      {content && <div class="mb-10 text-lg" set:html={content} />}
+
+      {callToAction && <Button variant="primary" class="mb-8" {...callToAction} />}
+
+      {items.length > 0 && (
+        <div class:list={['grid gap-6 md:gap-8', columnsClass]}>
+          {items.map(({ title: itemTitle, description, icon, callToAction }) => (
+            <div class={REVEAL_ONCE}>
+              <div class="flex gap-3">
+                <Icon
+                  name={icon || 'tabler:check'}
+                  class="size-7 shrink-0 rounded-full bg-primary text-on-primary p-1"
+                />
+                <div class="mt-0.5">
+                  {itemTitle && <h3 class="text-lg font-semibold leading-6 text-heading">{itemTitle}</h3>}
+                  {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']} set:html={description} />}
+                  {callToAction && (
+                    <div class:list={[{ 'mt-3': itemTitle || description }, 'text-lg']}>
+                      <Button variant="link" {...callToAction} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+    <div class="mt-10 md:mt-0 md:basis-1/2">
+      {image && (
+        <div class="relative m-auto max-w-4xl">
+          {typeof image === 'string' ? (
+            <Fragment set:html={image} />
+          ) : (
+            <Image
+              class="mx-auto w-full rounded-3xl img-placeholder"
+              width={500}
+              height={500}
+              widths={[400, 768]}
+              sizes="(max-width: 768px) 100vw, 600px"
+              layout="responsive"
+              format="webp"
+              {...image}
+            />
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+  {content2 && <div class="mt-8 md:mt-12 text-lg" set:html={content2} />}
+</WidgetWrapper>

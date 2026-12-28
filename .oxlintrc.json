@@ -1,0 +1,31 @@
+{
+  "options": { "typeAware": true, "reportUnusedDisableDirectives": "error" },
+  "categories": { "correctness": "error" },
+  "plugins": ["typescript"],
+  "env": { "builtin": true, "node": true },
+  "ignorePatterns": ["node_modules/", "dist/", ".astro/"],
+  "rules": {
+    "array-callback-return": "error",
+    "curly": ["error", "multi-or-nest"],
+    "eqeqeq": ["error", "smart"],
+    "no-else-return": "error",
+    "no-empty": "error",
+    "no-var": "error",
+    "object-shorthand": "error",
+    "prefer-const": "error",
+
+    "typescript/consistent-type-imports": ["error", { "disallowTypeAnnotations": false }],
+    "typescript/no-deprecated": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unused-vars": [
+      "error",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_", "caughtErrorsIgnorePattern": "^_" }
+    ]
+  },
+  "overrides": [
+    { "files": ["src/**/*.astro"], "env": { "browser": true } },
+    { "files": ["src/components/common/Analytics.astro"], "rules": { "no-var": "off" } }
+  ]
+}

@@ -1,0 +1,210 @@
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/typography";
+
+@variant dark (&:where(.dark, .dark *));
+
+@custom-variant intersect (&:not([no-intersect]));
+
+/* inline: utilities read the --aw-* value where they are used, so a nested `.dark` (black bands) switches them too */
+@theme inline {
+  --color-primary: var(--aw-color-primary);
+  --color-on-primary: var(--aw-color-on-primary);
+  --color-band: var(--aw-color-band);
+  --color-page: var(--aw-color-bg-page);
+  --color-default: var(--aw-color-text-default);
+  --color-muted: var(--aw-color-text-muted);
+  --color-heading: var(--aw-color-text-heading);
+  --color-surface: var(--aw-color-surface);
+  --color-border: var(--aw-color-border);
+  --color-placeholder: var(--aw-color-placeholder);
+  --color-eyebrow: var(--aw-color-eyebrow);
+  --color-link: var(--aw-color-link);
+}
+
+@theme {
+  --font-sans:
+    var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade: fadeInUp 1s both;
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+#header.scroll > div:first-child {
+  @apply bg-band/85 backdrop-blur-md;
+}
+
+#header .aw-link-active {
+  color: var(--aw-color-link);
+}
+
+/* mobile menu, below the `lg` breakpoint (see BasicScripts.astro) */
+#header.expanded nav {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 70px !important;
+  padding: 0 5px;
+}
+
+.dropdown:focus .dropdown-menu,
+.dropdown:focus-within .dropdown-menu,
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+[astro-icon].icon-light > * {
+  stroke-width: 1.2;
+}
+
+[astro-icon].icon-bold > * {
+  stroke-width: 2.4;
+}
+
+[data-aw-toggle-menu] path {
+  @apply transition;
+}
+[data-aw-toggle-menu].expanded g > path:first-child {
+  @apply -rotate-45 translate-y-[15px] translate-x-[-3px];
+}
+[data-aw-toggle-menu].expanded g > path:last-child {
+  @apply rotate-45 translate-y-[-8px] translate-x-[14px];
+}
+
+[data-aw-toggle-color-scheme] svg {
+  display: none;
+}
+:root[data-mode='auto'] [data-aw-toggle-color-scheme] .i-auto,
+:root[data-mode='light'] [data-aw-toggle-color-scheme] .i-light,
+:root[data-mode='dark'] [data-aw-toggle-color-scheme] .i-dark {
+  display: block;
+}
+
+.dd *:first-child {
+  margin-top: 0;
+}
+
+/* Named visual units: one definition, reused across widgets. Colors come from the semantic tokens in @theme. */
+
+/* giant uppercase headline; the size is set where it is used */
+@utility display {
+  @apply font-heading font-extrabold uppercase leading-[0.95] tracking-[-0.04em];
+}
+
+@utility section-title {
+  @apply font-heading text-4xl md:text-5xl font-bold leading-[1.05] tracking-[-0.04em] text-heading;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-transparent px-6 py-3 text-center font-medium leading-snug text-heading transition duration-200 cursor-pointer hover:border-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
+/* white pill + separate arrow dot, see Button.astro */
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-1 rounded-full font-medium leading-snug cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
+@utility btn-pill {
+  @apply grow rounded-full border border-black/10 bg-white px-6 py-3 text-center text-black;
+}
+
+@utility btn-sm {
+  @apply text-sm;
+
+  & .btn-pill {
+    @apply px-4 py-2;
+  }
+  & .arrow-dot {
+    @apply size-9;
+  }
+}
+
+@utility btn-secondary {
+  @apply btn;
+}
+
+@utility btn-tertiary {
+  @apply btn border-none text-muted hover:text-heading;
+}
+
+@utility arrow-dot {
+  @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary;
+}
+
+@utility field {
+  @apply py-3 px-4 block w-full rounded-2xl border border-border bg-page focus:outline-2 focus:outline-primary aria-[invalid=true]:border-2 aria-[invalid=true]:border-heading;
+}
+
+@utility card {
+  @apply rounded-3xl bg-surface;
+}
+
+@utility img-placeholder {
+  @apply bg-placeholder;
+}
+
+/* label followed by a ●——● line */
+@utility eyebrow {
+  @apply inline-flex items-center gap-3 font-semibold text-eyebrow;
+
+  &::after {
+    content: '';
+    width: 4rem;
+    height: 7px;
+    opacity: 0.35;
+    background:
+      radial-gradient(circle closest-side, currentColor 90%, transparent) left / 7px 7px no-repeat,
+      radial-gradient(circle closest-side, currentColor 90%, transparent) right / 7px 7px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  }
+}
+
+@utility card-title {
+  @apply text-xl sm:text-2xl font-semibold leading-tight tracking-tight mb-2 font-heading text-heading;
+}
+
+@utility card-link {
+  @apply inline-block hover:underline decoration-primary decoration-2 underline-offset-4;
+}
+
+@utility media-frame {
+  @apply rounded-3xl w-full;
+}
+
+@utility link-accent {
+  @apply font-semibold text-link underline decoration-primary decoration-2 underline-offset-4;
+}
+
+@utility link-subtle {
+  @apply hover:text-link hover:underline decoration-primary decoration-2 underline-offset-4 transition duration-150 ease-in-out;
+}
+
+@utility menu-bar {
+  @apply h-0.5 w-6 my-1 rounded-full bg-heading transition duration-200 opacity-80;
+}
+
+/* fades the cut-out portrait into the black band at the bottom and the sides */
+@utility portrait-fade {
+  mask-image:
+    linear-gradient(to bottom, black var(--fade-start, 85%), transparent),
+    linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  mask-composite: intersect;
+}
+
+@utility prose-site {
+  @apply prose lg:prose-xl dark:prose-invert prose-headings:font-heading prose-headings:tracking-tight prose-headings:font-bold prose-headings:text-heading prose-a:text-link prose-a:decoration-primary prose-a:decoration-2 prose-a:underline-offset-4;
+}

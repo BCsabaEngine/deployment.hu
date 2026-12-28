@@ -1,0 +1,36 @@
+---
+import { APP_BLOG } from '~/config';
+
+import PostPanel from '~/components/blog/PostPanel.astro';
+
+import { getBlogPermalink } from '~/utils/permalinks';
+import { findLatestPosts } from '~/utils/blog';
+import type { Widget } from '~/types';
+
+export interface Props extends Widget {
+  title?: string;
+  linkText?: string;
+  linkUrl?: string | URL;
+  information?: string;
+  count?: number;
+}
+
+const {
+  title = await Astro.slots.render('title'),
+  linkText = 'View all posts',
+  linkUrl = getBlogPermalink(),
+  information = await Astro.slots.render('information'),
+  count = 4,
+
+  id,
+  isTinted = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+
+const posts = APP_BLOG.isEnabled ? await findLatestPosts({ count }) : [];
+---
+
+{APP_BLOG.isEnabled && (
+  <PostPanel {...{ id, classes, bg, title, linkText, linkUrl, information }} isTinted={isTinted} posts={posts} />
+)}

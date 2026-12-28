@@ -1,0 +1,21 @@
+---
+import type { Headline as Props } from '~/types';
+import { twMerge } from 'tailwind-merge';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  classes = {},
+} = Astro.props;
+
+const { container: containerClass = '', title: titleClass = '', subtitle: subtitleClass = 'text-xl' } = classes;
+---
+
+{(title || subtitle || tagline) && (
+  <div class={twMerge('mb-8 md:mb-12 max-w-3xl', containerClass)}>
+    {tagline && <p class="eyebrow mb-4" set:html={tagline} />}
+    {title && <h2 class={twMerge('section-title', titleClass)} set:html={title} />}
+    {subtitle && <p class={twMerge('mt-4 text-muted', subtitleClass)} set:html={subtitle} />}
+  </div>
+)}

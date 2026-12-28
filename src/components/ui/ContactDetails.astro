@@ -1,0 +1,21 @@
+---
+import SocialLinks from '~/components/ui/SocialLinks.astro';
+import { COMPANY } from '~/config';
+---
+
+<div class:list={['text-muted', Astro.props.class]}>
+  <p>
+    E-mail:{' '}
+    <a class="link-subtle" href={`mailto:${COMPANY.email}`}>
+      {COMPANY.email}
+    </a>
+  </p>
+  <p class="mt-1">
+    Telefon:
+    <a class="link-subtle" href={`tel:${COMPANY.phone.replace(/\s+/g, '')}`}>
+      {COMPANY.phone}
+    </a>
+  </p>
+  <p class="mt-1">Válaszidő: 2 munkanapon belül</p>
+  <SocialLinks class="mt-4" withText />
+</div>
