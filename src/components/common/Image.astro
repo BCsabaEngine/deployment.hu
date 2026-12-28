@@ -10,11 +10,8 @@
  *     pixel dimensions. Heroes, brand logos, blog thumbnails.
  *   • `responsive` — image always 100% of container width, height auto from
  *     aspect ratio. Side-by-side feature illustrations.
- *   • `fullWidth` — image spans the container width, fixed pixel height.
- *     Full-bleed banners.
- *   • `fixed` — exact pixel dimensions, no scaling. Avatars and icons.
  *   • `cover` — fills the parent (max 100%) and crops with object-fit.
- *     Absolutely-positioned overlays (cards, step illustrations).
+ *     Absolutely-positioned overlays (cards).
  *
  * Accessibility:
  *   `alt` is required. Pass `alt=""` explicitly for purely decorative images.
@@ -24,13 +21,13 @@ import type { ImageMetadata } from 'astro';
 import type { HTMLAttributes } from 'astro/types';
 import { findImage } from '~/utils/images';
 
-type Layout = 'constrained' | 'responsive' | 'fullWidth' | 'fixed' | 'cover';
+type Layout = 'constrained' | 'responsive' | 'cover';
 type Format = 'avif' | 'jpeg' | 'jpg' | 'png' | 'webp';
 
 interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height'> {
   src?: string | ImageMetadata | null;
-  width?: number | string;
-  height?: number | string;
+  width?: number;
+  height?: number;
   widths?: number[];
   format?: Format;
   layout?: Layout;
@@ -45,12 +42,6 @@ if (alt === undefined || alt === null) {
   );
 }
 
-// --- Prop coercion (tolerate stringified numbers) --------------------------
-const toNumber = (v: number | string | undefined): number | undefined =>
-  typeof v === 'string' ? (Number.isFinite(Number(v)) ? Number(v) : undefined) : v;
-let w = toNumber(width);
-let h = toNumber(height);
-
 // --- Defaults --------------------------------------------------------------
 rest.loading ??= 'lazy';
 rest.decoding ??= 'async';
@@ -60,6 +51,8 @@ const resolved = await findImage(src);
 
 // Infer missing dimension(s) from ESM-imported ImageMetadata. If only one of
 // width/height is provided, derive the other from the source aspect ratio.
+let w = width;
+let h = height;
 if (resolved && typeof resolved === 'object' && 'width' in resolved && 'height' in resolved) {
   const { width: srcW, height: srcH } = resolved;
   if (!w && !h) {
@@ -79,9 +72,6 @@ const declarations: Array<[string, string | undefined]> = [
 ];
 
 switch (layout) {
-  case 'fixed':
-    declarations.push(['width', px(w)], ['height', px(h)], ['object-position', 'top left']);
-    break;
   case 'constrained':
     declarations.push(
       ['max-width', px(w)],
@@ -89,9 +79,6 @@ switch (layout) {
       ['aspect-ratio', aspectRatio ? `${aspectRatio}` : undefined],
       ['width', '100%']
     );
-    break;
-  case 'fullWidth':
-    declarations.push(['width', '100%'], ['height', px(h)]);
     break;
   case 'responsive':
     declarations.push(

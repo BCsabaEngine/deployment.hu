@@ -7,32 +7,23 @@ import type { Post } from '~/types';
 export interface Props {
   tags: Post['tags'];
   class?: string;
-  title?: string | undefined;
-  isCategory?: boolean;
 }
 
-const { tags, class: className = 'text-sm', title = undefined, isCategory = false } = Astro.props;
+const { tags, class: className = 'text-sm' } = Astro.props;
 ---
 
-{tags && Array.isArray(tags) && (
-  <>
-    {title !== undefined && (
-      <span class="align-super font-normal underline underline-offset-4 decoration-2 decoration-primary text-muted">
-        {title}
-      </span>
-    )}
-    <ul class={className}>
-      {tags.map((tag) => (
-        <li class="inline-block mr-2 rtl:mr-0 rtl:ml-2 mb-2 rounded-full border border-border bg-surface py-1 px-3 lowercase font-medium">
-          {!APP_BLOG?.tag?.isEnabled ? (
-            tag.title
-          ) : (
-            <a href={getPermalink(tag.slug, isCategory ? 'category' : 'tag')} class="text-muted hover:text-heading">
-              {tag.title}
-            </a>
-          )}
-        </li>
-      ))}
-    </ul>
-  </>
+{tags && (
+  <ul class={className}>
+    {tags.map((tag) => (
+      <li class="inline-block mr-2 mb-2 rounded-full border border-border bg-surface py-1 px-3 lowercase font-medium">
+        {!APP_BLOG.tag.isEnabled ? (
+          tag.title
+        ) : (
+          <a href={getPermalink(tag.slug, 'tag')} class="text-muted hover:text-heading">
+            {tag.title}
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
 )}

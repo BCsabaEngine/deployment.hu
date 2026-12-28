@@ -5,13 +5,14 @@ import Notice from '~/components/ui/Notice.astro';
 import ContactDetails from '~/components/ui/ContactDetails.astro';
 
 const metadata = {
-  title: 'Kapcsolat',
-  description: 'Vedd fel velem a kapcsolatot egy 15–30 perces online egyeztetésre.',
+  title: 'Kapcsolat és időpontfoglalás',
+  description:
+    'Kérj egy 15–30 perces online egyeztetést tech-lead bérlésről, platform-építésről vagy AI-bevezetésről. E-mailben, telefonon vagy az űrlapon.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <ContactForm>
+  <ContactForm titleTag="h1">
     <Notice>
       Fenntartom a jogot, hogy a folyamatban lévő és a lejárt szerződéseimből eredő titoktartási kötelezettségeimre
       tekintettel – az érdeklődő cég és tevékenységi körének megismerését követően – a megkeresést vagy a

@@ -2,6 +2,7 @@
 import BlogHeadline from '~/components/blog/BlogHeadline.astro';
 import BlogList from '~/components/blog/List.astro';
 import Pagination from '~/components/blog/Pagination.astro';
+import Notice from '~/components/ui/Notice.astro';
 import type { Post } from '~/types';
 
 export interface Props {
@@ -19,5 +20,6 @@ const { subtitle, posts, prevUrl, nextUrl } = Astro.props;
     <slot />
   </BlogHeadline>
   <BlogList posts={posts} />
+  {posts.length === 0 && <Notice>Hamarosan érkeznek az első bejegyzések.</Notice>}
   <Pagination prevUrl={prevUrl} nextUrl={nextUrl} />
 </section>

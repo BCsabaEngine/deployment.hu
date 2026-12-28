@@ -3,17 +3,17 @@ import Contact from '~/components/widgets/Contact.astro';
 import { COMPANY } from '~/config';
 import { getAsset } from '~/utils/permalinks';
 
-const {
-  title = 'Beszéljünk!',
-  subtitle = 'Vedd fel velem a kapcsolatot, hívj fel, vagy kérj egy időpontot egy 15–30 perces online egyeztetésre. Ismerjük meg egymást nulladik lépésben – utána hívj meg egy mélyebb beszélgetésre.',
-  id,
-} = Astro.props;
+export interface Props {
+  titleTag?: 'h1' | 'h2';
+}
+
+const { titleTag } = Astro.props;
 ---
 
 <Contact
-  id={id}
-  title={title}
-  subtitle={subtitle}
+  title="Beszéljünk!"
+  titleTag={titleTag}
+  subtitle="Vedd fel velem a kapcsolatot, hívj fel, vagy kérj egy időpontot egy 15–30 perces online egyeztetésre. Ismerjük meg egymást nulladik lépésben – utána hívj meg egy mélyebb beszélgetésre."
   inputs={[
     { type: 'text', name: 'name', label: 'Név', autocomplete: 'name', required: true, maxlength: 100 },
     { type: 'email', name: 'email', label: 'E-mail', autocomplete: 'email', required: true },

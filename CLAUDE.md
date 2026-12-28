@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `bun run check` (typecheck + lint + format check) must pass before considering work done.
 
 - There is no test suite: `check` followed by `build` is exactly what `.github/workflows/pr.yaml` runs.
-- `.github/workflows/deploy.yaml` repeats those steps on every push to `main` and uploads the changed files of `dist/` over FTPS.
+- `.github/workflows/deploy.yaml` repeats those steps on every push to `main` and uploads the changed files of `dist/` over plain FTP.
 - Don't add `package.json` scripts named `lint` or `astro`: `bun lint` would run the `lint` script instead of the linter, and an `astro` script calling `bun --bun astro` recurses forever.
 - Type checking uses `tsconfig.check.json` (content mapper for `.astro`); it is separate because `bun lint` cannot run content mappers. It reports only this project's files (`--no-follow-imports` with a file list), since `astro-seo`'s `.astro` sources don't type check.
 - `tsconfig.json` extends `astro/tsconfigs/strictest`; only `exactOptionalPropertyTypes` is off (third-party prop types don't pass it).
@@ -40,7 +40,7 @@ Keep source images in `src/assets/images/` at ≤ 2400 px on the long side (JPEG
 - Colors: use the semantic tokens (`text-default`, `text-muted`, `text-heading`, `text-link`, `text-eyebrow`, `bg-page`, `bg-surface`, `bg-band`, `bg-primary`/`text-on-primary`, `border-border`, `bg-placeholder`) instead of raw `gray-*`/`slate-*` palette classes with manual `dark:` pairs. The values live in `CustomStyles.astro` (`--aw-color-*`, switched under `.dark`) and are mapped in `@theme inline` in `tailwind.css`.
 - Black sections are `dark bg-band`: the nested `.dark` switches the tokens in light mode too. Yellow (`primary`) is a fill or a mark on black; never use it as text on the cream page (`text-link` is black there).
 - The font is self-hosted Inter Tight (`src/assets/styles/fonts.css`); Hungarian `ő`/`ű` need the latin-ext file.
-- Repeated visual units are named `@utility` classes at the bottom of `src/assets/styles/tailwind.css` (`display`, `section-title`, `eyebrow`, `card`, `card-title`, `card-link`, `field`, `arrow-dot`, `img-placeholder`, `media-frame`, `link-accent`, `link-subtle`, `menu-bar`, `portrait-fade`, `prose-site`, `btn*`). Add a new one there when a class string appears in a second place. The round ↗ is `ui/ArrowDot.astro`.
+- Repeated visual units are named `@utility` classes at the bottom of `src/assets/styles/tailwind.css` (`display`, `section-title`, `eyebrow`, `card`, `card-title`, `card-link`, `field`, `arrow-dot`, `img-placeholder`, `media-frame`, `link-accent`, `link-subtle`, `menu-bar`, `portrait-fade`, `prose-site`, `btn*`). Add a new one there when a class string appears in a second place. The round ↗ is `ui/ArrowDot.astro`, links that open a new tab are `ui/ExternalLink.astro`, and the company `mailto:`/`tel:` links are `ui/ContactLink.astro`.
 - Scroll-in animation classes are the exception: use `REVEAL` / `REVEAL_ONCE` / `REVEAL_NO_QUEUE` from `~/utils/classes`. They must stay literal class tokens because `BasicScripts.astro` finds elements by the `intersect:` class names.
 
 ### Scripts and styling

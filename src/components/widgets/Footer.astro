@@ -1,5 +1,7 @@
 ---
 import { COMPANY, SITE } from '~/config';
+import ContactLink from '~/components/ui/ContactLink.astro';
+import ExternalLink from '~/components/ui/ExternalLink.astro';
 import SocialLinks from '~/components/ui/SocialLinks.astro';
 import { getHomePermalink } from '~/utils/permalinks';
 import { REVEAL_NO_QUEUE } from '~/utils/classes';
@@ -13,10 +15,10 @@ export interface Props {
   tagline: string;
   pageLinks: Array<Link>;
   secondaryLinks: Array<Link>;
-  openSourceLinks?: Array<Link>;
+  openSourceLinks: Array<Link>;
 }
 
-const { tagline, pageLinks = [], secondaryLinks = [], openSourceLinks = [] } = Astro.props;
+const { tagline, pageLinks, secondaryLinks, openSourceLinks } = Astro.props;
 
 const startYear = 2025;
 const year = new Date().getFullYear();
@@ -29,7 +31,7 @@ const year = new Date().getFullYear();
       <div class="col-span-12 sm:col-span-6 lg:col-span-3">
         <div class="mb-2">
           <a class="inline-block font-bold text-xl" href={getHomePermalink()}>
-            {SITE?.name}
+            {SITE.name}
           </a>
         </div>
         <p class="text-sm text-muted leading-relaxed">{tagline}</p>
@@ -39,16 +41,10 @@ const year = new Date().getFullYear();
         <ul class="text-sm text-muted space-y-1">
           <li>{COMPANY.name}</li>
           <li>
-            E-mail:
-            <a class="link-subtle" href={`mailto:${COMPANY.email}`}>
-              {COMPANY.email}
-            </a>
+            E-mail: <ContactLink type="email" />
           </li>
           <li>
-            Telefon:
-            <a class="link-subtle" href={`tel:${COMPANY.phone.replace(/\s+/g, '')}`}>
-              {COMPANY.phone}
-            </a>
+            Telefon: <ContactLink type="phone" />
           </li>
           <li>Cím: {COMPANY.address}</li>
           <li>Adószám: {COMPANY.taxNumber}</li>
@@ -56,7 +52,9 @@ const year = new Date().getFullYear();
         <ul class="text-sm text-muted space-y-1 mt-4">
           {secondaryLinks.map(({ text, href }) => (
             <li>
-              <a class="link-subtle" href={href} set:html={text} />
+              <a class="link-subtle" href={href}>
+                {text}
+              </a>
             </li>
           ))}
         </ul>
@@ -78,9 +76,9 @@ const year = new Date().getFullYear();
         <ul class="text-sm space-y-1">
           {openSourceLinks.map(({ text, href }) => (
             <li>
-              <a class="text-muted link-subtle" href={href} target="_blank" rel="noopener noreferrer">
+              <ExternalLink class="text-muted link-subtle" href={href}>
                 {text}
-              </a>
+              </ExternalLink>
             </li>
           ))}
         </ul>

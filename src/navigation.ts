@@ -1,4 +1,4 @@
-import { getPermalink, getBlogPermalink } from './utils/permalinks';
+import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
 
 export const headerData = {
   links: [
@@ -21,6 +21,8 @@ export const footerData = {
     { text: 'Adatvédelem', href: getPermalink('/adatvedelem') },
   ],
   openSourceLinks: [
+    { text: 'chronocopy', href: 'https://chronocopy.github.io/' },
+    { text: 'ripedeps', href: 'https://ripedeps.com/' },
     { text: 'svstate', href: 'https://github.com/BCsabaEngine/svstate' },
     { text: 'svelteesp32', href: 'https://github.com/BCsabaEngine/svelteesp32' },
     { text: 'pcb-tht-holder', href: 'https://segmentcontroller.github.io/pcb-tht-holder/' },

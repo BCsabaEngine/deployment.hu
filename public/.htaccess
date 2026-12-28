@@ -1,0 +1,14 @@
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # www -> apex, over https
+  RewriteCond %{HTTP_HOST} ^www\.deployment\.hu$ [NC]
+  RewriteRule ^ https://deployment.hu%{REQUEST_URI} [L,R=301]
+
+  # http -> https (X-Forwarded-Proto covers TLS ending at a proxy)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://deployment.hu%{REQUEST_URI} [L,R=301]
+</IfModule>

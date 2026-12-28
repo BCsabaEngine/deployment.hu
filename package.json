@@ -28,7 +28,6 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/inter-tight": "^6.0.1",
-    "@iconify-json/flat-color-icons": "^1.2.3",
     "@iconify-json/tabler": "^1.2.55",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",

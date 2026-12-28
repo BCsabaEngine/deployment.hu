@@ -1,5 +1,10 @@
 ---
-const { title = await Astro.slots.render('default'), subtitle = await Astro.slots.render('subtitle') } = Astro.props;
+export interface Props {
+  subtitle?: string;
+}
+
+const { subtitle } = Astro.props;
+const title = await Astro.slots.render('default');
 ---
 
 <header class="mb-8 md:mb-12">

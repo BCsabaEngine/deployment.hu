@@ -13,8 +13,8 @@ export interface Props {
 const { frontmatter } = Astro.props;
 
 const metadata: MetaData = {
-  title: frontmatter?.title,
-  description: frontmatter?.description,
+  title: frontmatter.title,
+  description: frontmatter.description,
 };
 ---
 

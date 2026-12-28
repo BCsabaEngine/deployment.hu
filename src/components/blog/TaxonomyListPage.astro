@@ -1,0 +1,28 @@
+---
+import type { Page } from 'astro';
+
+import BlogListSection from '~/components/blog/BlogListSection.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import type { MetaDataRobots, Post } from '~/types';
+import { pagedTitle } from '~/utils/utils';
+
+export interface Props {
+  page: Page<Post>;
+  heading: string;
+  robots: MetaDataRobots;
+}
+
+const { page, heading, robots } = Astro.props;
+
+const metadata = {
+  title: pagedTitle(heading, page.currentPage),
+  description: `${heading} témájú bejegyzések a deployment.hu blogján.`,
+  robots,
+};
+---
+
+<Layout metadata={metadata}>
+  <BlogListSection posts={page.data} prevUrl={page.url.prev} nextUrl={page.url.next}>
+    {heading}
+  </BlogListSection>
+</Layout>

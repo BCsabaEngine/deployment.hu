@@ -1,55 +1,30 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { twMerge } from 'tailwind-merge';
 import type { Item } from '~/types';
 import { REVEAL } from '~/utils/classes';
 
 export interface Props {
-  items?: Array<Item>;
-  defaultIcon?: string;
-  classes?: Record<string, string>;
+  items: Array<Item>;
 }
 
-const { items = [], classes = {}, defaultIcon } = Astro.props as Props;
-
-const {
-  container: containerClass = '',
-  panel: panelClass = '',
-  title: titleClass = '',
-  description: descriptionClass = '',
-  icon: defaultIconClass = 'bg-primary text-on-primary',
-} = classes;
+const { items } = Astro.props;
 ---
 
-{items && items.length > 0 && (
-  <div class={containerClass}>
-    {items.map(({ title, description, icon, classes: itemClasses = {} }, index = 0) => (
-      <div class={twMerge(`flex ${REVEAL}`, panelClass, itemClasses?.panel)}>
-        <div class="flex flex-col items-center mr-4 rtl:mr-0 rtl:ml-4">
-          <div>
-            <div class="flex items-center justify-center">
-              {(icon || defaultIcon) && (
-                <Icon
-                  name={icon || defaultIcon}
-                  class={twMerge('w-10 h-10 p-2 rounded-full', defaultIconClass, itemClasses?.icon)}
-                />
-              )}
-            </div>
+<div>
+  {items.map(({ title, description, icon }, index) => (
+    <div class={`flex ${REVEAL}`}>
+      <div class="flex flex-col items-center mr-4">
+        <div>
+          <div class="flex items-center justify-center">
+            {icon && <Icon name={icon} class="w-10 h-10 p-2 rounded-full bg-primary text-on-primary" />}
           </div>
-          {index !== items.length - 1 && <div class="w-px h-full bg-border" />}
         </div>
-        <div class={`pt-1 ${index !== items.length - 1 ? 'pb-8' : ''}`}>
-          {title && (
-            <p
-              class={twMerge('text-xl font-semibold tracking-tight text-heading', titleClass, itemClasses?.title)}
-              set:html={title}
-            />
-          )}
-          {description && (
-            <p class={twMerge('text-muted mt-2', descriptionClass, itemClasses?.description)} set:html={description} />
-          )}
-        </div>
+        {index !== items.length - 1 && <div class="w-px h-full bg-border" />}
       </div>
-    ))}
-  </div>
-)}
+      <div class={`pt-1 ${index !== items.length - 1 ? 'pb-8' : ''}`}>
+        {title && <p class="text-xl font-semibold tracking-tight text-heading" set:html={title} />}
+        {description && <p class="text-muted mt-2" set:html={description} />}
+      </div>
+    </div>
+  ))}
+</div>

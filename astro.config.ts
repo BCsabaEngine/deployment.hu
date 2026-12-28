@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import os from 'node:os';
 
 import { defineConfig } from 'astro/config';
 
@@ -10,7 +9,6 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import icon from 'astro-icon';
 import slugify from 'limax';
-import type { AstroConfig, AstroIntegration } from 'astro';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
 import { APP_BLOG, SITE } from './src/config';
@@ -27,42 +25,12 @@ const tagBase =
     .join('/') || 'tag';
 const tagBasePathname = `/${[trimSlashes(SITE.base ?? ''), tagBase].filter(Boolean).join('/')}`;
 
-// Appends/updates the `Sitemap:` line in the built robots.txt once @astrojs/sitemap
-// has written sitemap-index.xml — Astro itself doesn't wire the two together.
-const appendSitemapToRobotsTxt = (): AstroIntegration => {
-  let cfg: AstroConfig;
-  return {
-    name: 'append-sitemap-to-robots-txt',
-    hooks: {
-      'astro:config:done': ({ config }) => {
-        cfg = config;
-      },
-      'astro:build:done': () => {
-        try {
-          const sitemapName = 'sitemap-index.xml';
-          const sitemapFile = new URL(sitemapName, cfg.outDir);
-          if (!fs.existsSync(sitemapFile)) return;
-
-          const robotsTxtFile = new URL('robots.txt', cfg.publicDir);
-          const robotsTxtFileInOut = new URL('robots.txt', cfg.outDir);
-          const robotsTxt = fs.readFileSync(robotsTxtFile, { encoding: 'utf8', flag: 'a+' });
-          const sitemapUrl = new URL(sitemapName, String(new URL(cfg.base, cfg.site)));
-          const pattern = /^Sitemap:(.*)$/m;
-
-          fs.writeFileSync(
-            robotsTxtFileInOut,
-            pattern.test(robotsTxt)
-              ? robotsTxt.replace(pattern, `Sitemap: ${sitemapUrl}`)
-              : `${robotsTxt}${os.EOL}${os.EOL}Sitemap: ${sitemapUrl}`,
-            { encoding: 'utf8', flag: 'w' }
-          );
-        } catch {
-          /* robots.txt is optional */
-        }
-      },
-    },
-  };
-};
+// An empty blog list is noindex too, so it stays out until the first post is published.
+const postDir = new URL('src/data/post/', import.meta.url);
+const hasPublishedPost = fs
+  .readdirSync(postDir)
+  .some((file) => !/^draft:\s*true\s*$/m.test(fs.readFileSync(new URL(file, postDir), 'utf8').split('---')[1] ?? ''));
+const blogPathname = [trimSlashes(SITE.base ?? ''), trimSlashes(APP_BLOG.list.pathname)].filter(Boolean).join('/');
 
 export default defineConfig({
   output: 'static',
@@ -73,27 +41,19 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      filter: (page) => !new URL(page).pathname.startsWith(`${tagBasePathname}/`),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return (
+          !pathname.startsWith(`${tagBasePathname}/`) && (hasPublishedPost || trimSlashes(pathname) !== blogPathname)
+        );
+      },
     }),
     mdx(),
     icon({
       include: {
         tabler: ['*'],
-        'flat-color-icons': [
-          'template',
-          'gallery',
-          'approval',
-          'document',
-          'advertising',
-          'currency-exchange',
-          'voice-presentation',
-          'business-contact',
-          'database',
-        ],
       },
     }),
-
-    appendSitemapToRobotsTxt(),
   ],
 
   markdown: {

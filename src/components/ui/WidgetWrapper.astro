@@ -1,34 +1,25 @@
 ---
-import type { HTMLTag } from 'astro/types';
 import type { Widget } from '~/types';
 import { twMerge } from 'tailwind-merge';
 import { REVEAL_NO_QUEUE } from '~/utils/classes';
 
 export interface Props extends Widget {
+  isDark?: boolean;
   containerClass?: string;
-  ['as']?: HTMLTag;
 }
 
-const { id, isDark = false, isTinted = false, containerClass = '', bg, as = 'section' } = Astro.props;
-
-const WrapperTag = as;
+const { id, isDark = false, isTinted = false, containerClass = '' } = Astro.props;
 ---
 
-<WrapperTag class="relative not-prose scroll-mt-[72px]" {...(id ? { id } : {})}>
+<section class="relative not-prose scroll-mt-[72px]" {...(id ? { id } : {})}>
   <div class="absolute inset-0 pointer-events-none -z-[1]" aria-hidden="true">
-    <slot name="bg">
-      {bg ? (
-        <Fragment set:html={bg} />
-      ) : (
-        <div
-          class:list={[
-            'absolute inset-0',
-            { 'bg-band': isDark },
-            { 'm-2 md:mx-4 rounded-[2rem] bg-surface': isTinted && !isDark },
-          ]}
-        />
-      )}
-    </slot>
+    <div
+      class:list={[
+        'absolute inset-0',
+        { 'bg-band': isDark },
+        { 'm-2 md:mx-4 rounded-[2rem] bg-surface': isTinted && !isDark },
+      ]}
+    />
   </div>
   <div
     class:list={[
@@ -41,4 +32,4 @@ const WrapperTag = as;
   >
     <slot />
   </div>
-</WrapperTag>
+</section>

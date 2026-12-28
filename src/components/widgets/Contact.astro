@@ -4,47 +4,23 @@ import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import type { Contact as Props } from '~/types';
 
-const {
-  title = await Astro.slots.render('title'),
-  subtitle = await Astro.slots.render('subtitle'),
-  tagline = await Astro.slots.render('tagline'),
-  inputs,
-  textarea,
-  disclaimer,
-  button,
-  description,
-  endpoint,
-
-  id,
-  isDark = false,
-  classes = {},
-  bg = await Astro.slots.render('bg'),
-} = Astro.props;
+const { title, subtitle, titleTag, ...form } = Astro.props;
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={classes?.container as string} bg={bg}>
+<WidgetWrapper>
   <div class="grid gap-8 lg:grid-cols-2 lg:gap-16">
     <div>
       <Headline
         title={title}
         subtitle={subtitle}
-        tagline={tagline}
-        classes={{ title: 'uppercase font-extrabold md:text-6xl' }}
+        titleTag={titleTag}
+        titleClass="uppercase font-extrabold md:text-6xl"
       />
       <slot />
     </div>
 
-    {inputs && (
-      <div class="card w-full self-start p-5 sm:p-8">
-        <FormContainer
-          inputs={inputs}
-          textarea={textarea}
-          disclaimer={disclaimer}
-          button={button}
-          description={description}
-          endpoint={endpoint}
-        />
-      </div>
-    )}
+    <div class="card w-full self-start p-5 sm:p-8">
+      <FormContainer {...form} />
+    </div>
   </div>
 </WidgetWrapper>

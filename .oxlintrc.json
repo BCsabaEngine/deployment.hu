@@ -24,8 +24,5 @@
       { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_", "caughtErrorsIgnorePattern": "^_" }
     ]
   },
-  "overrides": [
-    { "files": ["src/**/*.astro"], "env": { "browser": true } },
-    { "files": ["src/components/common/Analytics.astro"], "rules": { "no-var": "off" } }
-  ]
+  "overrides": [{ "files": ["src/**/*.astro"], "env": { "browser": true } }]
 }

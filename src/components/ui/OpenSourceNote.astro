@@ -1,25 +1,26 @@
 ---
-import { SOCIALS } from '~/config';
+import ExternalLink from '~/components/ui/ExternalLink.astro';
+import { getSocialUrl } from '~/config';
 
 export interface Props {
   short?: boolean;
 }
 
 const { short = false } = Astro.props;
-const githubUrl = SOCIALS.find(({ name }) => name === 'GitHub')?.href;
+const githubUrl = getSocialUrl('GitHub');
 const linkClass = 'underline link-subtle';
 ---
 
 {short ? (
-  <a class={linkClass} href={githubUrl} target="_blank" rel="noopener noreferrer">
+  <ExternalLink class={linkClass} href={githubUrl}>
     A nyílt forráskódú közösség aktív tagja vagyok
-  </a>
+  </ExternalLink>
 ) : (
   <>
     A nyílt forráskódú közösség aktív tagja vagyok: ingyenes megoldásokkal és hibajavításokkal támogatom a munkáját.
     Lásd:{' '}
-    <a class={linkClass} href={githubUrl} target="_blank" rel="noopener noreferrer">
+    <ExternalLink class={linkClass} href={githubUrl}>
       GitHub
-    </a>
+    </ExternalLink>
   </>
 )}

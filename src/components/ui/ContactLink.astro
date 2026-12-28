@@ -1,0 +1,15 @@
+---
+import { COMPANY } from '~/config';
+
+export interface Props {
+  type: 'email' | 'phone';
+}
+
+const { type } = Astro.props;
+const value = type === 'email' ? COMPANY.email : COMPANY.phone;
+const href = type === 'email' ? `mailto:${value}` : `tel:${value.replace(/\s+/g, '')}`;
+---
+
+<a class="link-subtle" href={href}>
+  {value}
+</a>

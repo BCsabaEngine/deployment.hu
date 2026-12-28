@@ -78,7 +78,7 @@ export const SITE: SiteConfig = {
   name: 'deployment.hu',
   site: 'https://deployment.hu',
   base: '/',
-  trailingSlash: false,
+  trailingSlash: true,
   googleSiteVerificationId: '',
 };
 
@@ -101,6 +101,7 @@ export const METADATA: MetaDataConfig = {
   openGraph: {
     type: 'website',
     siteName: 'deployment.hu',
+    locale: 'hu_HU',
     images: [{ url: '~/assets/images/default.png', width: 1200, height: 628 }],
   },
 };
@@ -147,11 +148,18 @@ export const COMPANY: CompanyConfig = {
   phone: '+36 70 773 4152',
 };
 
+export const AUTHOR = {
+  name: 'Balázs Csaba',
+  jobTitle: 'Szabadúszó termékfejlesztő',
+};
+
 export const SOCIALS: SocialLink[] = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/balazscsaba/', icon: 'tabler:brand-linkedin' },
   { name: 'Medium', href: 'https://medium.com/@balazs.csaba.diy', icon: 'tabler:brand-medium' },
   { name: 'GitHub', href: 'https://github.com/BCsabaEngine', icon: 'tabler:brand-github' },
 ];
+
+export const getSocialUrl = (name: string) => SOCIALS.find((social) => social.name === name)?.href;
 
 export const ANALYTICS: AnalyticsConfig = {
   vendors: {

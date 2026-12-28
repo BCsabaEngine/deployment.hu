@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { twMerge } from 'tailwind-merge';
 import ArrowDot from '~/components/ui/ArrowDot.astro';
 import type { CallToAction as Props } from '~/types';
@@ -8,7 +7,6 @@ const {
   variant = 'secondary',
   target,
   text = Astro.slots.render('default'),
-  icon = '',
   class: className = '',
   type,
   ...rest
@@ -33,9 +31,6 @@ const tagProps = isButton ? { type } : target ? { target, rel: 'noopener norefer
       <ArrowDot />
     </>
   ) : (
-    <>
-      <Fragment set:html={text} />
-      {icon && <Icon name={icon} class="w-5 h-5 ml-1 -mr-1.5 rtl:mr-1 rtl:-ml-1.5 inline-block" />}
-    </>
+    <Fragment set:html={text} />
   )}
 </Tag>

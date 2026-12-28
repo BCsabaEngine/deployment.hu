@@ -1,19 +1,15 @@
 ---
-import { Icon } from 'astro-icon/components';
-
 import Image from '~/components/common/Image.astro';
 import PostTags from '~/components/blog/Tags.astro';
 import SocialShare from '~/components/common/SocialShare.astro';
-
-import { getPermalink } from '~/utils/permalinks';
-import { getFormattedDate } from '~/utils/utils';
+import PostMeta from '~/components/blog/PostMeta.astro';
 
 import type { Post } from '~/types';
 import { REVEAL } from '~/utils/classes';
 
 export interface Props {
   post: Post;
-  url: string | URL;
+  url: string;
 }
 
 const { post, url } = Astro.props;
@@ -24,26 +20,7 @@ const { post, url } = Astro.props;
     <header class={REVEAL}>
       <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-2 px-4 sm:px-6 sm:items-center">
         <p>
-          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5" />
-          <time datetime={String(post.publishDate)} class="inline-block">
-            {getFormattedDate(post.publishDate)}
-          </time>
-          {post.author && (
-            <>
-              {' '}
-              · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5" />
-              <span class="inline-block">{post.author}</span>
-            </>
-          )}
-          {post.category && (
-            <>
-              {' '}
-              ·{' '}
-              <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
-                {post.category.title}
-              </a>
-            </>
-          )}
+          <PostMeta post={post} iconClass="w-4 h-4" />
           {post.readingTime && (
             <>
               &nbsp;· <span>{post.readingTime}</span> perc olvasás
@@ -66,7 +43,7 @@ const { post, url } = Astro.props;
           class="max-w-full lg:max-w-[900px] mx-auto mb-6 sm:rounded-3xl img-placeholder"
           widths={[400, 900]}
           sizes="(max-width: 900px) 400px, 900px"
-          alt={post?.excerpt || ''}
+          alt={post.title}
           width={900}
           height={506}
           format="webp"
@@ -83,7 +60,7 @@ const { post, url } = Astro.props;
       <slot />
     </div>
     <div class="mx-auto px-6 sm:px-6 max-w-3xl mt-8 flex justify-between flex-col sm:flex-row">
-      <PostTags tags={post.tags} class="mr-5 rtl:mr-0 rtl:ml-5" />
+      <PostTags tags={post.tags} class="mr-5" />
       <SocialShare url={url} text={post.title} class="mt-5 sm:mt-1 align-middle text-muted" />
     </div>
   </article>

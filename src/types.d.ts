@@ -11,7 +11,6 @@ export interface Post {
   permalink: string;
 
   publishDate: Date;
-  updateDate?: Date;
 
   title: string;
   subtitle?: string;
@@ -24,8 +23,6 @@ export interface Post {
   author?: string;
 
   metadata?: MetaData;
-
-  draft?: boolean;
 
   /** Rendered Astro component factory for the post body. */
   Content?: AstroComponentFactory;
@@ -51,6 +48,9 @@ export interface MetaData {
 
   openGraph?: MetaDataOpenGraph;
   twitter?: MetaDataTwitter;
+
+  /** schema.org data, rendered as `application/ld+json` */
+  jsonLd?: object;
 }
 
 export interface MetaDataRobots {
@@ -88,50 +88,10 @@ export interface Image {
   style?: string;
 }
 
-export interface Widget {
-  id?: string;
-  isDark?: boolean;
-  isTinted?: boolean;
-  bg?: string;
-  classes?: Record<string, string | Record<string, string>>;
-}
-
-export interface Headline {
-  title?: string;
-  subtitle?: string;
-  tagline?: string;
-  classes?: Record<string, string>;
-}
-
-interface TeamMember {
-  name?: string;
-  job?: string;
-  image?: Image;
-  socials?: Array<Social>;
-  description?: string;
-  classes?: Record<string, string>;
-}
-
-interface Social {
-  icon?: string;
-  href?: string;
-}
-
 export interface Item {
   title?: string;
   description?: string;
   icon?: string;
-  classes?: Record<string, string>;
-  callToAction?: CallToAction;
-  image?: Image;
-}
-
-export interface Testimonial {
-  title?: string;
-  testimonial?: string;
-  name?: string;
-  job?: string;
-  image?: unknown;
 }
 
 export interface Input {
@@ -146,89 +106,60 @@ export interface Input {
 }
 
 export interface Textarea {
-  label?: string;
-  name?: string;
+  label: string;
+  name: string;
   placeholder?: string;
   rows?: number;
   required?: boolean;
   maxlength?: number;
 }
 
-export interface Disclaimer {
-  label?: string;
-}
-
 // COMPONENTS
 export interface CallToAction extends Omit<HTMLAttributes<'a'>, 'slot'> {
   variant?: 'primary' | 'secondary' | 'tertiary' | 'link';
   text?: string;
-  icon?: string;
-  classes?: Record<string, string>;
   type?: 'button' | 'submit' | 'reset';
 }
 
-export interface Collapse {
-  iconUp?: string;
-  iconDown?: string;
-  items?: Array<Item>;
-  columns?: number;
-  classes?: Record<string, string>;
-}
-
 export interface Form {
-  inputs?: Array<Input>;
-  textarea?: Textarea;
-  disclaimer?: Disclaimer;
-  button?: string;
-  description?: string;
+  inputs: Array<Input>;
+  textarea: Textarea;
+  button: string;
   /** where the fields are POSTed; `email` is offered when that fails */
-  endpoint?: { url: string; email: string };
+  endpoint: { url: string; email: string };
 }
 
 // WIDGETS
-export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' | 'isTinted' | 'classes'> {
-  content?: string;
-  actions?: string | CallToAction[];
-  image?: string | Image;
+export interface Widget {
+  id?: string;
+  isTinted?: boolean;
 }
 
-export interface Statement extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' | 'isTinted' | 'bg'> {}
-
-export interface Team extends Omit<Headline, 'classes'>, Widget {
-  team?: Array<TeamMember>;
+export interface Hero {
+  title: string;
+  subtitle: string;
+  image: Image;
 }
 
-export interface Testimonials extends Omit<Headline, 'classes'>, Widget {
-  testimonials?: Array<Testimonial>;
-  callToAction?: CallToAction;
+export interface Features extends Widget {
+  title: string;
+  items: Array<Item>;
 }
 
-export interface Features extends Omit<Headline, 'classes'>, Widget {
-  image?: unknown;
+export interface Steps extends Widget {
+  title: string;
+  items: Array<Item>;
+}
+
+export interface Content extends Widget {
+  image?: Image;
   items?: Array<Item>;
-  columns?: number;
-  defaultIcon?: string;
-  isBeforeContent?: boolean;
-  isAfterContent?: boolean;
-}
-
-export interface Steps extends Omit<Headline, 'classes'>, Widget {
-  items?: Array<Item>;
-  callToAction?: string | CallToAction;
-  image?: string | Image;
   isReversed?: boolean;
-}
-
-export interface Content extends Omit<Headline, 'classes'>, Widget {
-  content?: string;
-  content2?: string;
-  image?: unknown;
-  items?: Array<Item>;
-  columns?: number;
-  isReversed?: boolean;
-  isAfterContent?: boolean;
   alignTop?: boolean;
-  callToAction?: CallToAction;
 }
 
-export interface Contact extends Omit<Headline, 'classes'>, Form, Widget {}
+export interface Contact extends Form {
+  title: string;
+  subtitle: string;
+  titleTag?: 'h1' | 'h2' | undefined;
+}

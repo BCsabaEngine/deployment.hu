@@ -8,16 +8,21 @@ import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import ContactCta from '~/components/widgets/ContactCta.astro';
 import OpenSourceNote from '~/components/ui/OpenSourceNote.astro';
 
-import { SOCIALS } from '~/config';
+import ExternalLink from '~/components/ui/ExternalLink.astro';
+import { getSocialUrl } from '~/config';
 import { getPermalink } from '~/utils/permalinks';
+import { serviceJsonLd } from '~/utils/structuredData';
 
-const mediumUrl = SOCIALS.find(({ name }) => name === 'Medium')?.href;
+const mediumUrl = getSocialUrl('Medium');
+
+const description =
+  'Tech-Lead bérlés, platform-építés és egyedi, helyben futó AI-megoldások cégeknek. Balázs Csaba szabadúszó, aki a döntéstől a prod-ig veled marad.';
 
 const metadata = {
-  title: 'deployment.hu – Tech-Lead bérlés, Platform-építés, AI megoldások',
+  title: 'Tech-Lead bérlés, platform és AI – Balázs Csaba',
   ignoreTitleTemplate: true,
-  description:
-    'Tech-Lead bérlés, platform-építés és egyedi AI-megoldások – egy emberrel, aki a döntéstől a prod-ig végig veled marad.',
+  description,
+  jsonLd: serviceJsonLd(description),
 };
 ---
 
@@ -88,9 +93,9 @@ const metadata = {
     <Fragment slot="information">
       <OpenSourceNote short />
       <br />
-      <a class="underline link-subtle" href={mediumUrl} target="_blank" rel="noopener noreferrer">
+      <ExternalLink class="underline link-subtle" href={mediumUrl}>
         Nézd meg az írásaimat a medium.com-on
-      </a>
+      </ExternalLink>
     </Fragment>
   </BlogLatestPosts>
 

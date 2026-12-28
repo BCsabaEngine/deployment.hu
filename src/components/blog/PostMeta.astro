@@ -1,0 +1,35 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Post } from '~/types';
+import { getPermalink } from '~/utils/permalinks';
+import { getFormattedDate } from '~/utils/utils';
+
+export interface Props {
+  post: Post;
+  iconClass: string;
+}
+
+const { post, iconClass } = Astro.props;
+const classes = [iconClass, 'inline-block -mt-0.5'];
+---
+
+<Icon name="tabler:clock" class:list={classes} />
+<time datetime={post.publishDate.toISOString()} class="inline-block">
+  {getFormattedDate(post.publishDate)}
+</time>
+{post.author && (
+  <>
+    {' '}
+    · <Icon name="tabler:user" class:list={classes} />
+    <span class="inline-block">{post.author}</span>
+  </>
+)}
+{post.category && (
+  <>
+    {' '}
+    ·{' '}
+    <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
+      {post.category.title}
+    </a>
+  </>
+)}

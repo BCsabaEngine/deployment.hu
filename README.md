@@ -25,7 +25,7 @@ bun run fix       # lint fix + format
 - `src/components/widgets/` and `src/components/ui/` — page building blocks
 - `src/config.ts` — site-wide settings; `src/navigation.ts` — header/footer links
 - `src/data/post/` — blog posts (Astro Content Collections)
-- `public/` — `robots.txt`, `_headers`, `llms.txt`
+- `public/` — `robots.txt`, `llms.txt`, `contact.php`
 
 All user-facing copy is Hungarian.
 
@@ -33,17 +33,17 @@ The contact form posts to `public/contact.php`, which emails the message with PH
 
 ## Deployment
 
-`.github/workflows/deploy.yaml` runs on every push to `main` (so on every merged PR): it checks, builds and uploads `dist/` over FTPS. Only new and changed files are uploaded, and removed ones are deleted, based on the content hashes in `.ftp-deploy-sync-state.json` on the server. Changes made by hand on the server are not noticed; delete that file to upload everything again. **Actions → Deploy → Run workflow** starts it manually, optionally as a dry run.
+`.github/workflows/deploy.yaml` runs on every push to `main` (so on every merged PR): it checks, builds and uploads `dist/` over plain FTP (the password and the files travel unencrypted). Only new and changed files are uploaded, and removed ones are deleted, based on the content hashes in `.ftp-deploy-sync-state.json` on the server. Changes made by hand on the server are not noticed; delete that file to upload everything again. **Actions → Deploy → Run workflow** starts it manually, optionally as a dry run.
 
 Settings live in the `production` environment of the GitHub repository (limit its deployment branches to `main`):
 
-| Name             | Kind     | Value                                                  |
-| ---------------- | -------- | ------------------------------------------------------ |
-| `FTP_SERVER`     | secret   | host name (its TLS certificate is not verified)        |
-| `FTP_USERNAME`   | secret   | FTP user                                               |
-| `FTP_PASSWORD`   | secret   | FTP password                                           |
-| `FTP_SERVER_DIR` | variable | web root, ending in `/` (default `./`)                 |
-| `FTP_PROTOCOL`   | variable | default `ftps`; `ftp` only if the host has no TLS      |
+| Name           | Kind   | Value     |
+| -------------- | ------ | --------- |
+| `FTP_SERVER`   | secret | host name |
+| `FTP_USERNAME` | secret | FTP user  |
+| `FTP_PASSWORD` | secret | FTP password |
+
+The protocol (`ftp`) and the web root (`./`) are set in the workflow.
 
 ## Not finished yet
 

@@ -23,14 +23,25 @@ import { getPermalink } from '~/utils/permalinks';
 
     const STORAGE_KEY = 'cookieConsent';
 
+    const isAccepted = () => {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === 'accepted';
+      } catch {
+        return false;
+      }
+    };
+
     function showBannerIfNeeded() {
       const el = document.getElementById('cookie-consent');
-      if (!el) return;
-      el.hidden = localStorage.getItem(STORAGE_KEY) === 'accepted';
+      if (el) el.hidden = isAccepted();
     }
 
     function acceptCookies() {
-      localStorage.setItem(STORAGE_KEY, 'accepted');
+      try {
+        localStorage.setItem(STORAGE_KEY, 'accepted');
+      } catch {
+        // storage unavailable: the banner comes back on the next page
+      }
       const el = document.getElementById('cookie-consent');
       if (el) el.hidden = true;
     }

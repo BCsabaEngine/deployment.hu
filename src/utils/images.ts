@@ -2,43 +2,21 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { MetaDataOpenGraph } from '~/types';
 
-// Lazy-loaded glob of local images. The glob runs once and is cached.
-let _localImages: Record<string, () => Promise<unknown>> | undefined;
-
-const loadLocalImages = () => {
-  if (_localImages) return _localImages;
-  try {
-    _localImages = import.meta.glob(
-      '~/assets/images/**/*.{jpeg,jpg,png,tiff,webp,gif,svg,JPEG,JPG,PNG,TIFF,WEBP,GIF,SVG}'
-    );
-  } catch {
-    _localImages = {};
-  }
-  return _localImages;
-};
+const localImages = import.meta.glob<{ default: ImageMetadata }>(
+  '~/assets/images/**/*.{jpeg,jpg,png,tiff,webp,gif,svg,JPEG,JPG,PNG,TIFF,WEBP,GIF,SVG}'
+);
 
 /**
- * Resolve an image reference to either ImageMetadata (local) or a string URL (remote/public).
- * Accepts:
- *   - `null` / `undefined`         → returned as-is
- *   - `ImageMetadata`              → returned as-is (already imported)
- *   - `"http(s)://…"` or `"/path"` → returned as-is (external or public/)
- *   - `"~/assets/images/…"`        → resolved to its ImageMetadata via the glob
+ * Resolves an `~/assets/images/…` path to its ImageMetadata (`null` if there is no such file).
+ * Anything else (ImageMetadata, a URL, a `public/` path, `null`, `undefined`) is returned as it is.
  */
 export const findImage = async (
   imagePath?: string | ImageMetadata | null
 ): Promise<string | ImageMetadata | undefined | null> => {
-  if (typeof imagePath !== 'string') return imagePath;
-  if (imagePath.startsWith('http://') || imagePath.startsWith('https://') || imagePath.startsWith('/'))
-    return imagePath;
-  if (!imagePath.startsWith('~/assets/images')) return imagePath;
+  if (typeof imagePath !== 'string' || !imagePath.startsWith('~/assets/images')) return imagePath;
 
-  const images = loadLocalImages();
-  const key = imagePath.replace('~/', '/src/');
-  const loader = images[key];
-
-  if (typeof loader !== 'function') return null;
-  return ((await loader()) as { default: ImageMetadata }).default;
+  const loader = localImages[imagePath.replace('~/', '/src/')];
+  return loader ? (await loader()).default : null;
 };
 
 const OG_WIDTH = 1200;
@@ -49,8 +27,8 @@ const OG_HEIGHT = 626;
  * Used by Metadata.astro to produce social-card-ready URLs.
  */
 export const adaptOpenGraphImages = async (
-  openGraph: MetaDataOpenGraph = {},
-  astroSite: URL | undefined = new URL('')
+  openGraph: MetaDataOpenGraph,
+  astroSite: URL | undefined
 ): Promise<MetaDataOpenGraph> => {
   if (!openGraph.images?.length) return openGraph;
 

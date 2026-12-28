@@ -1,19 +1,18 @@
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 
-import type { ImageMetadata } from 'astro';
 import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
 import ToBlogLink from '~/components/blog/ToBlogLink.astro';
-
-import { getCanonical, getPermalink } from '~/utils/permalinks';
-import { getStaticPathsBlogPost, blogPostRobots } from '~/utils/blog';
-import { findImage } from '~/utils/images';
-import { deepMerge } from '~/utils/utils';
-import type { MetaData } from '~/types';
 import RelatedPosts from '~/components/blog/RelatedPosts.astro';
 
-export const prerender = true;
+import { APP_BLOG } from '~/config';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getStaticPathsBlogPost } from '~/utils/blog';
+import { findImage } from '~/utils/images';
+import { deepMerge } from '~/utils/utils';
+import { blogPostingJsonLd } from '~/utils/structuredData';
+import type { MetaData } from '~/types';
 
 export const getStaticPaths = (async () => {
   return await getStaticPathsBlogPost();
@@ -23,30 +22,32 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { post } = Astro.props as Props;
 
-const url = getCanonical(getPermalink(post.permalink, 'post'));
-const image = (await findImage(post.image)) as ImageMetadata | string | undefined;
+const url = getCanonical(getPermalink(post.permalink));
+const image = (await findImage(post.image)) ?? undefined;
 
-const metadata = deepMerge(
+const metadata = deepMerge<MetaData>(
   {
     title: post.title,
     description: post.excerpt,
-    robots: {
-      index: blogPostRobots?.index,
-      follow: blogPostRobots?.follow,
-    },
+    robots: { ...APP_BLOG.post.robots },
+    jsonLd: blogPostingJsonLd(post, url, typeof image === 'string' ? image : image?.src),
     openGraph: {
       type: 'article',
       ...(image
-        ? { images: [{ url: image, width: (image as ImageMetadata)?.width, height: (image as ImageMetadata)?.height }] }
+        ? {
+            images: [
+              typeof image === 'string' ? { url: image } : { url: image.src, width: image.width, height: image.height },
+            ],
+          }
         : {}),
     },
   },
-  post?.metadata ? { ...post.metadata, canonical: post.metadata?.canonical || url } : {}
-) as MetaData;
+  { ...post.metadata, canonical: post.metadata?.canonical || url }
+);
 ---
 
 <Layout metadata={metadata}>
-  <SinglePost post={{ ...post, image: image }} url={url}>
+  <SinglePost post={{ ...post, image }} url={url}>
     {post.Content && <post.Content />}
   </SinglePost>
   <ToBlogLink />

@@ -1,56 +1,30 @@
 ---
 import Image from '~/components/common/Image.astro';
-import Button from '~/components/ui/Button.astro';
 
 import type { Hero as Props } from '~/types';
 import { REVEAL, REVEAL_NO_QUEUE } from '~/utils/classes';
 
-const {
-  title = await Astro.slots.render('title'),
-  subtitle = await Astro.slots.render('subtitle'),
-  tagline,
-
-  content = await Astro.slots.render('content'),
-  actions = await Astro.slots.render('actions'),
-  image = await Astro.slots.render('image'),
-
-  id,
-} = Astro.props;
+const { title, subtitle, image } = Astro.props;
 ---
 
-<section class="dark bg-band text-default not-prose" {...(id ? { id } : {})}>
+<section class="dark bg-band text-default not-prose">
   <div class="mx-auto max-w-7xl px-4 md:px-6 pt-12 pb-10 md:pt-20 md:pb-16">
-    {tagline && <p class={`eyebrow mb-4 ${REVEAL}`} set:html={tagline} />}
-    {title && (
-      <h1 class={`display text-heading break-words text-[clamp(2.5rem,8vw,7rem)] ${REVEAL}`} set:html={title} />
-    )}
+    <h1 class={`display text-heading break-words text-[clamp(2.5rem,8vw,7rem)] ${REVEAL}`} set:html={title} />
     <div class={`mt-6 md:mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6 ${REVEAL}`}>
-      {subtitle && <p class="max-w-xl text-lg md:text-xl text-muted" set:html={subtitle} />}
-      {actions && (
-        <div class="flex flex-col sm:flex-row gap-4">
-          {Array.isArray(actions) ? actions.map((action) => <Button {...action} />) : <Fragment set:html={actions} />}
-        </div>
-      )}
+      <p class="max-w-xl text-lg md:text-xl text-muted" set:html={subtitle} />
     </div>
-    {content && <Fragment set:html={content} />}
-    {image && (
-      <div class={`mt-10 md:mt-14 ${REVEAL_NO_QUEUE}`}>
-        {typeof image === 'string' ? (
-          <Fragment set:html={image} />
-        ) : (
-          <Image
-            class="mx-auto media-frame"
-            widths={[400, 768, 1232, 2400]}
-            sizes="(max-width: 767px) 400px, (max-width: 1279px) 100vw, 1232px"
-            loading="eager"
-            fetchpriority="high"
-            width={1232}
-            height={560}
-            format="webp"
-            {...image}
-          />
-        )}
-      </div>
-    )}
+    <div class={`mt-10 md:mt-14 ${REVEAL_NO_QUEUE}`}>
+      <Image
+        class="mx-auto media-frame"
+        widths={[400, 768, 1232, 2400]}
+        sizes="(max-width: 767px) 400px, (max-width: 1279px) 100vw, 1232px"
+        loading="eager"
+        fetchpriority="high"
+        width={1232}
+        height={560}
+        format="webp"
+        {...image}
+      />
+    </div>
   </div>
 </section>

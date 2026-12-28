@@ -18,7 +18,7 @@ export interface Props {
 const { post, index } = Astro.props;
 const image = await findImage(post.image);
 
-const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : '';
+const link = APP_BLOG.post.isEnabled ? getPermalink(post.permalink) : '';
 const Tag = link ? 'a' : 'div';
 ---
 

@@ -3,11 +3,9 @@ import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 
 import Layout from '~/layouts/PageLayout.astro';
 import BlogListSection from '~/components/blog/BlogListSection.astro';
-// import PostTags from "~/components/blog/Tags.astro";
-
-import { blogListRobots, getStaticPathsBlogList } from '~/utils/blog';
-
-export const prerender = true;
+import { APP_BLOG } from '~/config';
+import { getStaticPathsBlogList } from '~/utils/blog';
+import { pagedTitle } from '~/utils/utils';
 
 export const getStaticPaths = (async ({ paginate }) => {
   return await getStaticPathsBlogList({ paginate });
@@ -16,17 +14,16 @@ export const getStaticPaths = (async ({ paginate }) => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props as Props;
-const currentPage = page.currentPage ?? 1;
 
-// const allCategories = await findCategories();
-// const allTags = await findTags();
+const subtitle = 'Amiről mostanában írok – tech-lead munka, platform-építés és AI a gyakorlatban.';
 
 const metadata = {
-  title: `Blog${currentPage > 1 ? ` – ${currentPage}. oldal` : ''}`,
-  description: 'Amiről mostanában írok – tech-lead munka, platform-építés és AI a gyakorlatban.',
+  title: pagedTitle('Blog: tech lead, platform és AI', page.currentPage),
+  description:
+    'Gyakorlati írások a tech-lead munkáról, a platform-építésről és az AI bevezetéséről – Balázs Csaba blogja a deployment.hu-n.',
   robots: {
-    index: blogListRobots?.index && currentPage === 1,
-    follow: blogListRobots?.follow,
+    index: APP_BLOG.list.robots.index && page.currentPage === 1 && page.data.length > 0,
+    follow: APP_BLOG.list.robots.follow,
   },
   openGraph: {
     type: 'blog',
@@ -35,16 +32,7 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <BlogListSection
-    subtitle="Amiről mostanában írok – tech-lead munka, platform-építés és AI a gyakorlatban."
-    posts={page.data}
-    prevUrl={page.url.prev}
-    nextUrl={page.url.next}
-  >
+  <BlogListSection subtitle={subtitle} posts={page.data} prevUrl={page.url.prev} nextUrl={page.url.next}>
     Blog
   </BlogListSection>
-  <!--
-    <PostTags tags={allCategories} class="mb-2" title="Search by Categories:" isCategory />
-    <PostTags tags={allTags}  title="Search by Tags:" />
-  -->
 </Layout>
