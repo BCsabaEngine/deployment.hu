@@ -39,7 +39,7 @@ Settings live in the `production` environment of the GitHub repository (limit it
 
 | Name             | Kind     | Value                                                  |
 | ---------------- | -------- | ------------------------------------------------------ |
-| `FTP_SERVER`     | secret   | host name, matching the server's TLS certificate       |
+| `FTP_SERVER`     | secret   | host name (its TLS certificate is not verified)        |
 | `FTP_USERNAME`   | secret   | FTP user                                               |
 | `FTP_PASSWORD`   | secret   | FTP password                                           |
 | `FTP_SERVER_DIR` | variable | web root, ending in `/` (default `./`)                 |
