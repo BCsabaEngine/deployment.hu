@@ -29,9 +29,10 @@ bun run fix       # lint fix + format
 
 All user-facing copy is Hungarian.
 
+The contact form posts to `public/contact.php`, which emails the message with PHP's `mail()`. It needs a PHP host (upload `dist/`), holds no credentials, and does not run under `bun run dev` or `preview`.
+
 ## Not finished yet
 
-- The contact form (`ContactForm.astro`) has no backend: submitting it sends nothing.
 - The blog posts in `src/data/post/` still have `TODO` placeholders for their lead and body.
 
 ## License

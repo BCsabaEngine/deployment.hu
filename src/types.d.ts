@@ -140,6 +140,8 @@ export interface Input {
   label?: string;
   autocomplete?: string;
   placeholder?: string;
+  required?: boolean;
+  maxlength?: number;
   options?: Array<{ value: string; label: string }>;
 }
 
@@ -148,6 +150,8 @@ export interface Textarea {
   name?: string;
   placeholder?: string;
   rows?: number;
+  required?: boolean;
+  maxlength?: number;
 }
 
 export interface Disclaimer {
@@ -177,20 +181,18 @@ export interface Form {
   disclaimer?: Disclaimer;
   button?: string;
   description?: string;
+  /** where the fields are POSTed; `email` is offered when that fails */
+  endpoint?: { url: string; email: string };
 }
 
 // WIDGETS
 export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' | 'isTinted' | 'classes'> {
   content?: string;
   actions?: string | CallToAction[];
-  image?: string | Image | Image[];
-  stripe?: 'default' | 'alt';
-  drift?: boolean;
+  image?: string | Image;
 }
 
-export interface Statement extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' | 'isTinted' | 'bg'> {
-  drift?: boolean;
-}
+export interface Statement extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' | 'isTinted' | 'bg'> {}
 
 export interface Team extends Omit<Headline, 'classes'>, Widget {
   team?: Array<TeamMember>;

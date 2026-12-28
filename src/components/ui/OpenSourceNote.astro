@@ -7,7 +7,7 @@ export interface Props {
 
 const { short = false } = Astro.props;
 const githubUrl = SOCIALS.find(({ name }) => name === 'GitHub')?.href;
-const linkClass = 'underline hover:text-primary transition duration-150 ease-in-out';
+const linkClass = 'underline link-subtle';
 ---
 
 {short ? (

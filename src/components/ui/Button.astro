@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { twMerge } from 'tailwind-merge';
+import ArrowDot from '~/components/ui/ArrowDot.astro';
 import type { CallToAction as Props } from '~/types';
 
 const {
@@ -14,25 +15,27 @@ const {
 } = Astro.props;
 
 const variants = {
-  primary: 'btn-primary',
+  primary: 'group btn-primary',
   secondary: 'btn-secondary',
   tertiary: 'btn btn-tertiary',
-  link: 'cursor-pointer hover:text-primary',
+  link: 'cursor-pointer link-accent',
 };
+
+const isButton = type === 'button' || type === 'submit' || type === 'reset';
+const Tag = isButton ? 'button' : 'a';
+const tagProps = isButton ? { type } : target ? { target, rel: 'noopener noreferrer' } : {};
 ---
 
-{type === 'button' || type === 'submit' || type === 'reset' ? (
-  <button type={type} class={twMerge(variants[variant] || '', className)} {...rest}>
-    <Fragment set:html={text} />
-    {icon && <Icon name={icon} class="w-5 h-5 ml-1 -mr-1.5 rtl:mr-1 rtl:-ml-1.5 inline-block" />}
-  </button>
-) : (
-  <a
-    class={twMerge(variants[variant] || '', className)}
-    {...(target ? { target: target, rel: 'noopener noreferrer' } : {})}
-    {...rest}
-  >
-    <Fragment set:html={text} />
-    {icon && <Icon name={icon} class="w-5 h-5 ml-1 -mr-1.5 rtl:mr-1 rtl:-ml-1.5 inline-block" />}
-  </a>
-)}
+<Tag class={twMerge(variants[variant] || '', className)} {...tagProps} {...rest}>
+  {variant === 'primary' ? (
+    <>
+      <span class="btn-pill" set:html={text} />
+      <ArrowDot />
+    </>
+  ) : (
+    <>
+      <Fragment set:html={text} />
+      {icon && <Icon name={icon} class="w-5 h-5 ml-1 -mr-1.5 rtl:mr-1 rtl:-ml-1.5 inline-block" />}
+    </>
+  )}
+</Tag>

@@ -2,7 +2,6 @@
 import Layout from '~/layouts/PageLayout.astro';
 import ContactForm from '~/components/widgets/ContactForm.astro';
 import Notice from '~/components/ui/Notice.astro';
-import PageGlow from '~/components/ui/PageGlow.astro';
 import ContactDetails from '~/components/ui/ContactDetails.astro';
 
 const metadata = {
@@ -12,18 +11,13 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <div class="relative isolate overflow-hidden">
-    <PageGlow />
-    <ContactForm />
+  <ContactForm>
+    <Notice>
+      Fenntartom a jogot, hogy a folyamatban lévő és a lejárt szerződéseimből eredő titoktartási kötelezettségeimre
+      tekintettel – az érdeklődő cég és tevékenységi körének megismerését követően – a megkeresést vagy a
+      szerződéskötést indoklás nélkül visszautasítsam.
+    </Notice>
 
-    <div class="max-w-xl mx-auto px-4 sm:px-6 -mt-4 mb-16">
-      <Notice>
-        Fenntartom a jogot, hogy a folyamatban lévő és a lejárt szerződéseimből eredő titoktartási kötelezettségeimre
-        tekintettel – az érdeklődő cég és tevékenységi körének megismerését követően – a megkeresést vagy a
-        szerződéskötést indoklás nélkül visszautasítsam.
-      </Notice>
-
-      <ContactDetails class="mt-8" />
-    </div>
-  </div>
+    <ContactDetails class="mt-8" />
+  </ContactForm>
 </Layout>

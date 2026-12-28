@@ -7,12 +7,18 @@ export interface Props {
 }
 
 const { posts } = Astro.props;
+
+// asymmetric rows on a 12 column grid
+const spans =
+  posts.length === 3
+    ? ['md:col-span-2 lg:col-span-6', 'lg:col-span-3', 'lg:col-span-3']
+    : ['lg:col-span-5', 'lg:col-span-7', 'lg:col-span-7', 'lg:col-span-5'];
 ---
 
-<div
-  class:list={['grid gap-6 row-gap-5 md:grid-cols-2 -mb-6', posts.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}
->
-  {posts.map((post) => (
-    <Item post={post} />
+<div class="grid gap-x-4 gap-y-8 md:grid-cols-2 lg:grid-cols-12">
+  {posts.map((post, index) => (
+    <div class={spans[index % spans.length]}>
+      <Item post={post} index={index} />
+    </div>
   ))}
 </div>

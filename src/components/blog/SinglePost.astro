@@ -24,14 +24,14 @@ const { post, url } = Astro.props;
     <header class={REVEAL}>
       <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-2 px-4 sm:px-6 sm:items-center">
         <p>
-          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
+          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5" />
           <time datetime={String(post.publishDate)} class="inline-block">
             {getFormattedDate(post.publishDate)}
           </time>
           {post.author && (
             <>
               {' '}
-              · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
+              · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5" />
               <span class="inline-block">{post.author}</span>
             </>
           )}
@@ -52,22 +52,18 @@ const { post, url } = Astro.props;
         </p>
       </div>
 
-      <h1 class="px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading">
-        {post.title}
-      </h1>
+      <h1 class="px-4 sm:px-6 max-w-3xl mx-auto section-title">{post.title}</h1>
       {post.subtitle && (
-        <h2 class="max-w-3xl mx-auto mt-3 px-4 sm:px-6 text-2xl md:text-3xl font-semibold tracking-tight font-heading text-muted dark:text-slate-400">
+        <h2 class="max-w-3xl mx-auto mt-3 px-4 sm:px-6 text-2xl md:text-3xl font-semibold tracking-tight font-heading text-muted">
           {post.subtitle}
         </h2>
       )}
-      <p class="max-w-3xl mx-auto mt-4 mb-8 px-4 sm:px-6 text-xl md:text-2xl text-muted dark:text-slate-400 text-justify">
-        {post.excerpt}
-      </p>
+      <p class="max-w-3xl mx-auto mt-4 mb-8 px-4 sm:px-6 text-xl md:text-2xl text-muted text-justify">{post.excerpt}</p>
 
       {post.image ? (
         <Image
           src={post.image}
-          class="max-w-full lg:max-w-[900px] mx-auto mb-6 sm:rounded-md img-placeholder"
+          class="max-w-full lg:max-w-[900px] mx-auto mb-6 sm:rounded-3xl img-placeholder"
           widths={[400, 900]}
           sizes="(max-width: 900px) 400px, 900px"
           alt={post?.excerpt || ''}
@@ -79,16 +75,16 @@ const { post, url } = Astro.props;
         />
       ) : (
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
-          <div class="border-t dark:border-slate-700" />
+          <div class="border-t border-border" />
         </div>
       )}
     </header>
-    <div class="mx-auto px-6 sm:px-6 max-w-3xl prose-site prose-img:rounded-md prose-img:shadow-lg mt-8 prose-headings:scroll-mt-[80px] prose-li:my-0">
+    <div class="mx-auto px-6 sm:px-6 max-w-3xl prose-site prose-img:rounded-2xl mt-8 prose-headings:scroll-mt-[80px] prose-li:my-0">
       <slot />
     </div>
     <div class="mx-auto px-6 sm:px-6 max-w-3xl mt-8 flex justify-between flex-col sm:flex-row">
       <PostTags tags={post.tags} class="mr-5 rtl:mr-0 rtl:ml-5" />
-      <SocialShare url={url} text={post.title} class="mt-5 sm:mt-1 align-middle text-gray-500 dark:text-slate-600" />
+      <SocialShare url={url} text={post.title} class="mt-5 sm:mt-1 align-middle text-muted" />
     </div>
   </article>
 </section>

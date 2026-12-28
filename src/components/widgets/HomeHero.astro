@@ -1,0 +1,73 @@
+---
+import Image from '~/components/common/Image.astro';
+import Button from '~/components/ui/Button.astro';
+
+import type { CallToAction, Image as ImageProps } from '~/types';
+import { REVEAL } from '~/utils/classes';
+
+export interface Props {
+  /** accessible heading; the giant words are decoration */
+  heading: string;
+  ghost: string;
+  words: [string, string];
+  subtitle: string;
+  /** cut-out with transparent background */
+  image: ImageProps;
+  action: CallToAction;
+}
+
+const { heading, ghost, words, subtitle, image, action } = Astro.props;
+const [first, second] = words;
+---
+
+{/* Sizes are in cqw (width of the inner container): the words are measured to fit beside the head at any width. */}
+<section class="dark bg-band text-default not-prose overflow-hidden">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 pb-8">
+    <div class="@container">
+      <div class="relative flex flex-col items-center md:block md:h-[38cqw]">
+        <p
+          class="display absolute inset-x-0 top-[1cqw] text-center whitespace-nowrap select-none text-[14.5cqw] md:text-[11cqw] bg-clip-text text-transparent bg-[radial-gradient(circle_at_68%_50%,#ff7a45,#43190c_9%,#1c1c1c_19%)]"
+          aria-hidden="true"
+        >
+          {ghost}
+        </p>
+
+        {/* the head sits at 47% of the cut-out's width, so 34.5cqw + 47% of 33cqw centres it */}
+        <div class="relative z-10 w-3/4 max-w-[21rem] mt-[8cqw] md:mt-0 md:absolute md:bottom-0 md:left-[34.5cqw] md:w-[33cqw] md:max-w-none">
+          <Image
+            class="portrait-fade select-none opacity-95 [--fade-start:70%] md:[--fade-start:88%]"
+            layout="responsive"
+            width={1193}
+            height={1213}
+            widths={[400, 768, 1193]}
+            sizes="(max-width: 767px) 75vw, 420px"
+            loading="eager"
+            fetchpriority="high"
+            format="webp"
+            {...image}
+          />
+        </div>
+
+        <h1
+          class={`display relative z-20 -mt-[16cqw] flex flex-col items-center text-[18.5cqw] text-heading md:absolute md:inset-x-0 md:top-[12cqw] md:z-0 md:mt-0 md:grid md:grid-cols-[1fr_12cqw_1fr] md:text-[8cqw] ${REVEAL}`}
+        >
+          <span class="sr-only">{heading}</span>
+          <span class="md:text-right" aria-hidden="true">
+            {first.slice(0, -2)}
+            <span class="text-primary">{first.slice(-2)}</span>
+          </span>
+          <span class="hidden md:block" aria-hidden="true"></span>
+          <span aria-hidden="true">
+            <span class="text-primary">{second.slice(0, 2)}</span>
+            {second.slice(2)}
+          </span>
+        </h1>
+
+        <div class="relative z-20 mt-6 flex flex-col items-center gap-5 text-center md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:flex-row md:items-end md:justify-between md:text-left">
+          <p class="max-w-xs md:max-w-[15rem] text-sm text-muted">{subtitle}</p>
+          <Button {...action} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

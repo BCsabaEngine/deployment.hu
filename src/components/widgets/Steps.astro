@@ -35,7 +35,6 @@ const {
         subtitle={subtitle}
         tagline={tagline}
         classes={{
-          container: 'text-left rtl:text-right',
           title: 'text-3xl lg:text-4xl',
           ...((classes?.headline as object) ?? {}),
         }}
@@ -48,7 +47,7 @@ const {
           <Fragment set:html={image} />
         ) : (
           <Image
-            class="inset-0 object-cover object-top w-full rounded-md shadow-lg md:absolute md:h-full img-placeholder"
+            class="inset-0 object-cover object-top w-full rounded-3xl md:absolute md:h-full img-placeholder"
             widths={[400, 768]}
             sizes="(max-width: 768px) 100vw, 432px"
             width={432}

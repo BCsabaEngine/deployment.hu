@@ -36,8 +36,10 @@ Keep source images in `src/assets/images/` at ≤ 2400 px on the long side (JPEG
 
 ### Class conventions
 
-- Colors: use the semantic tokens (`text-default`, `text-muted`, `text-heading`, `text-link`, `bg-surface`, `border-border`, `bg-placeholder`, `text-eyebrow`, `bg-page`) instead of raw `gray-*`/`slate-*` palette classes with manual `dark:` pairs. The values live in `CustomStyles.astro` (`--aw-color-*`, switched under `.dark`) and are mapped in `@theme` in `tailwind.css`.
-- Repeated visual units are named `@utility` classes at the bottom of `src/assets/styles/tailwind.css` (`field`, `card`, `img-placeholder`, `eyebrow`, `card-title`, `card-link`, `media-frame`, `link-subtle`, `menu-bar`, `prose-site`, `btn*`). Add a new one there when a class string appears in a second place.
+- Colors: use the semantic tokens (`text-default`, `text-muted`, `text-heading`, `text-link`, `text-eyebrow`, `bg-page`, `bg-surface`, `bg-band`, `bg-primary`/`text-on-primary`, `border-border`, `bg-placeholder`) instead of raw `gray-*`/`slate-*` palette classes with manual `dark:` pairs. The values live in `CustomStyles.astro` (`--aw-color-*`, switched under `.dark`) and are mapped in `@theme inline` in `tailwind.css`.
+- Black sections are `dark bg-band`: the nested `.dark` switches the tokens in light mode too. Yellow (`primary`) is a fill or a mark on black; never use it as text on the cream page (`text-link` is black there).
+- The font is self-hosted Inter Tight (`src/assets/styles/fonts.css`); Hungarian `ő`/`ű` need the latin-ext file.
+- Repeated visual units are named `@utility` classes at the bottom of `src/assets/styles/tailwind.css` (`display`, `section-title`, `eyebrow`, `card`, `card-title`, `card-link`, `field`, `arrow-dot`, `img-placeholder`, `media-frame`, `link-accent`, `link-subtle`, `menu-bar`, `portrait-fade`, `prose-site`, `btn*`). Add a new one there when a class string appears in a second place. The round ↗ is `ui/ArrowDot.astro`.
 - Scroll-in animation classes are the exception: use `REVEAL` / `REVEAL_ONCE` / `REVEAL_NO_QUEUE` from `~/utils/classes`. They must stay literal class tokens because `BasicScripts.astro` finds elements by the `intersect:` class names.
 
 ### Scripts and styling

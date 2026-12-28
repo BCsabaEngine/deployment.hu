@@ -9,28 +9,13 @@ const {
   classes = {},
 } = Astro.props;
 
-const {
-  container: containerClass = 'max-w-3xl',
-  title: titleClass = 'text-3xl md:text-4xl ',
-  subtitle: subtitleClass = 'text-xl',
-} = classes;
+const { container: containerClass = '', title: titleClass = '', subtitle: subtitleClass = 'text-xl' } = classes;
 ---
 
 {(title || subtitle || tagline) && (
-  <div class={twMerge('mb-8 md:mx-auto md:mb-12 text-center', containerClass)}>
-    {tagline && (
-      <p
-        class="inline-block mb-3 rounded-full bg-primary/10 px-3 py-1 text-sm eyebrow dark:bg-primary/20"
-        set:html={tagline}
-      />
-    )}
-    {title && (
-      <h2
-        class={twMerge('font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl', titleClass)}
-        set:html={title}
-      />
-    )}
-
+  <div class={twMerge('mb-8 md:mb-12 max-w-3xl', containerClass)}>
+    {tagline && <p class="eyebrow mb-4" set:html={tagline} />}
+    {title && <h2 class={twMerge('section-title', titleClass)} set:html={title} />}
     {subtitle && <p class={twMerge('mt-4 text-muted', subtitleClass)} set:html={subtitle} />}
   </div>
 )}

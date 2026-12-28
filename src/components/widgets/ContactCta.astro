@@ -11,8 +11,4 @@ interface Props {
 const { title, subtitle, button = 'Kérj egy online egyeztetést' } = Astro.props;
 ---
 
-<CallToAction
-  title={title}
-  subtitle={subtitle}
-  actions={[{ variant: 'primary', text: button, href: getPermalink('/kapcsolat') }]}
-/>
+<CallToAction title={title} subtitle={subtitle} actions={[{ text: button, href: getPermalink('/kapcsolat') }]} />

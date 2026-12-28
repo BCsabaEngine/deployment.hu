@@ -18,7 +18,6 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <Hero
-    stripe="alt"
     image={{
       src: '~/assets/images/portre-rolam.jpg',
       alt: 'Balázs Csaba, szabadúszó termékfejlesztő portréja',
@@ -51,7 +50,7 @@ const metadata = {
       </p>
     </Fragment>
     <Fragment slot="image">
-      <div class="text-lg dark:text-slate-400">
+      <div class="text-lg">
         <ContentHeading>Öt év a szakma legszigorúbb terepén</ContentHeading>
         <p>
           A banki környezet lett szakmai életem legfeszítettebb és legszabályozottabb időszaka. Öt év alatt a valódi
@@ -80,7 +79,7 @@ const metadata = {
           segít – időpontot egyeztet, határidőre figyelmeztet –, de a munka során{' '}
           <strong>szinte mindig velem találkozol</strong>.
         </p>
-        <p class="mt-4 text-base text-muted dark:text-slate-400">
+        <p class="mt-4 text-base text-muted">
           <OpenSourceNote />
         </p>
         <SocialLinks class="mt-6 justify-center" withText />

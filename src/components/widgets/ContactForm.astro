@@ -1,5 +1,7 @@
 ---
 import Contact from '~/components/widgets/Contact.astro';
+import { COMPANY } from '~/config';
+import { getAsset } from '~/utils/permalinks';
 
 const {
   title = 'Beszéljünk!',
@@ -13,8 +15,8 @@ const {
   title={title}
   subtitle={subtitle}
   inputs={[
-    { type: 'text', name: 'name', label: 'Név', autocomplete: 'name' },
-    { type: 'email', name: 'email', label: 'E-mail', autocomplete: 'email' },
+    { type: 'text', name: 'name', label: 'Név', autocomplete: 'name', required: true, maxlength: 100 },
+    { type: 'email', name: 'email', label: 'E-mail', autocomplete: 'email', required: true },
     {
       type: 'select',
       name: 'reason',
@@ -28,13 +30,9 @@ const {
       ],
     },
   ]}
-  textarea={{ label: 'Üzenet', name: 'message', placeholder: 'Miben segíthetek?' }}
+  textarea={{ label: 'Üzenet', name: 'message', placeholder: 'Miben segíthetek?', required: true, maxlength: 5000 }}
   button="Küldés"
-/>
-
-<!-- TODO: statikus oldal, nincs backend bekötve – a submit egyelőre nem küld sehova. -->
-<script>
-  document.querySelector('main form')?.addEventListener('submit', (event) => {
-    event.preventDefault();
-  });
-</script>
+  endpoint={{ url: getAsset('contact.php'), email: COMPANY.email }}
+>
+  <slot />
+</Contact>

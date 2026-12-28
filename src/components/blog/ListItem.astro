@@ -24,13 +24,13 @@ const ImageWrapper = link ? 'a' : Fragment;
 const wrapperProps = link ? { class: 'relative block group', href: link } : {};
 ---
 
-<article class={`max-w-md mx-auto md:max-w-none grid gap-6 md:gap-8 ${REVEAL} ${image ? 'md:grid-cols-2' : ''}`}>
+<article class={`card grid gap-6 md:gap-8 p-4 md:p-5 ${REVEAL} ${image ? 'md:grid-cols-2' : ''}`}>
   {image && (
     <ImageWrapper {...wrapperProps}>
-      <div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden img-placeholder rounded shadow-lg">
+      <div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden img-placeholder rounded-2xl">
         <Image
           src={image}
-          class="absolute inset-0 object-cover w-full h-full mb-6 rounded shadow-lg img-placeholder"
+          class="absolute inset-0 object-cover w-full h-full img-placeholder"
           widths={[400, 900]}
           width={900}
           height={506}
@@ -46,15 +46,15 @@ const wrapperProps = link ? { class: 'relative block group', href: link } : {};
   <div class="mt-2">
     <header>
       <div class="mb-1">
-        <span class="text-sm">
-          <Icon name="tabler:clock" class="w-3.5 h-3.5 inline-block -mt-0.5 dark:text-gray-400" />
+        <span class="text-sm text-muted">
+          <Icon name="tabler:clock" class="w-3.5 h-3.5 inline-block -mt-0.5" />
           <time datetime={String(post.publishDate)} class="inline-block">
             {getFormattedDate(post.publishDate)}
           </time>
           {post.author && (
             <>
               {' '}
-              · <Icon name="tabler:user" class="w-3.5 h-3.5 inline-block -mt-0.5 dark:text-gray-400" />
+              · <Icon name="tabler:user" class="w-3.5 h-3.5 inline-block -mt-0.5" />
               <span>{post.author.replaceAll('-', ' ')}</span>
             </>
           )}
@@ -80,7 +80,7 @@ const wrapperProps = link ? { class: 'relative block group', href: link } : {};
       </h2>
     </header>
 
-    {post.excerpt && <p class="flex-grow text-muted dark:text-slate-400 text-lg">{post.excerpt}</p>}
+    {post.excerpt && <p class="flex-grow text-muted text-lg">{post.excerpt}</p>}
     {post.tags && Array.isArray(post.tags) ? (
       <footer class="mt-5">
         <PostTags tags={post.tags} />

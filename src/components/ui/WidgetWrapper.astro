@@ -23,8 +23,8 @@ const WrapperTag = as;
         <div
           class:list={[
             'absolute inset-0',
-            { 'bg-dark dark:bg-transparent': isDark },
-            { 'bg-gray-100 dark:bg-white/[0.03]': isTinted && !isDark },
+            { 'bg-band': isDark },
+            { 'm-2 md:mx-4 rounded-[2rem] bg-surface': isTinted && !isDark },
           ]}
         />
       )}
