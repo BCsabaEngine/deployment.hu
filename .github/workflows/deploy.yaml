@@ -71,8 +71,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          security: loose # the server's TLS certificate is not verified
+          protocol: ftp
+          security: loose
           local-dir: dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          server-dir: './'
           dry-run: ${{ inputs.dry-run || false }}
