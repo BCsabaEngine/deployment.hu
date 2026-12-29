@@ -6,6 +6,7 @@ import ExternalLink from '~/components/ui/ExternalLink.astro';
 import SocialLinks from '~/components/ui/SocialLinks.astro';
 import { getHomePermalink } from '~/utils/permalinks';
 import { BAND, REVEAL_NO_QUEUE } from '~/utils/classes';
+import { COMMIT_ID } from '~/utils/commit';
 
 export interface Props {
   tagline: string;
@@ -82,6 +83,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="py-6 md:py-8 text-sm text-center text-muted">
       © {year > startYear ? `${startYear}–${year}` : year} deployment.hu
+      <div class="mt-1 text-xs">rev: {COMMIT_ID}</div>
     </div>
   </div>
 </footer>
