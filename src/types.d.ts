@@ -3,8 +3,6 @@ import type { ImageMetadata } from 'astro';
 import type { HTMLAttributes } from 'astro/types';
 
 export interface Post {
-  /** Unique ID identifying the post. */
-  id: string;
   /** URL-friendly slug derived from the post name. */
   slug: string;
   /** Fully resolved permalink, computed from the configured pattern. */
@@ -115,6 +113,11 @@ export interface Textarea {
 }
 
 // COMPONENTS
+export interface Link {
+  text: string;
+  href: string;
+}
+
 export interface CallToAction extends Omit<HTMLAttributes<'a'>, 'slot'> {
   variant?: 'primary' | 'secondary' | 'tertiary' | 'link';
   text?: string;

@@ -3,7 +3,7 @@ import Image from '~/components/common/Image.astro';
 import Button from '~/components/ui/Button.astro';
 
 import type { CallToAction, Image as ImageProps } from '~/types';
-import { REVEAL } from '~/utils/classes';
+import { BAND, REVEAL } from '~/utils/classes';
 
 export interface Props {
   /** accessible heading; the giant words are decoration */
@@ -21,8 +21,8 @@ const [first, second] = words;
 ---
 
 {/* Sizes are in cqw (width of the inner container): the words are measured to fit beside the head at any width. */}
-<section class="dark bg-band text-default not-prose overflow-hidden">
-  <div class="mx-auto max-w-7xl px-4 md:px-6 pb-8">
+<section class={`${BAND} overflow-hidden`}>
+  <div class="container-site pb-8">
     <div class="@container">
       <div class="relative flex flex-col items-center md:block md:h-[38cqw]">
         <p

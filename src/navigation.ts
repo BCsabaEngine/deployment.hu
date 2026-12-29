@@ -1,3 +1,4 @@
+import { TAGLINE } from '~/config';
 import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
 
 export const headerData = {
@@ -13,8 +14,7 @@ export const headerData = {
 };
 
 export const footerData = {
-  tagline:
-    'Tech-Lead bérlés, platform-építés és egyedi, saját tulajdonú AI-megoldások – Balázs Csaba szabadúszó termékfejlesztő oldala.',
+  tagline: TAGLINE,
   pageLinks: headerData.links,
   secondaryLinks: [
     { text: 'ÁSZF', href: getPermalink('/aszf') },

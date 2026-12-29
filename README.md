@@ -21,7 +21,7 @@ bun run fix       # lint fix + format
 
 ## Structure
 
-- `src/pages/` — pages (`.astro`, plus Markdown for the legal pages `aszf.md` and `adatvedelem.md`)
+- `src/pages/` — pages (`.astro`, plus MDX for the legal pages `aszf.mdx` and `adatvedelem.mdx`)
 - `src/components/widgets/` and `src/components/ui/` — page building blocks
 - `src/config.ts` — site-wide settings; `src/navigation.ts` — header/footer links
 - `src/data/post/` — blog posts (Astro Content Collections)
@@ -47,7 +47,7 @@ The protocol (`ftp`) and the web root (`./`) are set in the workflow.
 
 ## Not finished yet
 
-- The blog posts in `src/data/post/` still have `TODO` placeholders for their lead and body.
+- The blog posts in `src/data/post/` still have `TODO` placeholders for their lead and body, and their `image` line is commented out until the pictures are in `src/assets/images/blog/`.
 
 ## License
 

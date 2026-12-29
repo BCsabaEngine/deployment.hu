@@ -1,15 +1,11 @@
 ---
 import { COMPANY, SITE } from '~/config';
+import type { Link } from '~/types';
 import ContactLink from '~/components/ui/ContactLink.astro';
 import ExternalLink from '~/components/ui/ExternalLink.astro';
 import SocialLinks from '~/components/ui/SocialLinks.astro';
 import { getHomePermalink } from '~/utils/permalinks';
-import { REVEAL_NO_QUEUE } from '~/utils/classes';
-
-interface Link {
-  text?: string;
-  href?: string;
-}
+import { BAND, REVEAL_NO_QUEUE } from '~/utils/classes';
 
 export interface Props {
   tagline: string;
@@ -24,8 +20,8 @@ const startYear = 2025;
 const year = new Date().getFullYear();
 ---
 
-<footer class="dark bg-band text-default not-prose">
-  <div class={`mx-auto max-w-7xl px-4 md:px-6 ${REVEAL_NO_QUEUE}`}>
+<footer class={BAND}>
+  <div class={`container-site ${REVEAL_NO_QUEUE}`}>
     <SocialLinks class="gap-x-10 border-t border-border py-8 text-lg" withArrow />
     <div class="grid grid-cols-12 gap-4 gap-y-8 sm:gap-8 border-t border-border py-8 md:py-12">
       <div class="col-span-12 sm:col-span-6 lg:col-span-3">

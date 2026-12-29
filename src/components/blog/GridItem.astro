@@ -1,6 +1,5 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { APP_BLOG } from '~/config';
 import type { Post } from '~/types';
 
 import Image from '~/components/common/Image.astro';
@@ -17,13 +16,10 @@ export interface Props {
 
 const { post, index } = Astro.props;
 const image = await findImage(post.image);
-
-const link = APP_BLOG.post.isEnabled ? getPermalink(post.permalink) : '';
-const Tag = link ? 'a' : 'div';
 ---
 
 <article class={`h-full ${REVEAL}`}>
-  <Tag class="group flex h-full flex-col" {...(link ? { href: link } : {})}>
+  <a class="group flex h-full flex-col" href={getPermalink(post.permalink)}>
     <div class="flex h-56 md:h-64 items-center justify-center overflow-hidden rounded-2xl img-placeholder">
       {image ? (
         <Image
@@ -51,5 +47,5 @@ const Tag = link ? 'a' : 'div';
       <h3 class="font-heading text-lg font-medium leading-snug text-heading">{post.title}</h3>
       <ArrowDot class={index ? 'size-9 bg-heading text-page' : 'size-9'} />
     </div>
-  </Tag>
+  </a>
 </article>

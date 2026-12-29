@@ -29,6 +29,7 @@ const tagBasePathname = `/${[trimSlashes(SITE.base ?? ''), tagBase].filter(Boole
 const postDir = new URL('src/data/post/', import.meta.url);
 const hasPublishedPost = fs
   .readdirSync(postDir)
+  .filter((file) => /\.mdx?$/.test(file))
   .some((file) => !/^draft:\s*true\s*$/m.test(fs.readFileSync(new URL(file, postDir), 'utf8').split('---')[1] ?? ''));
 const blogPathname = [trimSlashes(SITE.base ?? ''), trimSlashes(APP_BLOG.list.pathname)].filter(Boolean).join('/');
 

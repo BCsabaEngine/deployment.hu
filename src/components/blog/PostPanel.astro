@@ -2,7 +2,6 @@
 import Grid from '~/components/blog/Grid.astro';
 import Button from '~/components/ui/Button.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import { APP_BLOG } from '~/config';
 import type { Post } from '~/types';
 import { getBlogPermalink } from '~/utils/permalinks';
 
@@ -21,8 +20,8 @@ const { title, linkText, information, posts, containerClass } = Astro.props;
   <div class="card p-4 sm:p-6 md:p-10">
     <div class="mb-8 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 border-b border-border pb-6">
       <div>
-        <h2 class="section-title max-w-md mb-4" set:html={title} />
-        {APP_BLOG.list.isEnabled && <Button variant="link" href={getBlogPermalink()} text={`${linkText} →`} />}
+        <h2 class="section-title max-w-md mb-4">{title}</h2>
+        <Button variant="link" href={getBlogPermalink()} text={`${linkText} →`} />
       </div>
       {information && <p class="text-muted text-sm lg:max-w-sm" set:html={information} />}
     </div>

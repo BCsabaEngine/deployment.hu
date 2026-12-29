@@ -8,16 +8,10 @@ import { REVEAL_ONCE } from '~/utils/classes';
 
 const title = await Astro.slots.render('title');
 const content = await Astro.slots.render('content');
-const content2 = await Astro.slots.render('content2');
+const footer = await Astro.slots.render('footer');
+const aside = await Astro.slots.render('aside');
 
-const {
-  items = [],
-  image = await Astro.slots.render('image'),
-  isReversed = false,
-  alignTop = false,
-  id,
-  isTinted = false,
-} = Astro.props;
+const { items = [], image, isReversed = false, alignTop = false, id, isTinted = false } = Astro.props;
 ---
 
 <WidgetWrapper id={id} isTinted={isTinted}>
@@ -32,13 +26,10 @@ const {
           {items.map(({ title: itemTitle, description, icon }) => (
             <div class={REVEAL_ONCE}>
               <div class="flex gap-3">
-                <Icon
-                  name={icon || 'tabler:check'}
-                  class="size-7 shrink-0 rounded-full bg-primary text-on-primary p-1"
-                />
+                <Icon name={icon || 'tabler:check'} class="icon-badge size-7 shrink-0 p-1" />
                 <div class="mt-0.5">
                   {itemTitle && <h3 class="text-lg font-semibold leading-6 text-heading">{itemTitle}</h3>}
-                  {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']} set:html={description} />}
+                  {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']}>{description}</p>}
                 </div>
               </div>
             </div>
@@ -47,11 +38,9 @@ const {
       )}
     </div>
     <div class="mt-10 md:mt-0 md:basis-1/2">
-      {image && (
+      {(image || aside) && (
         <div class="relative m-auto max-w-4xl">
-          {typeof image === 'string' ? (
-            <Fragment set:html={image} />
-          ) : (
+          {image ? (
             <Image
               class="mx-auto w-full rounded-3xl img-placeholder"
               width={500}
@@ -62,10 +51,12 @@ const {
               format="webp"
               {...image}
             />
+          ) : (
+            <Fragment set:html={aside} />
           )}
         </div>
       )}
     </div>
   </div>
-  {content2 && <div class="mt-8 md:mt-12 text-lg" set:html={content2} />}
+  {footer && <div class="mt-8 md:mt-12 text-lg" set:html={footer} />}
 </WidgetWrapper>

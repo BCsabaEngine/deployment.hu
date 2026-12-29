@@ -2,7 +2,7 @@ import slugify from 'limax';
 
 import { SITE, APP_BLOG } from '~/config';
 
-export const trimSlash = (s: string) => s.replace(/^\/+|\/+$/g, '');
+const trimSlash = (s: string) => s.replace(/^\/+|\/+$/g, '');
 
 const createPath = (...params: string[]) => {
   const paths = params
@@ -23,8 +23,6 @@ export const cleanSlug = (text = '') =>
 export const BLOG_BASE = cleanSlug(APP_BLOG.list.pathname);
 export const CATEGORY_BASE = cleanSlug(APP_BLOG.category.pathname);
 export const TAG_BASE = cleanSlug(APP_BLOG.tag.pathname) || 'tag';
-
-export const POST_PERMALINK_PATTERN = trimSlash(APP_BLOG.post.permalink || `${BLOG_BASE}/%slug%`);
 
 export const getCanonical = (path = ''): string => {
   const url = String(new URL(path, SITE.site));

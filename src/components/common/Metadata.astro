@@ -61,7 +61,7 @@ const seoProps: SEOProps = {
       }
     : undefined,
   twitter: deepMerge(
-    { card: adaptedOg.images?.length ? ('summary_large_image' as const) : ('summary' as const) },
+    { card: image?.url ? ('summary_large_image' as const) : ('summary' as const) },
     toTwitterCard(METADATA.twitter),
     toTwitterCard(twitter)
   ),

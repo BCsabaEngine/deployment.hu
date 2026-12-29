@@ -10,14 +10,14 @@ export interface Props {
 const { text, url, class: className = 'inline-block' } = Astro.props;
 
 const platforms = [
-  { network: 'facebook', title: 'Facebook Share', icon: 'tabler:brand-facebook', withText: false },
-  { network: 'linkedin', title: 'Linkedin Share', icon: 'tabler:brand-linkedin', withText: true },
-  { network: 'mail', title: 'Email Share', icon: 'tabler:mail', withText: true },
+  { network: 'facebook', title: 'Megosztás Facebookon', icon: 'tabler:brand-facebook', withText: false },
+  { network: 'linkedin', title: 'Megosztás LinkedInen', icon: 'tabler:brand-linkedin', withText: true },
+  { network: 'mail', title: 'Megosztás e-mailben', icon: 'tabler:mail', withText: true },
 ] as const;
 ---
 
 <div class={className}>
-  <span class="align-super font-bold text-muted">Share:</span>
+  <span class="align-super font-bold text-muted">Megosztás:</span>
   {platforms.map(({ network, title, icon, withText }) => (
     <button
       class="ml-2"

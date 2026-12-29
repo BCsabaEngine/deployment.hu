@@ -4,7 +4,6 @@ import Image from '~/components/common/Image.astro';
 import PostTags from '~/components/blog/Tags.astro';
 import PostMeta from '~/components/blog/PostMeta.astro';
 
-import { APP_BLOG } from '~/config';
 import type { Post } from '~/types';
 
 import { getPermalink } from '~/utils/permalinks';
@@ -18,14 +17,12 @@ export interface Props {
 const { post } = Astro.props;
 const image = (await findImage(post.image)) as ImageMetadata | undefined;
 
-const link = APP_BLOG.post.isEnabled ? getPermalink(post.permalink) : '';
-const ImageWrapper = link ? 'a' : Fragment;
-const wrapperProps = link ? { class: 'relative block group', href: link } : {};
+const link = getPermalink(post.permalink);
 ---
 
 <article class={`card grid gap-6 md:gap-8 p-4 md:p-5 ${REVEAL} ${image ? 'md:grid-cols-2' : ''}`}>
   {image && (
-    <ImageWrapper {...wrapperProps}>
+    <a class="relative block group" href={link}>
       <div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden img-placeholder rounded-2xl">
         <Image
           src={image}
@@ -40,7 +37,7 @@ const wrapperProps = link ? { class: 'relative block group', href: link } : {};
           decoding="async"
         />
       </div>
-    </ImageWrapper>
+    </a>
   )}
   <div class="mt-2">
     <header>
@@ -50,13 +47,9 @@ const wrapperProps = link ? { class: 'relative block group', href: link } : {};
         </span>
       </div>
       <h2 class="card-title">
-        {link ? (
-          <a class="card-link" href={link}>
-            {post.title}
-          </a>
-        ) : (
-          post.title
-        )}
+        <a class="card-link" href={link}>
+          {post.title}
+        </a>
       </h2>
     </header>
 

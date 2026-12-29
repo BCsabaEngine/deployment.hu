@@ -21,27 +21,21 @@ export interface I18NConfig {
 }
 
 export interface AppBlogConfig {
-  isEnabled: boolean;
   postsPerPage: number;
   isRelatedPostsEnabled: boolean;
   relatedPostsCount: number;
   post: {
-    isEnabled: boolean;
-    permalink: string;
     robots: { index: boolean; follow: boolean };
   };
   list: {
-    isEnabled: boolean;
     pathname: string;
     robots: { index: boolean; follow: boolean };
   };
   category: {
-    isEnabled: boolean;
     pathname: string;
     robots: { index: boolean; follow: boolean };
   };
   tag: {
-    isEnabled: boolean;
     pathname: string;
     robots: { index: boolean; follow: boolean };
   };
@@ -87,6 +81,9 @@ export const I18N: I18NConfig = {
   textDirection: 'ltr',
 };
 
+export const TAGLINE =
+  'Tech-Lead bérlés, platform-építés és egyedi, saját tulajdonú AI-megoldások – Balázs Csaba szabadúszó termékfejlesztő oldala.';
+
 export const METADATA: MetaDataConfig = {
   title: {
     default: 'Balázs Csaba: Tech-Lead bérlés, platform és AI',
@@ -102,33 +99,26 @@ export const METADATA: MetaDataConfig = {
     type: 'website',
     siteName: 'deployment.hu',
     locale: 'hu_HU',
-    images: [{ url: '~/assets/images/default.png', width: 1200, height: 628 }],
+    images: [{ url: '~/assets/images/default.png' }],
   },
 };
 
 export const APP_BLOG: AppBlogConfig = {
-  isEnabled: true,
   postsPerPage: 6,
   isRelatedPostsEnabled: true,
   relatedPostsCount: 4,
   post: {
-    isEnabled: true,
-    // Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
-    permalink: '/blog/%slug%',
     robots: { index: true, follow: true },
   },
   list: {
-    isEnabled: true,
     pathname: 'blog',
     robots: { index: true, follow: true },
   },
   category: {
-    isEnabled: true,
     pathname: 'kategoria',
     robots: { index: true, follow: true },
   },
   tag: {
-    isEnabled: true,
     pathname: 'cimke',
     robots: { index: false, follow: true },
   },

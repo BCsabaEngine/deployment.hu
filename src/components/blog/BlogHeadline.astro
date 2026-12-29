@@ -9,5 +9,5 @@ const title = await Astro.slots.render('default');
 
 <header class="mb-8 md:mb-12">
   <h1 class="display text-heading break-words text-[clamp(2.5rem,8vw,6rem)]" set:html={title} />
-  {subtitle && <div class="mt-4 max-w-xl text-xl text-muted" set:html={subtitle} />}
+  {subtitle && <div class="mt-4 max-w-xl text-xl text-muted">{subtitle}</div>}
 </header>

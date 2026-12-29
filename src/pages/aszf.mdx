@@ -5,6 +5,9 @@ description: 'Általános Szerződési Feltételek Tech-Lead bérlésre, platfor
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
+import ContactLink from '~/components/ui/ContactLink.astro';
+import { COMPANY } from '~/config';
+
 Jelen Általános Szerződési Feltételek („ÁSZF”) a Szolgáltató és a Megrendelő között a deployment.hu weboldalon kínált szolgáltatások igénybevétele kapcsán létrejövő jogviszonyokra vonatkoznak.
 
 ## 1. Bevezető rendelkezések
@@ -15,12 +18,12 @@ A jelen ÁSZF-ben nem szabályozott kérdésekben a Polgári Törvénykönyvről
 
 ## 2. A Szolgáltató adatai
 
-**A Szolgáltató neve:** Balázs Csaba e.v. (a továbbiakban: „Szolgáltató”)
+**A Szolgáltató neve:** {COMPANY.name} (a továbbiakban: „Szolgáltató”)
 
-- Székhelye: 2120 Dunakeszi, Szent László utca 3.
-- Adószám: 92251108-2-33
-- E-mail címe: [hello@deployment.hu](mailto:hello@deployment.hu)
-- Telefonszáma: +36 70 773 4152
+- Székhelye: {COMPANY.address}
+- Adószám: {COMPANY.taxNumber}
+- E-mail címe: <ContactLink type="email" />
+- Telefonszáma: {COMPANY.phone}
 
 ## 3. A szolgáltatások köre
 
@@ -86,4 +89,4 @@ A Szolgáltató fenntartja a jogot, hogy a jelen ÁSZF-et bármikor módosítsa.
 
 Dunakeszi, 2026. augusztus 1.
 
-Balázs Csaba e.v.
+<p>{COMPANY.name}</p>

@@ -19,7 +19,7 @@ const { title, subtitle, groups, id, isTinted = false } = Astro.props;
           <ul class="flex flex-wrap gap-3">
             {group.items.map(({ name, icon }) => (
               <li class="inline-flex items-center gap-2 rounded-full border border-border py-2 pl-2 pr-4 font-semibold text-heading">
-                <Icon name={icon} class="size-8 rounded-full bg-primary text-on-primary p-1.5" />
+                <Icon name={icon} class="icon-badge size-8 p-1.5" />
                 {name}
               </li>
             ))}

@@ -1,7 +1,6 @@
 ---
 import { getPermalink } from '~/utils/permalinks';
 
-import { APP_BLOG } from '~/config';
 import type { Post } from '~/types';
 
 export interface Props {
@@ -16,13 +15,9 @@ const { tags, class: className = 'text-sm' } = Astro.props;
   <ul class={className}>
     {tags.map((tag) => (
       <li class="inline-block mr-2 mb-2 rounded-full border border-border bg-surface py-1 px-3 lowercase font-medium">
-        {!APP_BLOG.tag.isEnabled ? (
-          tag.title
-        ) : (
-          <a href={getPermalink(tag.slug, 'tag')} class="text-muted hover:text-heading">
-            {tag.title}
-          </a>
-        )}
+        <a href={getPermalink(tag.slug, 'tag')} class="text-muted hover:text-heading">
+          {tag.title}
+        </a>
       </li>
     ))}
   </ul>

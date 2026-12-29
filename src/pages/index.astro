@@ -9,7 +9,7 @@ import ContactCta from '~/components/widgets/ContactCta.astro';
 import OpenSourceNote from '~/components/ui/OpenSourceNote.astro';
 
 import ExternalLink from '~/components/ui/ExternalLink.astro';
-import { getSocialUrl } from '~/config';
+import { getSocialUrl, TAGLINE } from '~/config';
 import { getPermalink } from '~/utils/permalinks';
 import { serviceJsonLd } from '~/utils/structuredData';
 
@@ -19,7 +19,6 @@ const description =
   'Tech-Lead bérlés, platform-építés és egyedi, helyben futó AI-megoldások cégeknek. Balázs Csaba szabadúszó, aki a döntéstől a prod-ig veled marad.';
 
 const metadata = {
-  title: 'Balázs Csaba: Tech-Lead bérlés, platform és AI',
   ignoreTitleTemplate: true,
   description,
   jsonLd: serviceJsonLd(description),
@@ -31,7 +30,7 @@ const metadata = {
     heading="Balázs Csaba – szabadúszó termékfejlesztő"
     ghost="SZABADÚSZÓ"
     words={['TERMÉK', 'FEJLESZTŐ']}
-    subtitle="Tech-Lead bérlés, platform-építés és egyedi, saját tulajdonú AI-megoldások – Balázs Csaba szabadúszó termékfejlesztő oldala."
+    subtitle={TAGLINE}
     image={{ src: '~/assets/images/portre-cutout.png', alt: 'Balázs Csaba, szabadúszó termékfejlesztő portréja' }}
     action={{ variant: 'primary', text: 'Foglalj időpontot', href: getPermalink('/kapcsolat') }}
   />

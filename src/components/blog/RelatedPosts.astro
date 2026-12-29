@@ -11,8 +11,7 @@ export interface Props {
 
 const { post } = Astro.props;
 
-const posts =
-  APP_BLOG.isEnabled && APP_BLOG.isRelatedPostsEnabled ? await getRelatedPosts(post, APP_BLOG.relatedPostsCount) : [];
+const posts = APP_BLOG.isRelatedPostsEnabled ? await getRelatedPosts(post, APP_BLOG.relatedPostsCount) : [];
 ---
 
 {posts.length > 0 && (

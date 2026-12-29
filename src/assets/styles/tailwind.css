@@ -11,6 +11,7 @@
   --color-primary: var(--aw-color-primary);
   --color-on-primary: var(--aw-color-on-primary);
   --color-band: var(--aw-color-band);
+  --color-cream: var(--aw-color-cream);
   --color-page: var(--aw-color-bg-page);
   --color-default: var(--aw-color-text-default);
   --color-muted: var(--aw-color-text-muted);
@@ -114,7 +115,32 @@
 }
 
 @utility arrow-dot {
-  @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary;
+  @apply icon-badge inline-flex size-11 shrink-0 items-center justify-center;
+}
+
+/* yellow disc behind an icon; size and padding are set where it is used */
+@utility icon-badge {
+  @apply rounded-full bg-primary text-on-primary;
+}
+
+/* page width and side gutters */
+@utility container-site {
+  @apply mx-auto max-w-7xl px-4 md:px-6;
+}
+
+/* reading column of a blog post */
+@utility article-column {
+  @apply mx-auto max-w-3xl px-4 sm:px-6;
+}
+
+/* sentence-sized headline on the black bands */
+@utility statement-title {
+  @apply font-heading text-3xl md:text-5xl font-bold leading-[1.1] tracking-[-0.04em] text-heading;
+}
+
+/* short yellow bar under a headline */
+@utility accent-rule {
+  @apply h-1 w-24 rounded-full bg-primary;
 }
 
 @utility field {

@@ -1,6 +1,4 @@
 ---
-import { APP_BLOG } from '~/config';
-
 import PostPanel from '~/components/blog/PostPanel.astro';
 
 import { findLatestPosts } from '~/utils/blog';
@@ -14,7 +12,7 @@ export interface Props {
 const { title, linkText, count } = Astro.props;
 const information = await Astro.slots.render('information');
 
-const posts = APP_BLOG.isEnabled ? await findLatestPosts(count) : [];
+const posts = await findLatestPosts(count);
 ---
 
 {posts.length > 0 && <PostPanel {...{ title, linkText, information, posts }} />}

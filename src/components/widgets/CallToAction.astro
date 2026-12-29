@@ -1,7 +1,7 @@
 ---
 import ArrowDot from '~/components/ui/ArrowDot.astro';
 import type { CallToAction } from '~/types';
-import { REVEAL_NO_QUEUE } from '~/utils/classes';
+import { BAND, REVEAL_NO_QUEUE } from '~/utils/classes';
 
 interface Props {
   title: string;
@@ -13,25 +13,23 @@ const { title, subtitle, actions } = Astro.props;
 
 // short titles get the giant uppercase setting, whole sentences stay readable
 const titleClass =
-  title.length > 40
-    ? 'font-heading text-3xl md:text-5xl font-bold leading-[1.1] tracking-[-0.04em] max-w-3xl'
-    : 'display text-[clamp(2.5rem,8vw,6.5rem)] max-w-4xl';
+  title.length > 40 ? 'statement-title max-w-3xl' : 'display text-[clamp(2.5rem,8vw,6.5rem)] max-w-4xl';
 ---
 
-<section class="dark bg-band text-default not-prose overflow-hidden">
-  <div class={`mx-auto max-w-7xl px-4 md:px-6 py-16 md:py-24 ${REVEAL_NO_QUEUE}`}>
+<section class={`${BAND} overflow-hidden`}>
+  <div class={`container-site py-16 md:py-24 ${REVEAL_NO_QUEUE}`}>
     <div class="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
       <div>
-        <h2 class={`text-heading ${titleClass}`} set:html={title} />
-        <p class="mt-6 max-w-xl text-lg text-muted" set:html={subtitle} />
+        <h2 class={`text-heading ${titleClass}`}>{title}</h2>
+        <p class="mt-6 max-w-xl text-lg text-muted">{subtitle}</p>
       </div>
       {actions.map(({ text, variant: _variant, ...action }) => (
         <a
-          class="group flex size-44 md:size-52 shrink-0 self-center flex-col items-center justify-center gap-3 rounded-full bg-[rgb(250_245_238)] p-5 text-center font-semibold text-black transition duration-200 motion-safe:hover:scale-105"
+          class="group flex size-44 md:size-52 shrink-0 self-center flex-col items-center justify-center gap-3 rounded-full bg-cream p-5 text-center font-semibold text-black transition duration-200 motion-safe:hover:scale-105"
           {...action}
         >
           <ArrowDot />
-          <span set:html={text} />
+          <span>{text}</span>
         </a>
       ))}
     </div>

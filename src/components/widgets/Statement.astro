@@ -8,12 +8,7 @@ const tagline = await Astro.slots.render('tagline');
 
 <WidgetWrapper isDark containerClass="py-16 md:py-24 lg:py-28">
   {tagline && <p class="eyebrow mb-6" set:html={tagline} />}
-  {title && (
-    <h2
-      class="max-w-4xl text-3xl md:text-5xl font-bold leading-[1.1] tracking-[-0.04em] text-heading font-heading"
-      set:html={title}
-    />
-  )}
-  <div class="my-8 h-1 w-24 rounded-full bg-primary" aria-hidden="true"></div>
+  {title && <h2 class="statement-title max-w-4xl" set:html={title} />}
+  <div class="accent-rule my-8" aria-hidden="true"></div>
   {subtitle && <p class="max-w-2xl text-xl leading-relaxed text-muted" set:html={subtitle} />}
 </WidgetWrapper>

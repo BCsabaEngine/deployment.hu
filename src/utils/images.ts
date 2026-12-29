@@ -7,7 +7,7 @@ const localImages = import.meta.glob<{ default: ImageMetadata }>(
 );
 
 /**
- * Resolves an `~/assets/images/…` path to its ImageMetadata (`null` if there is no such file).
+ * Resolves an `~/assets/images/…` path to its ImageMetadata; throws if there is no such file, so it fails the build.
  * Anything else (ImageMetadata, a URL, a `public/` path, `null`, `undefined`) is returned as it is.
  */
 export const findImage = async (
@@ -16,7 +16,8 @@ export const findImage = async (
   if (typeof imagePath !== 'string' || !imagePath.startsWith('~/assets/images')) return imagePath;
 
   const loader = localImages[imagePath.replace('~/', '/src/')];
-  return loader ? (await loader()).default : null;
+  if (!loader) throw new Error(`Image not found: ${imagePath}`);
+  return (await loader()).default;
 };
 
 const OG_WIDTH = 1200;

@@ -5,16 +5,19 @@ description: 'A deployment.hu adatkezelése érthetően: milyen személyes adato
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
+import ContactLink from '~/components/ui/ContactLink.astro';
+import { COMPANY } from '~/config';
+
 Jelen Adatvédelmi tájékoztató („Tájékoztató”) az alábbiakban pontokba szedett adatkezelési tevékenységek során kezelt személyes adatokkal kapcsolatban tájékoztatja az érintettet az Európai Parlament és a Tanács (EU) 2016/679 rendelete („GDPR”) 13. és 14. cikke alapján.
 
 ## 1. Az adatkezelő és elérhetőségei
 
-**Az adatkezelő neve:** Balázs Csaba e.v. (a továbbiakban: „Adatkezelő”)
+**Az adatkezelő neve:** {COMPANY.name} (a továbbiakban: „Adatkezelő”)
 
-- Székhelye: 2120 Dunakeszi, Szent László utca 3.
-- Adószám: 92251108-2-33
-- E-mail címe: [hello@deployment.hu](mailto:hello@deployment.hu)
-- Telefonszáma: +36 70 773 4152
+- Székhelye: {COMPANY.address}
+- Adószám: {COMPANY.taxNumber}
+- E-mail címe: <ContactLink type="email" />
+- Telefonszáma: {COMPANY.phone}
 
 ## 2. Az érintett adatainak kezelése a szolgáltatás igénybevételével kapcsolatban
 
@@ -89,7 +92,7 @@ Ha az Érintett elektronikus úton nyújtotta be kérelmét, a kért informáci�
 
 ### 3.2. A helyesbítéshez való jog
 
-Az Érintett jogosult a rá vonatkozó személyes adatok helyesbítését, illetve – hiányos adatok esetén – kiegészítését kérni. A kérést kizárólag írásban, postai úton a 2120 Dunakeszi, Szent László utca 3. címre küldött levélben, vagy a [hello@deployment.hu](mailto:hello@deployment.hu) címre küldött e-mailben lehet előterjeszteni; telefonos kérés esetén azt írásban is meg kell erősíteni. A kérelemben meg kell jelölni, mely adatok pontatlanok vagy hiányosak, és mi a pontos, teljes körű adat.
+Az Érintett jogosult a rá vonatkozó személyes adatok helyesbítését, illetve – hiányos adatok esetén – kiegészítését kérni. A kérést kizárólag írásban, postai úton a {COMPANY.address} címre küldött levélben, vagy a <ContactLink type="email" /> címre küldött e-mailben lehet előterjeszteni; telefonos kérés esetén azt írásban is meg kell erősíteni. A kérelemben meg kell jelölni, mely adatok pontatlanok vagy hiányosak, és mi a pontos, teljes körű adat.
 
 Az Adatkezelő a helyesbítés, kiegészítés teljesítését követően haladéktalanul tájékoztatja azokat, akikkel az Érintett adatait korábban közölte, kivéve, ha ez lehetetlen vagy aránytalan erőfeszítést igényelne.
 
@@ -145,4 +148,4 @@ A honlap jelenleg nem használ statisztikai, marketing- vagy egyéb harmadik fé
 
 Dunakeszi, 2026. augusztus 1.
 
-Balázs Csaba e.v.
+<p>{COMPANY.name}</p>

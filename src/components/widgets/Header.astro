@@ -5,10 +5,10 @@ import ToggleMenu from '~/components/common/ToggleMenu.astro';
 import Button from '~/components/ui/Button.astro';
 
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
-import type { CallToAction } from '~/types';
+import type { CallToAction, Link } from '~/types';
 
 export interface Props {
-  links: Array<{ text: string; href: string }>;
+  links: Array<Link>;
   actions: Array<CallToAction>;
 }
 
@@ -19,7 +19,7 @@ const currentPath = getPermalink(Astro.url.pathname);
 
 <header id="header" class="sticky dark top-0 z-40 flex-none mx-auto w-full text-default" data-aw-sticky-header>
   <div class="absolute inset-0 bg-band"></div>
-  <div class="relative mx-auto w-full max-w-7xl py-3 px-4 md:px-6 lg:flex lg:items-center lg:justify-between lg:gap-4">
+  <div class="container-site relative w-full py-3 lg:flex lg:items-center lg:justify-between lg:gap-4">
     <div class="flex items-center justify-between">
       <a class="flex items-center" href={getHomePermalink()}>
         <Logo />
@@ -30,7 +30,7 @@ const currentPath = getPermalink(Astro.url.pathname);
     </div>
     <nav
       class="items-center w-full lg:w-auto hidden lg:flex overflow-y-auto overflow-x-hidden lg:overflow-visible"
-      aria-label="Main navigation"
+      aria-label="Fő navigáció"
     >
       <ul class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-2xl lg:text-sm font-medium">
         {links.map(({ text, href }) => (
@@ -48,7 +48,10 @@ const currentPath = getPermalink(Astro.url.pathname);
         ))}
       </ul>
     </nav>
-    <div class="hidden lg:flex items-center justify-between lg:justify-end fixed lg:static bottom-0 left-0 w-full lg:w-auto p-3 lg:p-0">
+    <div
+      class="hidden lg:flex items-center justify-between lg:justify-end fixed lg:static bottom-0 left-0 w-full lg:w-auto p-3 lg:p-0"
+      data-aw-header-actions
+    >
       <div class="flex">
         <ToggleTheme />
       </div>

@@ -1,5 +1,5 @@
 ---
-import { APP_BLOG, SITE } from '~/config';
+import { SITE } from '~/config';
 import { getAsset } from '~/utils/permalinks';
 ---
 
@@ -7,6 +7,4 @@ import { getAsset } from '~/utils/permalinks';
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <link rel="sitemap" href={getAsset('/sitemap-index.xml')} />
-{APP_BLOG.isEnabled && (
-  <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href={getAsset('/rss.xml')} />
-)}
+<link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href={getAsset('/rss.xml')} />

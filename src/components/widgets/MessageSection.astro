@@ -1,7 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Button from '~/components/ui/Button.astro';
-import type { CallToAction } from '~/types';
+import type { CallToAction, Link } from '~/types';
+import { BAND } from '~/utils/classes';
 
 export interface Props {
   srLabel: string;
@@ -10,13 +11,13 @@ export interface Props {
   description?: string;
   actions?: CallToAction[];
   linksTitle?: string;
-  links?: { text: string; href: string }[];
+  links?: Link[];
 }
 
 const { srLabel, title, message, description, actions = [], linksTitle, links = [] } = Astro.props;
 ---
 
-<section class="dark bg-band text-default not-prose">
+<section class={BAND}>
   <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-24 text-center">
     <h1 class="display leading-none text-8xl md:text-[14rem]">
       <span class="sr-only">{srLabel}</span>
