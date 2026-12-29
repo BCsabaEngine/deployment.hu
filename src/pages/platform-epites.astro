@@ -5,12 +5,14 @@ import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Statement from '~/components/widgets/Statement.astro';
 import ContactCta from '~/components/widgets/ContactCta.astro';
+import TechStack from '~/components/widgets/TechStack.astro';
+import { backend, data, frontend, infra, workflow } from '~/data/stack';
 import ContentHeading from '~/components/ui/ContentHeading.astro';
 
 const metadata = {
-  title: 'Platform-építés és DevOps',
+  title: 'Platform-építés: DevOps, felhő, Kubernetes',
   description:
-    'Platform engineering fejlesztőcsapatoknak: közös alap, egységes logolás, telepítés és dokumentáció, hogy minden csapat egyformán gyorsan haladjon.',
+    'Platform-építés fejlesztőcsapatoknak: közös alap Kubernetesen, AWS-en vagy Azure-ban, egységes logolás, CI/CD, telepítés és dokumentáció.',
 };
 ---
 
@@ -97,6 +99,13 @@ const metadata = {
       </p>
     </Fragment>
   </Content>
+
+  <TechStack
+    isTinted
+    title="Amire a platformot építem"
+    subtitle="Az infrastruktúrától a frontendig: ezekben vagyok jártas, és ezekért felelősséget vállalok."
+    groups={[infra, backend, data, frontend, workflow]}
+  />
 
   <ContactCta
     title="Platform csapatra van szükséged, vagy csak szeretnéd tudni, hol tart most a ti platformotok?"

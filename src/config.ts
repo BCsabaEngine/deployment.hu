@@ -89,7 +89,7 @@ export const I18N: I18NConfig = {
 
 export const METADATA: MetaDataConfig = {
   title: {
-    default: 'deployment.hu – Tech-Lead bérlés, Platform-építés, AI megoldások',
+    default: 'Balázs Csaba: Tech-Lead bérlés, platform és AI',
     template: '%s – deployment.hu',
   },
   description:
