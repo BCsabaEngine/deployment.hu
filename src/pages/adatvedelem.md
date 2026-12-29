@@ -1,6 +1,7 @@
 ---
-title: 'Adatvédelmi tájékoztató'
-description: 'Adatvédelmi tájékoztató: milyen személyes adatokat kezel a deployment.hu, milyen célból és meddig, és milyen jogaid vannak a GDPR alapján.'
+title: 'Adatvédelem: GDPR-tájékoztató és sütik'
+heading: 'Adatvédelmi tájékoztató'
+description: 'A deployment.hu adatkezelése érthetően: milyen személyes adatokat kezel, milyen célból és meddig, milyen jogaid vannak, és használ-e sütiket.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

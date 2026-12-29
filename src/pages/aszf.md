@@ -1,6 +1,7 @@
 ---
-title: 'Általános Szerződési Feltételek'
-description: 'A deployment.hu-n kínált szolgáltatások Általános Szerződési Feltételei: a Balázs Csaba e.v. és a megrendelő közötti jogviszony szabályai.'
+title: 'ÁSZF: a szolgáltatások feltételei'
+heading: 'Általános Szerződési Feltételek'
+description: 'Általános Szerződési Feltételek Tech-Lead bérlésre, platform-építésre és AI-megoldásokra: szerződéskötés, díjazás, titoktartás és felelősség.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
