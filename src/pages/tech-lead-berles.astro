@@ -5,11 +5,13 @@ import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Statement from '~/components/widgets/Statement.astro';
 import ContactCta from '~/components/widgets/ContactCta.astro';
+import TechStack from '~/components/widgets/TechStack.astro';
+import { backend, data, frontend, infra, workflow } from '~/data/stack';
 
 const metadata = {
-  title: 'Tech-Lead bérlés fejlesztőcsapatoknak',
+  title: 'Tech-Lead bérlés: hands-on szakmai vezetés',
   description:
-    'Tech-Lead bérlés szoftverfejlesztő csapatoknak: technológiai irány, mentorálás, DevOps-szemlélet – személyes garanciával, hogy a rendszer prod-ig jut.',
+    'Tech-Lead bérlés fejlesztőcsapatoknak: technológiai irány, mentorálás és hands-on kódolás, személyes garanciával, hogy a rendszer prod-ig jut.',
 };
 ---
 
@@ -115,6 +117,13 @@ const metadata = {
       </p>
     </Fragment>
   </Content>
+
+  <TechStack
+    isTinted
+    title="A stack, amiért felelősséget vállalok"
+    subtitle="Hands-on vagyok, napi tapasztalattal: nemcsak tanácsot adok, hanem kódolok is – a feladatot magam is elvégzem, és meg is mutatom, hogyan kell."
+    groups={[frontend, backend, data, infra, workflow]}
+  />
 
   <ContactCta
     title="Szeretnéd, hogy a Te rendszered is Prod-ra jusson – garantáltan?"

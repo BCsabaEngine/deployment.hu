@@ -151,6 +151,17 @@ export interface Steps extends Widget {
   items: Array<Item>;
 }
 
+export interface StackGroup {
+  title: string;
+  items: Array<{ name: string; icon: string }>;
+}
+
+export interface TechStack extends Widget {
+  title: string;
+  subtitle?: string;
+  groups: Array<StackGroup>;
+}
+
 export interface Content extends Widget {
   image?: Image;
   items?: Array<Item>;

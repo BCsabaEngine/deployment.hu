@@ -1,6 +1,6 @@
 ---
 title: 'Általános Szerződési Feltételek'
-description: 'A deployment.hu szolgáltatásainak igénybevételére vonatkozó Általános Szerződési Feltételek.'
+description: 'A deployment.hu-n kínált szolgáltatások Általános Szerződési Feltételei: a Balázs Csaba e.v. és a megrendelő közötti jogviszony szabályai.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

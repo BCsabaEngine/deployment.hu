@@ -1,6 +1,6 @@
 ---
 title: 'Adatvédelmi tájékoztató'
-description: 'A deployment.hu adatkezelési gyakorlatáról szóló tájékoztató a GDPR alapján.'
+description: 'Adatvédelmi tájékoztató: milyen személyes adatokat kezel a deployment.hu, milyen célból és meddig, és milyen jogaid vannak a GDPR alapján.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
