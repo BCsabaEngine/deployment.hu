@@ -13,7 +13,7 @@ const { post, iconClass } = Astro.props;
 const classes = [iconClass, 'inline-block -mt-0.5'];
 ---
 
-<Icon name="tabler:clock" class:list={classes} />
+<Icon name="tabler:clock" class:list={classes} />{' '}
 <time datetime={post.publishDate.toISOString()} class="inline-block">
   {getFormattedDate(post.publishDate)}
 </time>

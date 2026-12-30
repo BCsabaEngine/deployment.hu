@@ -33,13 +33,8 @@ const metadata = deepMerge<MetaData>(
     jsonLd: blogPostingJsonLd(post, url, typeof image === 'string' ? image : image?.src),
     openGraph: {
       type: 'article',
-      ...(image
-        ? {
-            images: [
-              typeof image === 'string' ? { url: image } : { url: image.src, width: image.width, height: image.height },
-            ],
-          }
-        : {}),
+      // the `~/assets/…` path, not `image.src`: `adaptOpenGraphImages` resizes the imported image itself
+      ...(typeof post.image === 'string' ? { images: [{ url: post.image }] } : {}),
     },
   },
   { ...post.metadata, canonical: post.metadata?.canonical || url }

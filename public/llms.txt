@@ -13,6 +13,10 @@
 - [Blog](https://deployment.hu/blog/): Írások AI bevezetésről, tech-lead munkáról és platform-építésről.
 - [Kapcsolat](https://deployment.hu/kapcsolat/): Elérhetőségek és időpontfoglalás egy online találkozóra.
 
+## Blogbejegyzések
+
+- [Miért éppen deployment.hu?](https://deployment.hu/blog/miert-deployment/): Miért a telepítést, üzembe állítást jelentő szó lett a domain neve, a repülőtéri szoftverfejlesztéstől az AI-infrastruktúráig.
+
 ## Profilok
 
 - [LinkedIn](https://www.linkedin.com/in/balazscsaba/): Balázs Csaba szakmai profilja.

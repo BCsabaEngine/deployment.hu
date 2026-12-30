@@ -1,0 +1,83 @@
+---
+title: Miért éppen deployment.hu?
+draft: false
+publishDate: 2026-12-05
+excerpt: 'A deployment magyarul telepítést, üzembe állítást jelent. Elmesélem, miért volt fontos számomra, hogy éppen ez a szó írja le mindazt, amivel foglalkozom.'
+image: ~/assets/images/blog/miert-deployment.jpg
+---
+
+import { getPermalink } from '~/utils/permalinks';
+
+Húsz-egynéhány éve ülök a számítógép előtt, pontosan ugyanennyi ideje foglalkozom hagyományos szoftverfejlesztéssel, és ezalatt rengeteg kódot építettem. Az elejétől kezdve fontos volt számomra, hogy ezek a kódok ne csak az én gépemen fussanak, hanem máshol is, vagyis éles üzembe is lehessen őket állítani.
+
+## Amikor a telepítés is ránk várt
+
+Az első munkahelyemen, ahol a repülőtéren fejlesztettünk szoftvert, annyira kicsi volt a csapat, hogy amit megírtunk, azt gyakorlatilag nekünk is kellett telepítenünk. Nem volt hozzá feltétlenül külön csapat, inkább csak szakértők álltak rendelkezésre, úgyhogy bele kellett folynunk a telepítési eljárásba.
+
+Az igazi áttörést azonban a saját cégem hozta, amelyet 15 évig vezettem, előbb ügyvezetőként, később vezérigazgatóként, miközben a szakmaiságom végig megmaradt. Fontos volt, hogy a szoftvert az ügyfelek számára telepítsük is, és ami a legfontosabb, hogy 7/24-ben életben is tartsuk.
+
+Ezeket az alkalmazásokat akkor még az ügyfelek telephelyén üzemeltük be, változatos hardver- és szoftverinfrastruktúrákon kellett őket működésre bírnunk, és egyszerűen elengedhetetlen volt, hogy stabilan működjenek. Nem mondhattuk azt, hogy ez egy jó kis szoftver, majd az Ön csapata beüzemeli.
+
+Abban az időszakban a cégeknek nem is nagyon volt informatikai részlegük. Esetleg volt ott egy rendszergazda, aki a hálózatot és a számítógépeket felügyelte, és ő volt az egyetlen IT-szakember, így nem lehetett azt mondani, hogy mi csak előállítunk valamit, a beüzemelés pedig legyen másvalaki dolga.
+
+## Egy teher le, egy másik fel
+
+Később, amikor rendszerintegrátor cégekkel kezdtünk együtt dolgozni, leesett a vállunkról egy teher, de került is rá egy másik. Ezek a cégek ugyanis megkövetelték, hogy szabványos telepítési, azaz deployment eljárásokat kövessünk.
+
+Nem lehetett kibújni alóluk azzal, hogy márpedig mi ilyen és ilyen környezetbe szeretnénk telepíteni. A közép- és nagyvállalati környezet mindig adott volt, és nekünk kellett hozzá alkalmazkodnunk.
+
+## Aztán jött a felhő
+
+Amikor beköszöntött az internetes éra, már mindent az interneten disztribútáltunk, majd pár év, talán egy évtized múltán átcsaptunk a felhős infrastruktúrába. A régi embereknek nagyon nagy kihívást jelentett, hogy felhős környezetben is tudjanak valamit üzemeltetni. Látszólag könnyebb a dolog, hiszen csak felrakjuk a felhőbe, a gyakorlatban viszont sokkal nehezebb.
+
+Olyan, korábban szokatlan fogalmakkal kellett megismerkednünk, mint a terheléselosztás és a skálázás, és nem utolsósorban biztonsági kérdésekkel is foglalkoznunk kellett, hiszen ezek a szoftverek a publikus interneten voltak elérhetők. (Mivel nem számológépekről meg Paint-féle rajzolgatós programocskákról volt szó, az ügyfelek adatainak 150%-ban védettnek kellett lenniük.)
+
+## Kevesen vagyunk
+
+Abban az időben kevés fejlesztő tudta megugrani azt a szintet, hogy a fejlesztésen kívül a telepítési eljárások jellegével, működési módjával és filozófiájával is tisztában legyen. Elvált egymástól a két út: valaki megmaradt fejlesztőnek, más pedig kizárólagosan átment a DevOps irányba, hogy konténerekkel, Dockerrel, esetleg Docker Compose-zal, nagyvállalati környezetben pedig Kubernetesszel és Terraformmal foglalkozzon. Ebben én kiugrási lehetőséget láttam akkor, és látok most is.
+
+Ma is igaz, hogy kevesen csinálják ezt szívesen, sőt egyáltalán kevesen birtokolják azt a komplex tudást, amellyel valaki nemcsak érti az alkalmazásokat, a mindenféle programozói technológiákat, infrastruktúrákat, service busokat, Kafkákat és GraphQL-eket, hanem mindezt ki is tudja telepíteni különböző környezetekbe.
+
+Nem véletlenül alakult ki a full stack fejlesztő kifejezés arra, aki a fejlesztés frontend és backend vonalát egyaránt jól le tudja fedni. Aki azonban emellett üzembe is tudja állítani a munkáját, és a DevOps-os részekhez is ért, azt hívják igazán full stack fejlesztőnek. Én rendelkezem ezzel a tudással, és a <a href={getPermalink('/tech-lead-berles')}>Tech-Lead bérlés</a> keretében egy meglévő csapatba is be tudok állni.
+
+## A váz, amelyre minden épül
+
+Menjünk még egy kicsit tovább, ahhoz a szerepkörhöz, amelyet szintén képviselek, és amely a legjobban kötődik a deployment fogalmához. Azoknak az üzembe állító rendszereknek, amelyeken a DevOps-osok dolgozni tudnak, előbb meg kell tervezni a vázát, utána pedig implementálni is kell őket.
+
+Ha egy nagyvállalati környezetben készen kapjuk a Kubernetest, és a fejlesztők a DevOps-osokkal együtt dolgozhatnak az Azure DevOps felületein, nincs sok tennivalónk, egy pár paramétert be tudunk állítani. De ha azt a kérdést teszik fel, hogy kellene ez a szoftver, és milyen környezetben indítsuk el, akkor a szoftvertervezés, a fejlesztés és az üzembe állítás mellett az infrastruktúra tervezésének kérdéseire is válaszolni kell, és ez bizony nem könnyű terep.
+
+Mindenkinek van egy kedvence, egy fókuszpontja, amelyet ideálisnak tart. A régimódi rendszergazdák nagyon hisznek a parancssoros alkalmazásfuttatásban, vannak, akik a PHP-s világban maradtak, mások pedig a PM2 nevű futtatórendszert használják. Megint mások VPS-ekben gondolkodnak, hiszen „a VPS-t egy kattintással el tudom indítani, root felhasználó vagyok, én vagyok a világ ura, mindent meg tudok csinálni rajta”. Ez kényelmes, de nem biztonságos!
+
+Az egyetlen VPS-re épülő rendszerekből tovább kell tudnunk lépni a jól skálázható, hibabiztos, 7/24-ben működő, nagy uptime-mal rendelkező klaszterek felé, amelyeket ma általában Kubernetesszel valósítanak meg. Ezek az infrastruktúrák bizonyos értelemben túl nagyok egy kis- és középvállalatnak, ugyanakkor kevés node-dal már olcsón is elérhetőek.
+
+Ennek az egésznek a megtervezése olyan komoly feladat, amely nekem nagyon tetszik, és a <a href={getPermalink('/platform-epites')}>Platform-építés</a> pontosan erről szól.
+
+## Most az AI-on a sor
+
+2022 végén jött a ChatGPT, amellyel az elején még csak beszélgetni lehetett. Az elmúlt 18 hónapban azonban a harness fogalmának megjelenésével az AI-infrastruktúra tervezése pontosan ugyanarra a szintre ért, mint korábban a szoftverek futtatására szolgáló infrastruktúráé.
+
+Pontosan kell látni és pontosan kell ismerni a lehetőségeket. A teljes, 100%-os lehetőséghalmazból szinte soha nem lehet és nem is kell 25%-nál többet felhasználni. De hogy melyik az a negyed, amelyet nem csak költség, hanem praktikusság oldaláról is igénybe kell vennünk, az nehéz döntés, amely akár folyamatosan változhat is.
+
+A konkrét, telepített szoftvereket pedig jó pár éve felváltották a SaaS-alapú hozzáférések. Ha azt gondoljuk, hogy ez már önmagában tizenkilenc, akkor az AI erre még lapot húzott, mert az infrastruktúra tervezése még eggyel bonyolultabb lett.
+
+Arról is döntenünk kell, hogy egy-egy ilyen szolgáltatást ingyenes, self-hosted vagy valamilyen publikus LLM-megoldásra építve vegyünk igénybe, és ezek a lehetőségek ráadásul menet közben is változni tudnak.
+
+## Amit ebben én vállalok
+
+Az én szerepem összességében az, hogy ezeket a megoldási lehetőségeket pontosan szintetizáljam, ki tudjak közülük választani, és segítsek az ügyfeleimnek eldönteni, hogy melyiket érdemes használniuk.
+
+Ilyenkor figyelembe veszem a cég méretét, és azt is, hogy a szomszéd cégnél már jártam, a két utcával odébb működő, hasonló méretű vállalkozásnál pedig láttam, melyek a bevált módszertanok. Erre kínálok olyan megoldást, amely éles üzembe állva valóban a cégnek válik az előnyére. Ezt a közös válogatást szolgálja az <a href={getPermalink('/ai-kerekasztal')}>AI kerekasztal</a>.
+
+## Tanácsadás és üzembeállítás
+
+Sok alkalommal találkozom egyrészt olyanokkal, akik meg tudják mondani, hogy valamit miért nem lehet megcsinálni, ők a kétkedők. Másrészt vannak azok a szakemberek, akik el tudják mondani, hogyan lenne jó megcsinálni, csakhogy náluk a munka a gondolatnál véget ér, mert vagy soha nem próbálták ki, vagy az implementációban már nem szeretnének részt venni.
+
+Én ezt a kettőt egyben vállalom, tanácsadással és üzembeállítással egyszerre foglalkozom. Fontosnak tartom, hogy a cégvezető lássa, milyen út vezet a megoldáshoz, még akkor is, ha ezt végül nem tőlem rendeli meg.
+
+Ha pedig tőlem, akkor én ezt egyszerűen megvalósítom neki, együtt éles üzembe állítjuk, és a munkával akkor végeztünk, amikor minden felhasználó sikeresen átvette a belépési nevét és jelszavát. Ha a válasz egy saját tulajdonú, akár helyben futó rendszer, akkor ez az <a href={getPermalink('/ai-hibrid-megoldasok')}>AI hibrid megoldások</a> terepe.
+
+## Ezért lett deployment
+
+Régebben úgy mondtuk, hogy productionba juttatjuk az alkalmazást, most inkább úgy fogalmazok, hogy éles üzembe állítjuk, és a megoldást szállítjuk le. Ez a skillset a mai világban gyakorlatilag elengedhetetlen, és a deployment.hu domain nevet, magát a deployment fogalmat én ezért választottam.
+
+Ha éppen egy ilyen döntés előtt állsz, <a href={getPermalink('/kapcsolat')}>írj nekem</a>, és nézzük meg együtt, mit érdemes üzembe állítani nálad.
