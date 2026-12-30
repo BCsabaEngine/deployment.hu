@@ -12,8 +12,8 @@ const { title, subtitle, titleClass, titleTag: TitleTag = 'h2' } = Astro.props;
 ---
 
 {(title || subtitle) && (
-  <div class="mb-8 md:mb-12 max-w-3xl">
+  <div class="mb-8 md:mb-12">
     {title && <TitleTag class={twMerge('section-title', titleClass)} set:html={title} />}
-    {subtitle && <p class="mt-4 text-muted text-xl">{subtitle}</p>}
+    {subtitle && <p class="mt-4 text-balance text-muted text-xl lg:text-lg">{subtitle}</p>}
   </div>
 )}

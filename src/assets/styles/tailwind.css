@@ -44,6 +44,21 @@
   }
 }
 
+/* no lone word on the last line: headings split evenly when they cannot fit on one */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+}
+
 #header.scroll > div:first-child {
   @apply bg-band/85 backdrop-blur-md;
 }
@@ -79,7 +94,7 @@
 }
 
 @utility section-title {
-  @apply font-heading text-4xl md:text-5xl font-bold leading-[1.05] tracking-[-0.04em] text-heading;
+  @apply font-heading text-4xl md:text-5xl lg:text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-heading;
 }
 
 @utility btn {
@@ -135,7 +150,7 @@
 
 /* sentence-sized headline on the black bands */
 @utility statement-title {
-  @apply font-heading text-3xl md:text-5xl font-bold leading-[1.1] tracking-[-0.04em] text-heading;
+  @apply font-heading text-3xl md:text-5xl lg:text-4xl font-bold leading-[1.1] tracking-[-0.04em] text-heading;
 }
 
 /* short yellow bar under a headline */
@@ -172,7 +187,7 @@
 }
 
 @utility card-title {
-  @apply text-xl sm:text-2xl font-semibold leading-tight tracking-tight mb-2 font-heading text-heading;
+  @apply text-xl sm:text-2xl lg:text-xl font-semibold leading-tight tracking-tight mb-2 font-heading text-heading;
 }
 
 @utility card-link {
@@ -204,5 +219,5 @@
 }
 
 @utility prose-site {
-  @apply prose lg:prose-xl dark:prose-invert prose-headings:font-heading prose-headings:tracking-tight prose-headings:font-bold prose-headings:text-heading prose-a:text-link prose-a:decoration-primary prose-a:decoration-2 prose-a:underline-offset-4;
+  @apply prose lg:prose-lg dark:prose-invert prose-headings:font-heading prose-headings:tracking-tight prose-headings:font-bold prose-headings:text-heading prose-a:text-link prose-a:decoration-primary prose-a:decoration-2 prose-a:underline-offset-4;
 }

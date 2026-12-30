@@ -5,23 +5,27 @@ import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import type { Features as Props } from '~/types';
 import { REVEAL_ONCE } from '~/utils/classes';
 
-const { title, items, id, isTinted = false } = Astro.props;
+const { title, subtitle, items, id, isTinted = false, isCentered = false } = Astro.props;
 ---
 
 <WidgetWrapper id={id} isTinted={isTinted}>
-  <Headline title={title} />
+  <Headline title={title} {...(subtitle ? { subtitle } : {})} />
 
   <div class="grid gap-5 sm:grid-cols-2">
-    {items.map(({ title: itemTitle, description, icon }) => (
-      <div class={REVEAL_ONCE}>
-        <div class:list={['card flex h-full flex-col gap-5 p-6 md:p-8', isTinted && 'bg-page']}>
-          {icon && <Icon name={icon} class="icon-badge size-12 p-3" />}
-          <div>
-            {itemTitle && <h3 class="card-title">{itemTitle}</h3>}
-            {description && <p class="text-muted text-lg">{description}</p>}
+    {items.map(({ title: itemTitle, description, icon }, index) => {
+      // an odd last card takes the full row below the pairs
+      const isWide = index === items.length - 1 && items.length % 2 === 1;
+      return (
+        <div class:list={[isWide && 'sm:col-span-2', REVEAL_ONCE]}>
+          <div class:list={['card flex h-full flex-col gap-5 p-6 md:p-8', isTinted && 'bg-page']}>
+            {icon && <Icon name={icon} class:list={['icon-badge size-12 p-3', isCentered && 'self-center']} />}
+            <div>
+              {itemTitle && <h3 class:list={['card-title', isCentered && 'text-center']}>{itemTitle}</h3>}
+              {description && <p class="text-muted text-lg lg:text-base">{description}</p>}
+            </div>
           </div>
         </div>
-      </div>
-    ))}
+      );
+    })}
   </div>
 </WidgetWrapper>

@@ -23,6 +23,7 @@ export const backend: StackGroup = {
     { name: 'Backend for Frontend', icon: 'tabler:arrows-split' },
     { name: 'API', icon: 'tabler:api' },
     { name: 'MCP', icon: 'tabler:plug-connected' },
+    { name: 'GraphQL', icon: 'tabler:brand-graphql' },
     { name: 'Kafka', icon: 'tabler:broadcast' },
     { name: 'Service Bus', icon: 'tabler:bus' },
   ],
@@ -36,6 +37,7 @@ export const data: StackGroup = {
     { name: 'Oracle', icon: 'tabler:database' },
     { name: 'Redis', icon: 'tabler:database-bolt' },
     { name: 'Vektoradatbázis', icon: 'tabler:database-ai' },
+    { name: 'ORM', icon: 'tabler:brand-prisma' },
   ],
 };
 
@@ -49,6 +51,21 @@ export const infra: StackGroup = {
     { name: 'Terraform', icon: 'tabler:brand-terraform' },
     { name: 'Argo CD', icon: 'tabler:git-merge' },
     { name: 'Helm', icon: 'tabler:anchor' },
+    { name: 'Prometheus', icon: 'tabler:flame' },
+    { name: 'Grafana', icon: 'tabler:chart-area-line' },
+  ],
+};
+
+export const ai: StackGroup = {
+  title: 'Mesterséges intelligencia',
+  items: [
+    { name: 'RAG', icon: 'tabler:file-search' },
+    { name: 'LLM harness', icon: 'tabler:adjustments-code' },
+    { name: 'AI-ügynökök', icon: 'tabler:robot' },
+    { name: 'Embedding', icon: 'tabler:vector-triangle' },
+    { name: 'Helyi modellfuttatás', icon: 'tabler:cpu' },
+    { name: 'OCR', icon: 'tabler:text-scan-2' },
+    { name: 'Beszédfelismerés (speech-to-text)', icon: 'tabler:microphone' },
   ],
 };
 

@@ -146,11 +146,15 @@ export interface Hero {
 
 export interface Features extends Widget {
   title: string;
+  subtitle?: string;
   items: Array<Item>;
+  /** centres the icon and the title of every card */
+  isCentered?: boolean;
 }
 
 export interface Steps extends Widget {
   title: string;
+  subtitle?: string;
   items: Array<Item>;
 }
 
@@ -163,6 +167,11 @@ export interface TechStack extends Widget {
   title: string;
   subtitle?: string;
   groups: Array<StackGroup>;
+}
+
+export interface ImageBanner extends Widget {
+  image: Image;
+  caption?: string;
 }
 
 export interface Content extends Widget {

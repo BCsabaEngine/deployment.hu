@@ -3,10 +3,10 @@ import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
 
 export const headerData = {
   links: [
+    { text: 'AI kerekasztal', href: getPermalink('/ai-kerekasztal') },
+    { text: 'AI hibrid megoldások', href: getPermalink('/ai-hibrid-megoldasok') },
     { text: 'Tech-Lead bérlés', href: getPermalink('/tech-lead-berles') },
     { text: 'Platform-építés', href: getPermalink('/platform-epites') },
-    { text: 'AI hibrid megoldások', href: getPermalink('/ai-hibrid-megoldasok') },
-    { text: 'AI kerekasztal', href: getPermalink('/ai-kerekasztal') },
     { text: 'Rólam', href: getPermalink('/rolam') },
     { text: 'Blog', href: getBlogPermalink() },
   ],

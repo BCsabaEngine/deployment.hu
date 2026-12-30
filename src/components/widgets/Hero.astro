@@ -9,9 +9,13 @@ const { title, subtitle, image } = Astro.props;
 
 <section class={BAND}>
   <div class="container-site pt-12 pb-10 md:pt-20 md:pb-16">
-    <h1 class={`display text-heading break-words text-[clamp(2.5rem,8vw,7rem)] ${REVEAL}`}>{title}</h1>
+    <h1
+      class={`display text-heading break-words text-[clamp(2.5rem,8vw,7rem)] lg:text-[clamp(4rem,6.5vw,6rem)] ${REVEAL}`}
+    >
+      {title}
+    </h1>
     <div class={`mt-6 md:mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6 ${REVEAL}`}>
-      <p class="max-w-xl text-lg md:text-xl text-muted">{subtitle}</p>
+      <p class="text-balance text-lg md:text-xl lg:text-lg text-muted">{subtitle}</p>
     </div>
     <div class={`mt-10 md:mt-14 ${REVEAL_NO_QUEUE}`}>
       <Image

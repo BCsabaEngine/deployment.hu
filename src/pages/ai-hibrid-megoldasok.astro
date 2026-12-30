@@ -1,74 +1,315 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
+import ImageBanner from '~/components/widgets/ImageBanner.astro';
 import Statement from '~/components/widgets/Statement.astro';
 import ContactCta from '~/components/widgets/ContactCta.astro';
-import ContentHeading from '~/components/ui/ContentHeading.astro';
+import { LANDSCAPE, PORTRAIT } from '~/utils/images';
 
 const metadata = {
   title: 'AI hibrid megoldások: helyben futó LLM',
   description:
-    'Egyedi AI-megoldás cégeknek: helyben futó LLM és RAG a bizalmas adatokra, felhős modell csak ahol indokolt. A forráskód a megrendelő tulajdona.',
+    'Egyedi AI-megoldás cégeknek: saját gépen vagy uniós szolgáltatónál futó nyelvi modell, RAG a céges adatokra. A forráskód a megrendelő tulajdona.',
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
-    image={{ src: '~/assets/images/ai-hibrid.jpg', alt: 'AI hibrid megoldások' }}
+    image={{ src: '~/assets/images/ai-hibrid-fogaskerekek.jpg', alt: 'Egymásba kapcsolódó fogaskerekek közelről' }}
     title="AI hibrid megoldások"
-    subtitle="Bizalmas adat helyben, a többi hibrid felhőben – egyedi AI-megoldás, ami valóban a tiéd."
+    subtitle="Egyedi, a céged folyamataira szabott mesterséges intelligencia, amelynél te döntöd el, hol fut a modell, és merre utazhat az adat."
   />
 
-  <Features
+  <Content
+    image={{
+      src: '~/assets/images/ai-hibrid-chat.jpg',
+      alt: 'Üzenetek és ütemterv telefonon és monitorokon',
+      ...LANDSCAPE,
+    }}
+  >
+    <Fragment slot="title">A csevegés jó belépő, a folyamat az igazi érték</Fragment>
+    <Fragment slot="content">
+      <p>
+        A ChatGPT és a hozzá hasonló csevegőfelületek remek lehetőséget adnak arra, hogy a kollégáid megismerkedjenek a
+        mesterséges intelligenciával. Céges szinten azonban az igazi érték ott kezdődik, ahol nem egy-egy kérdésre
+        kapunk választ, hanem <strong>teljes munkafolyamatokat</strong> bízunk rá.
+      </p>
+      <p class="mt-4">
+        Pusztán előfizetésekből ugyanis jellemzően apró segédeszközök és ötletes, de elszigetelt részmegoldások
+        születnek. Ha azt szeretnéd, hogy a rutinmunka valóban lekerüljön a csapatod válláról, akkor{' '}
+        <strong>saját elemekből felépített rendszerre</strong> van szükség.
+      </p>
+      <p class="mt-4">
+        Erre többféle technikai út is létezik, és ezek ára, biztonsága és mozgástere jelentősen eltér egymástól. Abban
+        segítek, hogy feltárjuk és összehasonlítsuk őket, majd a céged számára{' '}
+        <strong>
+          <a class="link-accent" href={getPermalink('/ai-kerekasztal#egyuttmukodes')}>
+            legjobbat válasszuk ki
+          </a>
+        </strong>
+        .
+      </p>
+    </Fragment>
+  </Content>
+
+  <Content
+    id="harness"
+    isReversed
     isTinted
-    id="features"
-    title="Két mód, egy rendszer"
+    image={{
+      src: '~/assets/images/ai-hibrid-folyamat.jpg',
+      alt: 'Közös folyamattervezés a fehér táblánál',
+      ...LANDSCAPE,
+    }}
+  >
+    <Fragment slot="title">Saját harness: a folyamataid térképe</Fragment>
+    <Fragment slot="content">
+      <p>
+        <strong>A harness az a keretrendszer</strong>, amely a nyelvi modellt a céged folyamataihoz, adataihoz és
+        jogosultságaihoz köti. Ez mondja meg, mi történik először, mi következik utána, és mikor kell egy embernek is
+        rábólintania.
+      </p>
+      <p class="mt-4">
+        A mai csevegős harnessek is kínálnak segédeszközöket, időzített feladatokat és reggel felébredő
+        automatizmusokat, amelyekkel ez látszólag megoldható. Én azonban azt javaslom, hogy ezekre csak részben
+        támaszkodjunk, a valódi LLM-funkciókat pedig <strong>a saját harnessünkből hívjuk meg</strong>. A meglévő
+        megoldásokból természetesen meríthetünk praktikus ötleteket.
+      </p>
+      <p class="mt-4">
+        A folyamataidat ti ismeritek a legjobban, ezért <strong>térképszerűen le is tudjuk írni</strong>, hogy melyik
+        lépésnél pontosan minek kell történnie.
+      </p>
+      <p class="mt-4">
+        A céges adatfeldolgozás lényege az <strong>automatizált, követhető folyamat</strong>, amelyet egy készen vett
+        keretrendszerhez még az API-n keresztül is körülményes lehet illeszteni. Ezért a saját{' '}
+        <a class="link-accent" href={getPermalink('/platform-epites#vibe-coding')}>
+          harness kiépítését
+        </a>{' '}
+        szinte elkerülhetetlennek tartom.
+      </p>
+    </Fragment>
+  </Content>
+
+  <Features
+    title="Mire használható?"
+    subtitle="Négy terület, ahol a saját elemekből épített megoldás a mindennapokban is érezhetően leveszi a terhet a csapatodról."
     items={[
       {
-        title: 'Chat',
+        title: 'Céges tudástár (RAG)',
         description:
-          'Direkt beszélgetés ad hoc kérdésekre – amikor egy kollégának gyors, kontextusban lévő válasz kell.',
-        icon: 'tabler:message-circle',
+          'A kérdéseidre a saját irataitokból és adataitokból kapsz választ. Ide tartozik a számlák, szerződések és űrlapok gépi feldolgozása is. A felhasználók csak a saját jogosultságaik mentén férnek hozzá ezekhez az adatokhoz. Az adatszivárgást és az illetéktelen hozzáférést természetesen rendszerszinten kezeljük.',
+        icon: 'tabler:books',
       },
       {
-        title: 'Automatizált folyamat',
+        title: 'Hangalapú működés',
         description:
-          'Pontosan meghatározott, térképként leírt út végigfuttatása – a folyamat leírását nyugodtan rábízzuk az LLM-re, hiszen ő ért legjobban szót saját magával.',
-        icon: 'tabler:route-2',
+          'Diktálhatsz a rendszernek, a megbeszélésekből leirat készül, a kérdéseidre pedig akár élőszóban is megérkezhet a válasz. Képzeld el, amikor egy három hónappal korábbi céges meetingen elhangzott apró megjegyzés visszaköszön egy nagyobb riportban vagy egy döntési folyamat összefoglalójában.',
+        icon: 'tabler:microphone',
+      },
+      {
+        title: 'Elérhetőség mobilon',
+        description:
+          'Útközben is hozzáférsz mindahhoz, amire szükséged van, a fontos lépések előtt pedig a telefonodról adhatod meg a jóváhagyást. Dolgozni ugyan munkaidőben illik, de ha utazás vagy üzleti tárgyalás közben kell egy céges információ, azt természetesen elérheted.',
+        icon: 'tabler:device-mobile',
+      },
+      {
+        title: 'Éjszakai automatizmusok',
+        description:
+          'Reggelre e-mailben vagy mobilon várnak a teendők és a riportok. Éjjel a levelek gazdára találnak, lefut a szerződés- és megfelelőség-ellenőrzés, gond esetén pedig jelzés érkezik. Az AI soha nem alszik: ezt kihasználva éjszaka rendszerezzük a céges információkat, hogy a következő munkanap tiszta lappal induljon.',
+        icon: 'tabler:moon-stars',
       },
     ]}
   />
 
-  <Content image={{ src: '~/assets/images/ai-hibrid-mit-erdemes.jpg', alt: 'Mit érdemes automatizálni – és mit nem' }}>
-    <Fragment slot="title">Miért nemcsak felhő</Fragment>
+  <Content
+    isTinted
+    image={{
+      src: '~/assets/images/ai-hibrid-kulso-rendszerek.jpg',
+      alt: 'Egymással összekötött elemek ábrája egy táblagépen',
+      ...LANDSCAPE,
+    }}
+    items={[
+      {
+        title: 'ERP és CRM',
+        description:
+          'Rendelések, készletek, ügyféladatok és előzmények kérdezhetők le és frissíthetők egyetlen kéréssel.',
+        icon: 'tabler:database',
+      },
+      {
+        title: 'Naptár',
+        description: 'Időpontot egyeztet, meghívót küld, és szól, ha két megbeszélés ütközne egymással.',
+        icon: 'tabler:calendar-event',
+      },
+      {
+        title: 'Számlázás',
+        description: 'Előkészíti a számlát, a jóváhagyásod után kiállítja, majd követi, hogy a fizetés megérkezett-e.',
+        icon: 'tabler:file-invoice',
+      },
+      {
+        title: 'Digitális aláírás',
+        description:
+          'Összeállítja és aláírásra küldi a dokumentumot, az aláírás viszont mindig a jogosult ember kezében marad.',
+        icon: 'tabler:signature',
+      },
+    ]}
+  >
+    <Fragment slot="title">Minden üzleti rendszered egy helyről</Fragment>
     <Fragment slot="content">
       <p>
-        Szinte naponta jön valami új és izgalmas a publikus, előfizetéses AI-világból – mégis elköteleződtem a helyben
-        futó megoldások mellett. Amit kínálok, az ehhez képest más: egy ingyenes vagy csak részben fizetős, a cég saját
-        telephelyén futó rendszer, sallang nélkül, <strong>kizárólag a cég érdekét szolgálva</strong>. Ahol az adat
-        érzékeny, ott a modell is nálatok fut; ahol a feladat nem az, ott a hibrid réteg bevonhat egy nem helyi (felhős)
-        AI-t is – mindig a feladathoz igazítva, sosem alapértelmezésből.
+        Az ERP, a CRM, a naptár, a számlázás vagy a digitális aláírás ma jellemzően <strong>külön weboldalakon</strong>{' '}
+        él, és mindegyiknek más a felülete.
       </p>
       <p class="mt-4">
-        A technika lényege egyszerű: egy helyben futó LLM képességeit összefűzzük a cég bizalmas, a házból ki nem kerülő
-        adataiból épített data lake-kel. Az eredmény egy egyedi rendszer, ami – forráskóddal együtt –{' '}
-        <strong>mindig a megrendelő tulajdona marad</strong>.
+        Ha a saját harness össze van kötve velük, mindez egy helyre kerül, és mostantól elsődlegesen az{' '}
+        <strong>AI által kezelt és felügyelt</strong> funkció lesz. Elég elmondanod vagy leírnod, mit szeretnél.
       </p>
+      <p class="mt-4">
+        Bár manapság divat a vibe coding,{' '}
+        <strong>nem szükséges és nem is helyes út minden bevált külső rendszert saját fejlesztésre cserélni</strong>. Az
+        adatok és a megszokott működés miatt fél évig vagy akár öt évig is érdemes lehet megtartani őket: a reális cél a
+        velük való együttműködés.
+      </p>
+      <p class="mt-4">
+        Ehhez <strong>MCP-kompatibilisnek</strong> kell lenniük, hogy az AI szabad szövegben tudjon velük beszélgetni.
+        Az általam javasolt rendszereknél ez megvalósul, és ebben segítek is.
+      </p>
+    </Fragment>
+    <Fragment slot="footer">
+      <p class="text-muted">
+        Hogy melyik rendszer köthető be, az az elérhető API-któl és jogosultságoktól függ, ezért ezt az elején együtt
+        mérjük fel.
+      </p>
+    </Fragment>
+  </Content>
 
-      <ContentHeading>Mit érdemes automatizálni – és mit nem</ContentHeading>
+  <Features
+    id="szintek"
+    isCentered
+    title="Három szint, egy megalapozott döntés"
+    subtitle="A kérdés nem az, hogy melyik a legkorszerűbb, hanem az, hogy a te adataidhoz, költségkeretedhez és céljaidhoz melyik illik."
+    items={[
+      {
+        title: 'Teljes felhő',
+        description:
+          'Kizárólag a nyilvános csevegőfelületeket használjátok, esetleg néhány kisebb automatizmussal. Gyorsan indul és látványos, saját rendszer viszont nem épül belőle. A feltöltött tartalom nyíltan a szolgáltatóhoz kerül, aki azt fel is dolgozhatja.',
+        icon: 'tabler:cloud',
+      },
+      {
+        title: 'Privát',
+        description:
+          'A saját harness a nálatok álló gépen futtatja az AI-modellt is. A dokumentumok így nem hagyják el a céges hálózatot. Cserébe a hardverberuházás nem kis egyszeri költséget jelent.',
+        icon: 'tabler:server-2',
+      },
+      {
+        title: 'Hibrid',
+        description:
+          'A harness nálatok épül fel, a modellt pedig szigorúan európai uniós szolgáltatótól vesszük igénybe. Nem kell a hardvert folyamatosan bővítened újabb és újabb modellek futtatásához. Egy kisebb gép is elegendő, amely kiegészül a külső szolgáltatótól vett erőforrásokkal. Ezek a cég igényeinek megfelelően lehetnek fix havidíjasak vagy óradíj alapúak. A feldolgozás egy része viszont a hálózatodon kívül történik.',
+        icon: 'tabler:cloud-lock',
+      },
+    ]}
+  />
+
+  <Content
+    isTinted
+    image={{
+      src: '~/assets/images/ai-hibrid-sajat-gep.jpg',
+      alt: 'Kis számítógép az íróasztal alatt, egy irodai sarokban',
+      ...PORTRAIT,
+    }}
+  >
+    <Fragment slot="title">Privát: saját gép az iroda sarkában</Fragment>
+    <Fragment slot="content">
       <p>
-        Hogy mit érdemes automatizálni, mindig az egyeztetés közben derül ki. Nem lehet – és nem is kell – mindent:
-        ahogy az Office megjelenésekor sem volt igaz, hogy „mindenre az Office-csomagot használjuk”, ma sincs egyetlen
-        modell, ami minden feladatra jó. <strong>A cél diktálja az eszközt, nem fordítva.</strong>
+        Dokumentumfeldolgozásra sokszor már egy <strong>24 GB memóriás Mac mini</strong> is elegendő. Ez csendben
+        dolgozik az iroda egyik szegletében, és gondoskodik arról, hogy az érzékeny iratok a céges infrastruktúrán belül
+        maradjanak.
       </p>
       <p class="mt-4">
-        Az adatpillér tipikusan ERP- és CRM-adatokból, szerződésekből, levelezésből, céges intranetből, vagy akár
-        nyilvános véleményoldalakról gyűjtött visszajelzésekből áll – ezeket strukturáltan tároljuk, és elérhetővé
-        tesszük a belső LLM számára. A modellt ezután a céges szabályokra instruáljuk: figyelembe vesszük a kívánt
-        hangvételt, és azt is, hogy a rendszer tegezze-e a felhasználókat.
+        Ha a körülmények engedik, ebből <strong>saját, intranetes felhő</strong> is kinőhet, amelyet a kollégáid belső
+        rendszerként érnek el. Ezt az utat azoknak javaslom, akiknél az adat érzékenysége minden más szempontnál előrébb
+        való.
+      </p>
+    </Fragment>
+  </Content>
+
+  <Content
+    isReversed
+    image={{
+      src: '~/assets/images/ai-hibrid-eu-adatkozpont.jpg',
+      alt: 'Szerverszekrények egy adatközpontban',
+      ...LANDSCAPE,
+    }}
+    items={[
+      {
+        title: 'Kizárólag uniós szolgáltatás',
+        description:
+          'Hibrid megoldást csak az Európai Unión belül maradó adatkezeléssel építek, jellemzően francia vagy finn adatközpontokra.',
+      },
+      {
+        title: 'Szerződésben rögzített keretek',
+        description: 'Adatfeldolgozói szerződés, valamint előre tisztázott naplózási és megőrzési szabályok.',
+      },
+    ]}
+  >
+    <Fragment slot="title">Hibrid: bérelt gépidő az Európai Unión belül</Fragment>
+    <Fragment slot="content">
+      <p>
+        Ha nagyobb teljesítményű modellre van szükség, nem feltétlenül kell hardvert vásárolni. Olyan szolgáltatóktól,
+        mint az OVHcloud vagy a Scaleway, <strong>havidíjért vagy óradíjért</strong> vehetünk igénybe nyílt vagy félig
+        nyílt modelleket.
+      </p>
+      <p class="mt-4">
+        Nagyságrendi példa: az egymillió forint körüli saját hardver árát egy havi ötvenezer forintos díj{' '}
+        <strong>húsz hónap alatt</strong> éri el. Hogy melyik az olcsóbb, azt a várható használat és a tervezett időtáv
+        dönti el.
+      </p>
+      <p class="mt-4">
+        Fontos, hogy tisztán lásd: a feldolgozás idejére a dokumentum tartalma <strong>elhagyja a hálózatodat</strong>.
+        Ezért olyan partnert választunk, akinek a futtatás az üzlete, nem a modellépítés, és nem tanít a tartalmadból.
+      </p>
+    </Fragment>
+  </Content>
+
+  <ImageBanner
+    image={{
+      src: '~/assets/images/ai-hibrid-tudastar.jpg',
+      alt: 'Két ember beszélget egy katalógusfiókokkal teli tudástárban',
+    }}
+    caption="A tudás akkor válik valódi vagyonná, ha hónapok múlva is megtalálod, méghozzá a saját rendszeredben."
+  />
+
+  <Content
+    isTinted
+    image={{
+      src: '~/assets/images/ai-hibrid-dokumentumok.jpg',
+      alt: 'Iratok feldolgozása laptop mellett',
+      ...LANDSCAPE,
+    }}
+  >
+    <Fragment slot="title">Az adatod a saját tudástáradba kerül</Fragment>
+    <Fragment slot="content">
+      <p>
+        Vegyük példának a megbeszélések jegyzetelését. Előfizethetsz egy nyilvános szolgáltatásra óradíjért, vagy
+        egyszeri beruházásból <strong>saját jegyzetelőt</strong> építek neked, amely a te hardveredet használja.
+      </p>
+      <p class="mt-4">
+        A lényeg mindkét esetben az, hogy a leirat a{' '}
+        <strong>saját dokumentumkezelődbe és a saját RAG-rendszeredbe</strong> kerüljön. Így nem szétszórt, alkalmi
+        csevegésekben kell keresgélni, hanem minden egy helyen, kereshetően áll rendelkezésre.
+      </p>
+      <p class="mt-4">
+        A RAG, vagyis a visszakereséssel bővített válaszadás annyit jelent, hogy a modell a{' '}
+        <strong>céged saját irataiból</strong> dolgozik. Forrás lehet az ERP, a CRM, a szerződéstár, a levelezés vagy a
+        belső intranet is.
+      </p>
+      <p class="mt-4">
+        Tudtad, hogy nemcsak a céges dokumentumok, hanem <strong>a céges szabályok is formálhatják</strong> az AI
+        harnessed működését? Segítenek a szabványos e-mail-formátumok kialakításában, és a cégedre szabott megoldás akár
+        a kötelező adatszolgáltatási PDF-eket is kitöltheti helyetted.
       </p>
     </Fragment>
   </Content>
@@ -77,13 +318,46 @@ const metadata = {
     <Fragment slot="tagline">Tulajdon</Fragment>
     <Fragment slot="title">Az eredmény mindig a megrendelő tulajdona marad.</Fragment>
     <Fragment slot="subtitle">
-      Egy egyedi rendszer forráskóddal együtt, a cég saját telephelyén futva, kizárólag a cég érdekét szolgálva.
+      Nyílt forráskódú elemekből is építkezhetünk, ám az, ahogyan ezeket a saját harnessed összeköti, kizárólag a te
+      céged értéke.
     </Fragment>
   </Statement>
 
+  <Content
+    isReversed
+    image={{ src: '~/assets/images/ai-hibrid-tulajdon.jpg', alt: 'Kulcsokkal zárható széfrekeszek fala', ...PORTRAIT }}
+    items={[
+      {
+        title: 'A kollégáid is továbbvihetik',
+        description:
+          'Az általunk közösen épített rendszer a te tulajdonodban marad, és ami nagyon fontos: a fejlesztését a te kollégáid is tovább vihetik.',
+      },
+      {
+        title: 'Forráskód, amely a tiéd',
+        description: 'A rendszert a kódjával együtt kapod meg, így a jövőben sem vagy kiszolgáltatva senkinek.',
+      },
+      {
+        title: 'Rád szabott működés',
+        description: 'A hangvételtől a tegezésig a céged szabályai szerint viselkedik.',
+      },
+      {
+        title: 'Megmaradó mozgástér',
+        description: 'Ha jobb modell jelenik meg, a harness marad, én pedig csak a mögötte lévő elemet cserélem le.',
+      },
+    ]}
+  >
+    <Fragment slot="title">Mit kapsz a végén?</Fragment>
+    <Fragment slot="content">
+      <p>
+        Nem polcról levehető terméket telepítek, hanem célirányosan <strong>neked készülő megoldást</strong>, amelyet a
+        céged növekedésével együtt tudunk továbbfejleszteni.
+      </p>
+    </Fragment>
+  </Content>
+
   <ContactCta
     title="Szeretnéd tudni, mi automatizálható nálatok biztonságosan?"
-    subtitle="Nézzük meg együtt, hol fut a legjobban a modell, és hol elég a hibrid megoldás."
+    subtitle="Végigvesszük a három szintet a saját folyamataidon, és megnézzük, melyik illik hozzád a legjobban."
     button="Kérj egy egyeztetést"
   />
 </Layout>

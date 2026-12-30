@@ -7,6 +7,7 @@ layout: '~/layouts/MarkdownLayout.astro'
 
 import ContactLink from '~/components/ui/ContactLink.astro';
 import { COMPANY } from '~/config';
+import { getPermalink } from '~/utils/permalinks';
 
 Jelen Adatvédelmi tájékoztató („Tájékoztató”) az alábbiakban pontokba szedett adatkezelési tevékenységek során kezelt személyes adatokkal kapcsolatban tájékoztatja az érintettet az Európai Parlament és a Tanács (EU) 2016/679 rendelete („GDPR”) 13. és 14. cikke alapján.
 
@@ -23,7 +24,7 @@ Jelen Adatvédelmi tájékoztató („Tájékoztató”) az alábbiakban pontokb
 
 ### 2.1. A szolgáltatás leírása
 
-Az Adatkezelő a deployment.hu honlapon keresztül történő kapcsolatfelvétel, ajánlatkérés, illetve a szolgáltatásai (tech-lead bérlés, platform-építés, egyedi AI-megoldások) igénybevétele esetén az érdeklődők és ügyfelek személyes adatait kezeli abból a célból, hogy a megkeresésre válaszoljon, ajánlatot adjon, a felek közötti szerződést létrehozza és teljesítse, valamint az ebből eredő számlázási kötelezettségének eleget tegyen.
+Az Adatkezelő a deployment.hu honlapon keresztül történő kapcsolatfelvétel, ajánlatkérés, illetve a szolgáltatásai (<a href={getPermalink('/tech-lead-berles')}>tech-lead bérlés</a>, <a href={getPermalink('/platform-epites')}>platform-építés</a>, egyedi <a href={getPermalink('/ai-hibrid-megoldasok')}>AI-megoldások</a>) igénybevétele esetén az érdeklődők és ügyfelek személyes adatait kezeli abból a célból, hogy a megkeresésre válaszoljon, ajánlatot adjon, a felek közötti szerződést létrehozza és teljesítse, valamint az ebből eredő számlázási kötelezettségének eleget tegyen.
 
 ### 2.2. Az érintettek köre
 
@@ -68,7 +69,7 @@ Az Adatkezelő a kezelt adatok helyességéért nem vállal felelősséget, az a
 
 ### 2.8. Az adatokhoz hozzáférők köre
 
-Az adatokhoz kizárólag az Adatkezelő, azaz Balázs Csaba egyéni vállalkozó fér hozzá.
+Az adatokhoz az egyéni vállalkozás keretében kizárólag az Adatkezelő, azaz Balázs Csaba egyéni vállalkozó fér hozzá; az egyéni vállalkozás alvállalkozói sem férhetnek hozzá.
 
 ### 2.9. Adattovábbítás
 

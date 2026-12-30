@@ -3,11 +3,12 @@ import Layout from '~/layouts/PageLayout.astro';
 import ContactForm from '~/components/widgets/ContactForm.astro';
 import Notice from '~/components/ui/Notice.astro';
 import ContactDetails from '~/components/ui/ContactDetails.astro';
+import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Kapcsolat: kérj online egyeztetést',
   description:
-    'Kérj egy 15–30 perces online egyeztetést tech-lead bérlésről, platform-építésről vagy AI-bevezetésről. E-mailben, telefonon vagy az űrlapon.',
+    'Kérj egy 15–30 perces online egyeztetést AI-bevezetésről, tech-lead bérlésről vagy platform-építésről. E-mailben, telefonon vagy az űrlapon.',
 };
 ---
 
@@ -18,6 +19,18 @@ const metadata = {
       tekintettel – az érdeklődő cég és tevékenységi körének megismerését követően – a megkeresést vagy a
       szerződéskötést indoklás nélkül visszautasítsam.
     </Notice>
+
+    <p class="mt-6 text-muted">
+      Ha még nem tudod, melyik témában keress, olvass az{' '}
+      <a class="link-accent" href={getPermalink('/ai-kerekasztal#egyuttmukodes')}>
+        AI kerekasztalról
+      </a>{' '}
+      vagy a{' '}
+      <a class="link-accent" href={getPermalink('/tech-lead-berles#miert-berelni')}>
+        Tech-Lead bérlésről
+      </a>
+      .
+    </p>
 
     <ContactDetails class="mt-8" />
   </ContactForm>

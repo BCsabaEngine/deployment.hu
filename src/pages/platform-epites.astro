@@ -1,12 +1,14 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Statement from '~/components/widgets/Statement.astro';
 import ContactCta from '~/components/widgets/ContactCta.astro';
 import TechStack from '~/components/widgets/TechStack.astro';
-import { backend, data, frontend, infra, workflow } from '~/data/stack';
+import { ai, backend, data, frontend, infra, workflow } from '~/data/stack';
+import { LANDSCAPE, PORTRAIT } from '~/utils/images';
 import ContentHeading from '~/components/ui/ContentHeading.astro';
 
 const metadata = {
@@ -24,12 +26,13 @@ const metadata = {
   />
 
   <Content
+    id="platform-kepesseg"
     image={{ src: '~/assets/images/platform-kepesseg.jpg', alt: 'Mit ad egy jó platform képesség' }}
     items={[
       {
         title: 'Elrejti, aminek nem kell látszania.',
         description:
-          'Az üzleti fejlesztőnek nem kell ismernie a logolási szabályokat, nem kell találkoznia a DevOps csapattal, nem kell tudnia, pontosan hogyan kerül ki a kód prod-ra. Elég tudnia, melyik platformmodult kötelező használnia – a többit a platform intézi.',
+          'Az üzleti fejlesztőnek nem kell ismernie a logolási szabályokat, nem kell találkoznia a DevOps csapattal, nem kell tudnia, pontosan hogyan jut el a kód az éles környezetbe. Elég tudnia, melyik platformmodult kötelező használnia – a többit a platform intézi.',
       },
       {
         title: 'Cserélhetővé teszi a bázist.',
@@ -47,23 +50,47 @@ const metadata = {
     <Fragment slot="content">
       <p>
         Kevés cég épít ma már egyetlen terméket. A legtöbb rendszer microservice- vagy nanoservice-halmaz: önálló
-        forráskód, gyakran párhuzamos vagy időben nagyon eltolt fejlesztéssel. Mégis{' '}
+        forráskód, párhuzamos vagy éppen időben nagyon eltolt fejlesztéssel. Mégis{' '}
         <strong>közös nevezőre kell hozni</strong> őket – különben minden csapat a saját nyelvét beszéli, és a
         fenntartás lassan ellehetetlenül.
       </p>
       <p class="mt-4">
-        A platform-építés erről szól: egy közös alap lerakásáról, amitől minden elkészült alkalmazás egyforma jellegű és
-        minőségű lesz. Ha ez megvan, bármely cross-functional csapat az üzleti leírás alapján{' '}
+        A platform-építés erről szól: egy közös alap lerakásáról, amitől minden elkészült alkalmazás – legyen akár vibe
+        kódolt, akár hagyományos szoftverfejlesztéssel készült – egyforma jellegű és minőségű lesz. Ha ez megvan,
+        bármely cross-functional csapat az üzleti leírás alapján{' '}
         <strong>hozzá tud nyúlni egy másik csapat kódjához</strong>.
       </p>
     </Fragment>
   </Content>
 
   <Content
+    id="epiteszmernok"
     isReversed
     isTinted
-    image={{ src: '~/assets/images/platform-sre.jpg', alt: 'Szoros kapcsolat a DevOps-szal' }}
+    image={{
+      src: '~/assets/images/platform-tervrajz.jpg',
+      alt: 'Kéz vonalzóval és ceruzával egy építészeti tervrajz fölött',
+      ...LANDSCAPE,
+    }}
   >
+    <Fragment slot="title">Építészmérnök és kőműves</Fragment>
+    <Fragment slot="content">
+      <p>
+        Gondolj arra, ahogyan a házépítésnél elválik az építészmérnök és a kőműves feladata. A mérnök adja meg a{' '}
+        <strong>stabil alapokat</strong>: a koszorút, a falazat rendjét, az áthidaló gerendákat.
+      </p>
+      <p class="mt-4">
+        A kivitelezőnek ezt nem kell minden háznál újra kitalálnia, elegendő elővennie a{' '}
+        <strong>bevált megoldást</strong>, és hétről hétre újabb épületeket emelhet vele.
+      </p>
+      <p class="mt-4">
+        A platform ugyanezt teszi a szoftverrel. Ha változik egy jogszabály vagy egy mérnöki elvárás,{' '}
+        <strong>a módosítás a platformban történik</strong>, az alkalmazások pedig átállnak az új változatára.
+      </p>
+    </Fragment>
+  </Content>
+
+  <Content id="devops" image={{ src: '~/assets/images/platform-sre.jpg', alt: 'Szoros kapcsolat a DevOps-szal' }}>
     <Fragment slot="title">Szoros kapcsolat a DevOps-szal</Fragment>
     <Fragment slot="content">
       <p>
@@ -92,10 +119,43 @@ const metadata = {
     <Fragment slot="title">A guild-modell</Fragment>
     <Fragment slot="content">
       <p>
-        Egyre több platform csapat guild-ként működik: egy vezető irányítása alatt az üzleti csapatok 1–2 fejlesztőt
-        delegálnak 1–2 hónapra. Ez <strong>csökkenti a kiégést és a fluktuációt</strong>, az üzleti tapasztalat
-        visszaszivárog a platformba, a kollégák pedig testközelből tanulják meg, miért számít a low-level réteg. Aki
-        egyszer megélte ezt a rotációt, másképp tekint a saját csapata munkájára is.
+        Egyre több platform csapat guild-ként működik: egy{' '}
+        <a class="link-accent" href={getPermalink('/tech-lead-berles#tech-lead')}>
+          vezető irányítása
+        </a>{' '}
+        alatt az üzleti csapatok 1–2 fejlesztőt delegálnak 1–2 hónapra. Ez{' '}
+        <strong>csökkenti a kiégést és a fluktuációt</strong>, az üzleti tapasztalat visszaszivárog a platformba, a
+        kollégák pedig testközelből tanulják meg, miért számít a low-level réteg. Aki egyszer megélte ezt a rotációt,
+        másképp tekint a saját csapata munkájára is.
+      </p>
+    </Fragment>
+  </Content>
+
+  <Content
+    id="vibe-coding"
+    isReversed
+    image={{
+      src: '~/assets/images/platform-tervezes.jpg',
+      alt: 'Tervezők egyeztetnek műszaki rajzok fölött',
+      ...PORTRAIT,
+    }}
+  >
+    <Fragment slot="title">Vibe codingnál a harness is platform</Fragment>
+    <Fragment slot="content">
+      <p>
+        Platformot nem csak a hagyományos szoftverfejlesztő cégek építenek. A vibe coding világában annak a
+        keretrendszernek, vagyis{' '}
+        <strong>
+          <a class="link-accent" href={getPermalink('/ai-hibrid-megoldasok#harness')}>
+            harnessnek a kiépítése
+          </a>{' '}
+          is platformmunka
+        </strong>
+        , amelytől stabilabb szoftverek születnek.
+      </p>
+      <p class="mt-4">
+        A fejlesztőnek ilyenkor <strong>az üzleti logika megfogalmazására</strong> marad ideje. Hogy mi hol fut, hogyan
+        települ és hogyan felügyelhető, az mind a platform feladata.
       </p>
     </Fragment>
   </Content>
@@ -104,12 +164,12 @@ const metadata = {
     isTinted
     title="Amire a platformot építem"
     subtitle="Az infrastruktúrától a frontendig: ezekben vagyok jártas, és ezekért felelősséget vállalok."
-    groups={[infra, backend, data, frontend, workflow]}
+    groups={[infra, ai, backend, data, frontend, workflow]}
   />
 
   <ContactCta
-    title="Platform csapatra van szükséged, vagy csak szeretnéd tudni, hol tart most a ti platformotok?"
-    subtitle="Együtt feltérképezzük, hol vagytok most, és mi lenne az első lépés, ami már a következő negyedévben mérhető változást hoz."
+    title="Tudni szeretnéd, hol tart most a platformotok?"
+    subtitle="Akár platform csapat kell, akár csak tisztábban látnál, együtt feltérképezzük, hol vagytok. Kijelöljük az első lépést, amely egy negyedéven belül mérhető."
     button="Kérj egy találkozót"
   />
 </Layout>

@@ -7,6 +7,7 @@ layout: '~/layouts/MarkdownLayout.astro'
 
 import ContactLink from '~/components/ui/ContactLink.astro';
 import { COMPANY } from '~/config';
+import { getPermalink } from '~/utils/permalinks';
 
 Jelen Általános Szerződési Feltételek („ÁSZF”) a Szolgáltató és a Megrendelő között a deployment.hu weboldalon kínált szolgáltatások igénybevétele kapcsán létrejövő jogviszonyokra vonatkoznak.
 
@@ -27,11 +28,11 @@ A jelen ÁSZF-ben nem szabályozott kérdésekben a Polgári Törvénykönyvről
 
 ## 3. A szolgáltatások köre
 
-A Szolgáltató az alábbi szolgáltatásokat nyújtja: Tech-Lead bérlés, Platform-építés, AI hibrid megoldások kialakítása, valamint az ezekhez kapcsolódó AI kerekasztal konzultáció. A Szolgáltató nem polcról levehető, egységesített terméket értékesít – minden megbízás a Megrendelő egyedi igényeihez igazodó, egyedileg meghatározott tartalmú szolgáltatás, amelynek pontos terjedelmét, ütemezését és eredménytermékeit a felek a szerződéskötéskor egyedileg határozzák meg.
+A Szolgáltató az alábbi szolgáltatásokat nyújtja: <a href={getPermalink('/tech-lead-berles')}>Tech-Lead bérlés</a>, <a href={getPermalink('/platform-epites')}>Platform-építés</a>, <a href={getPermalink('/ai-hibrid-megoldasok')}>AI hibrid megoldások</a> kialakítása, valamint az ezekhez kapcsolódó <a href={getPermalink('/ai-kerekasztal')}>AI kerekasztal</a> konzultáció. A Szolgáltató nem polcról levehető, egységesített terméket értékesít – minden megbízás a Megrendelő egyedi igényeihez igazodó, egyedileg meghatározott tartalmú szolgáltatás, amelynek pontos terjedelmét, ütemezését és eredménytermékeit a felek a szerződéskötéskor egyedileg határozzák meg.
 
 ## 4. A szerződéskötés menete
 
-A Megrendelő a deployment.hu weboldal kapcsolatfelvételi űrlapján, e-mailben vagy telefonon veheti fel a kapcsolatot a Szolgáltatóval. A Szolgáltató a megkeresésekre jellemzően 2 munkanapon belül válaszol.
+A Megrendelő a deployment.hu weboldal <a href={getPermalink('/kapcsolat')}>kapcsolatfelvételi űrlapján</a>, e-mailben vagy telefonon veheti fel a kapcsolatot a Szolgáltatóval. A Szolgáltató a megkeresésekre jellemzően 2 munkanapon belül válaszol.
 
 A kapcsolatfelvételt egy díjmentes, 15–30 perces online konzultáció követi, amelynek célja a felek kölcsönös megismerése és az igények felmérése. Amennyiben a konzultációt követően mindkét fél nyitott az együttműködésre, a Szolgáltató egyedi ajánlatot ad, amelynek elfogadásával és a részletek egyeztetésével jön létre a felek közötti szerződés.
 

@@ -17,9 +17,9 @@ const { items = [], image, isReversed = false, alignTop = false, id, isTinted = 
 <WidgetWrapper id={id} isTinted={isTinted}>
   <Headline title={title} />
 
-  <div class={`md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:gap-16`}>
-    <div class:list={['md:basis-1/2', alignTop ? 'self-start' : 'self-center']}>
-      {content && <div class="mb-10 text-lg" set:html={content} />}
+  <div class={`lg:flex ${isReversed ? 'lg:flex-row-reverse' : ''} lg:gap-16`}>
+    <div class:list={['lg:basis-1/2', alignTop ? 'self-start' : 'self-center']}>
+      {content && <div class="mb-10 text-lg lg:text-base" set:html={content} />}
 
       {items.length > 0 && (
         <div class="grid gap-6 md:gap-8">
@@ -28,7 +28,7 @@ const { items = [], image, isReversed = false, alignTop = false, id, isTinted = 
               <div class="flex gap-3">
                 <Icon name={icon || 'tabler:check'} class="icon-badge size-7 shrink-0 p-1" />
                 <div class="mt-0.5">
-                  {itemTitle && <h3 class="text-lg font-semibold leading-6 text-heading">{itemTitle}</h3>}
+                  {itemTitle && <h3 class="text-lg lg:text-base font-semibold leading-6 text-heading">{itemTitle}</h3>}
                   {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']}>{description}</p>}
                 </div>
               </div>
@@ -37,16 +37,16 @@ const { items = [], image, isReversed = false, alignTop = false, id, isTinted = 
         </div>
       )}
     </div>
-    <div class="mt-10 md:mt-0 md:basis-1/2">
+    <div class="mt-10 lg:mt-0 lg:basis-1/2">
       {(image || aside) && (
         <div class="relative m-auto max-w-4xl">
           {image ? (
             <Image
-              class="mx-auto w-full rounded-3xl img-placeholder"
+              class={`mx-auto w-full rounded-3xl img-placeholder ${isReversed ? 'lg:ml-0' : 'lg:mr-0'}`}
               width={500}
               height={500}
               widths={[400, 768]}
-              sizes="(max-width: 768px) 100vw, 600px"
+              sizes="(max-width: 1023px) 100vw, 600px"
               layout="responsive"
               format="webp"
               {...image}
@@ -58,5 +58,5 @@ const { items = [], image, isReversed = false, alignTop = false, id, isTinted = 
       )}
     </div>
   </div>
-  {footer && <div class="mt-8 md:mt-12 text-lg" set:html={footer} />}
+  {footer && <div class="mt-8 md:mt-12 text-balance text-lg lg:text-base" set:html={footer} />}
 </WidgetWrapper>

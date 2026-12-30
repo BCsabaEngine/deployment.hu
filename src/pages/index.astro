@@ -3,7 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 
 import HomeHero from '~/components/widgets/HomeHero.astro';
 import AboutStats from '~/components/widgets/AboutStats.astro';
-import ServiceCarousel from '~/components/widgets/ServiceCarousel.astro';
+import ServiceGrid from '~/components/widgets/ServiceGrid.astro';
 import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import ContactCta from '~/components/widgets/ContactCta.astro';
 import OpenSourceNote from '~/components/ui/OpenSourceNote.astro';
@@ -16,7 +16,7 @@ import { serviceJsonLd } from '~/utils/structuredData';
 const mediumUrl = getSocialUrl('Medium');
 
 const description =
-  'Tech-Lead bérlés, platform-építés és egyedi, helyben futó AI-megoldások cégeknek. Balázs Csaba szabadúszó, aki a döntéstől a prod-ig veled marad.';
+  'Egyedi AI-megoldások, Tech-Lead bérlés és platform-építés cégeknek. Balázs Csaba szabadúszó, aki a döntéstől az éles működésig veled marad.';
 
 const metadata = {
   ignoreTitleTemplate: true,
@@ -37,8 +37,8 @@ const metadata = {
 
   <AboutStats
     tagline="Rólam"
-    title="Prod-ra juttatjuk az alkalmazásodat!"
-    callToAction={{ text: 'Ismerd meg a teljes utat', href: getPermalink('/rolam') }}
+    title="Eljuttatom az alkalmazásodat az éles működésig!"
+    callToAction={{ text: 'Ismerd meg a teljes utamat', href: getPermalink('/rolam') }}
     stats={[
       { value: 20, suffix: '+', label: 'év szakmai tapasztalat' },
       { value: 15, label: 'év ERP-cég élén' },
@@ -47,19 +47,40 @@ const metadata = {
   >
     <p>
       Balázs Csaba vagyok, szabadúszó termékfejlesztő – a Ferihegy 1-es kezdetektől egy hazai ERP-cég alapításán át a
-      bankszektor legszigorúbb éveiig. 2026 óta azokat a cégeket segítem, akik komolyan gondolják a tech-lead munkát és
-      az AI-bevezetést.
+      bankszektor legszigorúbb időszakáig. Erre a tapasztalatra alapozva ma elsősorban abban segítek cégeknek, hogy a{' '}
+      <strong>
+        <a class="link-accent" href={getPermalink('/ai-kerekasztal#utemterv')}>
+          mesterséges intelligenciát átgondoltan
+        </a>
+      </strong>{' '}
+      vezessék be.
     </p>
   </AboutStats>
 
-  <ServiceCarousel
+  <ServiceGrid
     title="Amiben segíteni tudok"
     items={[
+      {
+        tag: 'AI szerepkör',
+        title: 'AI kerekasztal.',
+        lead: 'Tudod már, hogyan vezesd be az AI-t a cégedben?',
+        description: 'Beszélgetéssorozat a vezetőiddel arról, mely folyamatokon tud az AI valóban könnyíteni.',
+        href: getPermalink('/ai-kerekasztal'),
+        image: { src: '~/assets/images/kerekasztal-vezetok.jpg', alt: '' },
+      },
+      {
+        tag: 'AI szerepkör',
+        title: 'AI hibrid megoldás.',
+        lead: 'Eleged van a sablonos chat AI-okból?',
+        description: 'Saját folyamatokra szabott rendszer, házon belül vagy uniós szolgáltatónál futó modellel.',
+        href: getPermalink('/ai-hibrid-megoldasok'),
+        image: { src: '~/assets/images/ai-hibrid-folyamat.jpg', alt: '' },
+      },
       {
         tag: 'Szakmai szerepkör',
         title: 'Mi az a tech lead?',
         description:
-          'Szakmai irányító, karmester, aki a csapatot emberileg is vezeti – és garantálja, hogy a rendszer prod-ra is eljut.',
+          'Szakmai irányító, karmester, aki a csapatot emberileg is vezeti – és garantálja, hogy a rendszer stabilan élesbe is kerül.',
         href: getPermalink('/tech-lead-berles'),
         image: { src: '~/assets/images/tech-lead.jpg', alt: '' },
       },
@@ -69,21 +90,6 @@ const metadata = {
         description: 'Közös alap, amitől minden csapat egyformán gyorsan halad.',
         href: getPermalink('/platform-epites'),
         image: { src: '~/assets/images/platform.jpg', alt: '' },
-      },
-      {
-        tag: 'AI szerepkör',
-        title: 'AI kerekasztal.',
-        description: 'Nem előadás, hanem kerekasztal – standup-os lazasággal, konkrét garanciával.',
-        href: getPermalink('/ai-kerekasztal'),
-        image: { src: '~/assets/images/ai-kerekasztal.jpg', alt: '' },
-      },
-      {
-        tag: 'AI szerepkör',
-        title: 'AI hibrid megoldás.',
-        lead: 'Eleged van a sablonos chat AI-okból?',
-        description: 'Bizalmas adat helyben, a többi hibrid felhőben.',
-        href: getPermalink('/ai-hibrid-megoldasok'),
-        image: { src: '~/assets/images/ai-hibrid.jpg', alt: '' },
       },
     ]}
   />

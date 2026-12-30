@@ -12,8 +12,7 @@ interface Props {
 const { title, subtitle, actions } = Astro.props;
 
 // short titles get the giant uppercase setting, whole sentences stay readable
-const titleClass =
-  title.length > 40 ? 'statement-title max-w-3xl' : 'display text-[clamp(2.5rem,8vw,6.5rem)] max-w-4xl';
+const titleClass = title.length > 40 ? 'statement-title' : 'display text-[clamp(2.5rem,8vw,6.5rem)]';
 ---
 
 <section class={`${BAND} overflow-hidden`}>
@@ -21,7 +20,7 @@ const titleClass =
     <div class="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
       <div>
         <h2 class={`text-heading ${titleClass}`}>{title}</h2>
-        <p class="mt-6 max-w-xl text-lg text-muted">{subtitle}</p>
+        <p class="mt-6 text-balance text-lg lg:text-base text-muted">{subtitle}</p>
       </div>
       {actions.map(({ text, variant: _variant, ...action }) => (
         <a

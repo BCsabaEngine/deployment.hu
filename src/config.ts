@@ -82,15 +82,15 @@ export const I18N: I18NConfig = {
 };
 
 export const TAGLINE =
-  'Tech-Lead bérlés, platform-építés és egyedi, saját tulajdonú AI-megoldások – Balázs Csaba szabadúszó termékfejlesztő oldala.';
+  'Egyedi, saját tulajdonú AI-megoldások, Tech-Lead bérlés és platform-építés – Balázs Csaba szabadúszó termékfejlesztő oldala.';
 
 export const METADATA: MetaDataConfig = {
   title: {
-    default: 'Balázs Csaba: Tech-Lead bérlés, platform és AI',
+    default: 'Balázs Csaba: AI-bevezetés, Tech-Lead és platform',
     template: '%s – deployment.hu',
   },
   description:
-    'Tech-Lead bérlés, platform-építés és egyedi AI-megoldások – Balázs Csaba szabadúszó termékfejlesztő oldala.',
+    'Egyedi AI-megoldások, Tech-Lead bérlés és platform-építés – Balázs Csaba szabadúszó termékfejlesztő oldala.',
   robots: {
     index: true,
     follow: true,

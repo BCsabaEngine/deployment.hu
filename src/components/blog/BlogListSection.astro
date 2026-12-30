@@ -4,6 +4,7 @@ import BlogList from '~/components/blog/List.astro';
 import Pagination from '~/components/blog/Pagination.astro';
 import Notice from '~/components/ui/Notice.astro';
 import type { Post } from '~/types';
+import { getPermalink } from '~/utils/permalinks';
 
 export interface Props {
   subtitle?: string;
@@ -20,6 +21,18 @@ const { subtitle, posts, prevUrl, nextUrl } = Astro.props;
     <slot />
   </BlogHeadline>
   <BlogList posts={posts} />
-  {posts.length === 0 && <Notice>Hamarosan érkeznek az első bejegyzések.</Notice>}
+  {posts.length === 0 && (
+    <Notice>
+      Hamarosan érkeznek az első bejegyzések. Addig is olvass az{' '}
+      <a class="link-accent" href={getPermalink('/ai-kerekasztal#egyuttmukodes')}>
+        AI kerekasztalról
+      </a>{' '}
+      vagy a{' '}
+      <a class="link-accent" href={getPermalink('/platform-epites#platform-kepesseg')}>
+        platform-építésről
+      </a>
+      .
+    </Notice>
+  )}
   <Pagination prevUrl={prevUrl} nextUrl={nextUrl} />
 </section>

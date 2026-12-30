@@ -15,12 +15,12 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props as Props;
 
-const subtitle = 'Amiről mostanában írok – tech-lead munka, platform-építés és AI a gyakorlatban.';
+const subtitle = 'Amiről mostanában írok – AI, tech-lead munka és platform-építés a gyakorlatban.';
 
 const metadata = {
-  title: pagedTitle('Blog: tech lead, platform és AI', page.currentPage),
+  title: pagedTitle('Blog: AI, tech lead és platform', page.currentPage),
   description:
-    'Gyakorlati írások a tech-lead munkáról, a platform-építésről és az AI bevezetéséről – Balázs Csaba blogja a deployment.hu-n.',
+    'Gyakorlati írások az AI bevezetéséről, a tech-lead munkáról és a platform-építésről – Balázs Csaba blogja a deployment.hu-n.',
   robots: {
     index: APP_BLOG.list.robots.index && page.currentPage === 1 && page.data.length > 0,
     follow: APP_BLOG.list.robots.follow,

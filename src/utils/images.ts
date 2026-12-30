@@ -20,6 +20,10 @@ export const findImage = async (
   return (await loader()).default;
 };
 
+/** Shapes of the picture beside a text block; spread them into its `image` prop. */
+export const LANDSCAPE = { width: 600, height: 400 };
+export const PORTRAIT = { width: 600, height: 800, style: 'max-width:26rem' };
+
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 626;
 

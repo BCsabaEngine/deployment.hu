@@ -1,0 +1,23 @@
+---
+import Image from '~/components/common/Image.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import type { ImageBanner as Props } from '~/types';
+
+const { image, caption, id, isTinted = false } = Astro.props;
+---
+
+<WidgetWrapper id={id} isTinted={isTinted}>
+  <figure>
+    <Image
+      class="mx-auto media-frame img-placeholder"
+      widths={[400, 768, 1232, 2400]}
+      sizes="(max-width: 1279px) 100vw, 1232px"
+      width={1232}
+      height={640}
+      layout="responsive"
+      format="webp"
+      {...image}
+    />
+    {caption && <figcaption class="mt-6 text-balance text-center text-lg text-muted">{caption}</figcaption>}
+  </figure>
+</WidgetWrapper>

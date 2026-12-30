@@ -1,17 +1,19 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Statement from '~/components/widgets/Statement.astro';
 import ContactCta from '~/components/widgets/ContactCta.astro';
 import TechStack from '~/components/widgets/TechStack.astro';
-import { backend, data, frontend, infra, workflow } from '~/data/stack';
+import { ai, backend, data, frontend, infra, workflow } from '~/data/stack';
+import { LANDSCAPE } from '~/utils/images';
 
 const metadata = {
   title: 'Tech-Lead bérlés: hands-on szakmai vezetés',
   description:
-    'Tech-Lead bérlés fejlesztőcsapatoknak: technológiai irány, mentorálás és hands-on kódolás, személyes garanciával, hogy a rendszer prod-ig jut.',
+    'Tech-Lead bérlés fejlesztőcsapatoknak: technológiai irány, mentorálás, hands-on kódolás és személyes garancia a stabil, éles működésig.',
 };
 ---
 
@@ -22,7 +24,7 @@ const metadata = {
     subtitle="Szakmai irányító, aki nem ül a nyakadon – de garantálja, hogy célba érsz."
   />
 
-  <Content image={{ src: '~/assets/images/tech-lead-miaz.jpg', alt: 'Mi az a tech lead, valójában?' }}>
+  <Content id="tech-lead" image={{ src: '~/assets/images/tech-lead-miaz.jpg', alt: 'Mi az a tech lead, valójában?' }}>
     <Fragment slot="title">Mi az a tech lead, valójában?</Fragment>
     <Fragment slot="content">
       <p>
@@ -35,26 +37,71 @@ const metadata = {
 
       <p class="mt-4">
         Naprakész, azonnali tapasztalata van a használt technológiáról, és kapacitáshiány esetén bármelyik fejlesztői
-        feladatot át tudná venni. De <strong>a valódi értéke</strong> máshol van: egy 2–6 negyedévre szóló irányt jelöl
+        feladatot át tudná venni. De <strong>a valódi értéke</strong> máshol van: egy 2–4 negyedévre szóló irányt jelöl
         ki úgy, hogy a csapatnak elég csak egy negyedévet előre látnia – és hónapokkal korábban észreveszi, ha egy
         technológia kezd kimenni a divatból.
       </p>
-    </Fragment>
-    <Fragment slot="footer">
-      <p>
+
+      <p class="mt-4">
         Ehhez olyan emberre van szükség, aki folyamatosan tanul, egyszerre több projektben dolgozik, és nemcsak fizetős,
         hanem nyílt forráskódú munkákat is visz – ott szabadon kísérletezhet azzal, amit később élesben alkalmaz. Aki
         élesben is <strong>mer hibázni</strong>, felismeri vagy elfogadja a hibáit, és ettől csak pontosabb lesz.
         Emberileg valahol a simulékony és a servant leader között helyezkedik el: nem hódol be, de nem is parancsol –
         leveszi a döntés terhét a végrehajtókról, jól együttműködik az Engineering Managerrel, beszámol a PM-nek, és a
-        PO-val nemcsak jóban van, de a termék tervezésébe is besegít, hogy az valóban fejleszthető legyen.
+        PO-val nemcsak jóban van, de a termék tervezésébe is besegít.{' '}
+        <strong>A terméknek valóban előállíthatónak, lefejleszthetőnek kell lennie.</strong>
       </p>
     </Fragment>
   </Content>
 
   <Content
-    isReversed
     isTinted
+    image={{
+      src: '~/assets/images/tech-lead-fejlesztes.jpg',
+      alt: 'Fejlesztő laptoppal, mögötte folyamatábrák a falon',
+      ...LANDSCAPE,
+    }}
+    items={[
+      {
+        title: 'Hosszú távon is bővíthető',
+        description: 'Ahogy a céged növekszik, a rendszert abba az irányba visszük tovább, amerre valóban igényed van.',
+      },
+      {
+        title: 'Nem abbahagyjuk, hanem befejezzük',
+        description: 'A cél az elkészült, éles környezetben is stabilan futó megoldás, nem a félbehagyott kísérlet.',
+      },
+    ]}
+  >
+    <Fragment slot="title">Vibe coding vagy hagyományos fejlesztés: az út a lényeg</Fragment>
+    <Fragment slot="content">
+      <p>
+        Cégeknek dolgozom, és akár vibe codinggal, akár hagyományosan készül a szoftver, kijelölöm azt az utat, amelyen{' '}
+        <strong>hosszú távon is működőképes</strong> marad.
+      </p>
+      <p class="mt-4">
+        Sokan egyedül,{' '}
+        <a class="link-accent" href={getPermalink('/ai-hibrid-megoldasok#harness')}>
+          egy nyelvi modellre támaszkodva
+        </a>{' '}
+        állítanak elő alkalmazásokat – pár naponta egyet –, és utána azt sem tudják pontosan, hová kerültek és hol
+        futnak. Én ennél jóval precízebb, <strong>bevált fejlesztési elveket</strong> hozok.
+      </p>
+      <p class="mt-4">
+        A csapatoddal együtt egy közös kódmegosztó tárhelyet használunk, rendes fejlesztőkörnyezetet alakítunk ki, a
+        megoldás pedig több kolléga <strong>együttes munkájával</strong> formálódik.
+      </p>
+      <p class="mt-4">
+        Számomra a vibe coding nem a programozás újrafeltalálásáról szól, hanem egy kiváló lehetőség kiaknázásáról.
+        Ahelyett, hogy dobozos szoftverek közül választanál, csak és kizárólag a{' '}
+        <strong>testre szabott ötleteidet</strong> valósítjuk meg, célirányosan. Most csak azt építitek meg, amire a
+        cégednek valóban szüksége van.
+      </p>
+    </Fragment>
+  </Content>
+
+  <Content
+    id="miert-berelni"
+    isReversed
     image={{ src: '~/assets/images/tech-lead-berles.jpg', alt: 'Miért éri meg bérelni tech leadet' }}
     items={[
       {
@@ -65,7 +112,7 @@ const metadata = {
       {
         title: 'Külső nézőpont, szélesebb tapasztalat.',
         description:
-          'Egy külsős tech lead nem egyetlen cég falai közt gondolkodik, hanem a piac egészéből merít – más cégeknél bevált gyakorlatokkal frissíti fel és stabilizálja a fejlesztési módszertant és a prod-ra telepítést. Egy belső csapat könnyen leragad azon a szinten, ameddig eddig eljutott; a külső szem viszi be az új elveket.',
+          'Egy külsős tech lead nem egyetlen cég falai közt gondolkodik, hanem a piac egészéből merít – más cégeknél bevált gyakorlatokkal frissíti fel és stabilizálja a fejlesztési módszertant és az éles környezetbe telepítést. Egy belső csapat könnyen leragad azon a szinten, ameddig eddig eljutott; a külső szem viszi be az új elveket.',
       },
     ]}
   >
@@ -80,10 +127,15 @@ const metadata = {
       </p>
       <p class="mt-4">
         A felszabaduló időt jellemzően valós, üzleti feladatok töltik ki: ettől a tech lead naprakész marad a napi
-        munkában, és a legkritikusabb részeket – az <strong>alaprendszer felépítését</strong> – maga végzi el,
-        bizonyítva a rátermettségét. Ez mindig tanító jelleggel történik: megmutatja és elmagyarázza, mit és miért
-        csinált, hogy legközelebb már a csapat is el tudja végezni. Eközben átlátható kapcsolatot tart a cégen belüli
-        szoftverarchitekttel, akinek a szerepe, hogy gát és védőháló legyen.
+        munkában, és a legkritikusabb részeket – az{' '}
+        <strong>
+          <a class="link-accent" href={getPermalink('/platform-epites#epiteszmernok')}>
+            alaprendszer felépítését
+          </a>
+        </strong>{' '}
+        – maga végzi el, bizonyítva a rátermettségét. Ez mindig tanító jelleggel történik: megmutatja és elmagyarázza,
+        mit és miért csinált, hogy legközelebb már a csapat is el tudja végezni. Eközben átlátható kapcsolatot tart a
+        cégen belüli szoftverarchitekttel, akinek a szerepe, hogy gát és védőháló legyen.
       </p>
       <p class="mt-4">
         Két oka van annak, hogy a bérlés <strong>jobban megéri</strong>, mint egy alkalmazott felvétele:
@@ -93,9 +145,10 @@ const metadata = {
 
   <Statement>
     <Fragment slot="tagline">Garancia</Fragment>
-    <Fragment slot="title">Személyesen garantálom, hogy a rendszer eljut a prod-ig.</Fragment>
+    <Fragment slot="title">Személyesen garantálom, hogy a rendszer eljut a stabil, éles környezetig.</Fragment>
     <Fragment slot="subtitle">
-      A fejlesztés látszólag 120%-os hosszúnak tűnik – a valóságban 80%-nyi idő alatt készül el és indul el.
+      A fejlesztések általában a tervezett idő 120%-ában sem készülnek el. Én pedig megmutatom, hogyan tud a munka a
+      tervezett idő 80%-ában megvalósulni.
     </Fragment>
   </Statement>
 
@@ -103,12 +156,11 @@ const metadata = {
     <Fragment slot="title">A garancia</Fragment>
     <Fragment slot="content">
       <p>
-        <strong>Személyesen garantálom</strong>, hogy az általunk közösen tervezett és épített rendszer eljut a prod
-        telepítésig – és ott nemcsak megmozdul, de hatékonyan is működik. Ehhez külvilágból hozott gyakorlati
-        tapasztalat, útközben beépített metrikapontok (nem a végén, négy hónappal később derül ki, hogy rossz volt az
-        irány), és rendes infrastruktúra tartozik: nemcsak az üzletileg igényelt megoldás készül el, hanem annak
-        vezérlése – irányítása és monitorozása – is, már fejlesztés közben. Emiatt a fejlesztés látszólag 120%-nyi
-        hosszúnak tűnik – a valóságban 80%-nyi idő alatt készül el és indul el.
+        <strong>Személyesen garantálom</strong>, hogy az általunk közösen tervezett és épített rendszer eljut a stabil,
+        éles környezetig – és ott nemcsak megmozdul, hanem megbízhatóan és hatékonyan is működik. Ehhez külvilágból
+        hozott gyakorlati tapasztalat, útközben beépített metrikapontok, és rendes infrastruktúra tartozik: nemcsak az
+        üzletileg igényelt megoldás készül el, hanem annak vezérlése – irányítása és monitorozása – is, már fejlesztés
+        közben.
       </p>
       <p class="mt-4">
         Nem csupán egy üzleti PoC-ot, egy „épphogy működő” MVP-t készítünk a célközönség reakciójának leméréséhez, hanem
@@ -122,11 +174,11 @@ const metadata = {
     isTinted
     title="A stack, amiért felelősséget vállalok"
     subtitle="Hands-on vagyok, napi tapasztalattal: nemcsak tanácsot adok, hanem kódolok is – a feladatot magam is elvégzem, és meg is mutatom, hogyan kell."
-    groups={[frontend, backend, data, infra, workflow]}
+    groups={[ai, frontend, backend, data, infra, workflow]}
   />
 
   <ContactCta
-    title="Szeretnéd, hogy a Te rendszered is Prod-ra jusson – garantáltan?"
+    title="Szeretnéd, hogy a te rendszered is stabilan fusson élesben?"
     subtitle="Beszéljünk arról, hol tart most a csapatod, és mi lenne az első lépés."
   />
 </Layout>

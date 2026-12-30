@@ -4,12 +4,12 @@ import Timeline from '~/components/ui/Timeline.astro';
 import Headline from '~/components/ui/Headline.astro';
 import type { Steps as Props } from '~/types';
 
-const { title, items, id, isTinted = false } = Astro.props;
+const { title, subtitle, items, id, isTinted = false } = Astro.props;
 ---
 
 <WidgetWrapper id={id} isTinted={isTinted} containerClass="max-w-5xl">
   <div class="md:py-4">
-    <Headline title={title} titleClass="text-3xl lg:text-4xl" />
+    <Headline title={title} titleClass="text-3xl lg:text-3xl" {...(subtitle ? { subtitle } : {})} />
     <Timeline items={items} />
   </div>
 </WidgetWrapper>

@@ -1,5 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
@@ -12,7 +13,7 @@ import OpenSourceNote from '~/components/ui/OpenSourceNote.astro';
 const metadata = {
   title: 'Rólam: Balázs Csaba szakmai útja',
   description:
-    'Balázs Csaba szakmai útja: 20+ év szoftverfejlesztés, 15 év egy hazai ERP-cég élén, 5 év a bankszektorban. 2026 óta szabadúszó tech lead.',
+    'Balázs Csaba szakmai útja: 20+ év szoftverfejlesztés, 15 év egy hazai ERP-cég élén, 5 év a bankszektorban. 2026 óta szabadúszó: AI-bevezetés és tech lead.',
 };
 ---
 
@@ -48,20 +49,32 @@ const metadata = {
         ennyire fontos, hogyan lehet az üzleti igényeket nemcsak megvalósítani, hanem{' '}
         <strong>valóban kiszolgálni</strong>. Innen vitt tovább az utam a bankszektor felé.
       </p>
+
+      <ContentHeading>Megfontolt, stratégiai döntések</ContentHeading>
+      <p>
+        A saját cég vezetése és a több év banki, nagyvállalati munka megtanított arra, hogyan illeszkedjek be a{' '}
+        <strong>szigorú, ezért biztonságos folyamatokba</strong>.
+      </p>
+      <p class="mt-4">
+        A taktikai döntéseket is <strong>stratégiai szemmel</strong> hozom meg.
+      </p>
     </Fragment>
     <Fragment slot="aside">
-      <div class="text-lg">
+      <div class="text-lg lg:text-base">
         <ContentHeading>Öt év a szakma legszigorúbb terepén</ContentHeading>
         <p>
           A banki környezet lett szakmai életem legfeszítettebb és legszabályozottabb időszaka. Öt év alatt a valódi
-          nagyvállalati gondolkodásmód az életem részévé vált, és számos sikeres projekten végigmenve elmondhatom:
+          nagyvállalati gondolkodásmód az életem részévé vált, és számos sikeres projekten végigmenve elmondhatom:{' '}
           <strong>nem volt olyan projekt, amely a fejlesztői vagy szakértői csapat miatt hiúsult volna meg</strong>.
           Mindenhol és mindenkor odatettem magam – ezt talán semmi nem mutatja jobban annál, hogy a több száz fős
           szervezet egy alkalommal a negyedév dolgozójává választott.
         </p>
         <p class="mt-4">
-          Kevesen voltunk, akik a tech-lead munka mellett hónapokat töltöttünk a platform csapatban is, szervesen
-          beépülve a DevOps üzletággal való együttműködésbe –{' '}
+          Kevesen voltunk, akik a tech-lead munka mellett hónapokat töltöttünk a{' '}
+          <a class="link-accent" href={getPermalink('/platform-epites#devops')}>
+            platform csapatban
+          </a>{' '}
+          is, szervesen beépülve a DevOps üzletággal való együttműködésbe –{' '}
           <strong>számos rendszert a mi felügyeletünk alatt telepítettek ki</strong> a pénzintézet éles környezetébe.
         </p>
         <p class="mt-4">
@@ -75,9 +88,12 @@ const metadata = {
         <p>
           A szakmai spektrum egyre szélesebb, az új technológiák száma hónapról hónapra nő, az AI-világ pedig hétről
           hétre hoz újat. 2026-ban döntöttem el, hogy ezt a tempót szabadúszó termékfejlesztőként kövessem: mindig több
-          céggel dolgozom párhuzamosan, egyensúlyban tartva a tech-lead és az AI-vonalat. A háttérben egy kis csapat
-          segít – időpontot egyeztet, határidőre figyelmeztet –, de a munka során{' '}
-          <strong>szinte mindig velem találkozol</strong>.
+          céggel dolgozom párhuzamosan, egyensúlyban tartva a{' '}
+          <a class="link-accent" href={getPermalink('/tech-lead-berles#tech-lead')}>
+            tech-lead
+          </a>{' '}
+          és az AI-vonalat. A háttérben egy kis csapat segít – időpontot egyeztet, határidőre figyelmeztet –, de a munka
+          során <strong>szinte mindig velem találkozol</strong>.
         </p>
         <p class="mt-4 text-base text-muted">
           <OpenSourceNote />
@@ -125,9 +141,10 @@ const metadata = {
     items={[
       { title: 'Több évtizedes, stabil szakmai háttér' },
       { title: 'Hands-on, naprakész tudás – és képesség rá, hogy át is adjam' },
+      { title: 'Napi AI-gyakorlat: hétfőtől vasárnapig, napi 12 órában használom, a munkámhoz és a magánéletemhez is' },
       { title: 'TechLead segítségnyújtás, valódi szakmai beilleszkedés' },
       { title: 'AI kerekasztal, könnyed stílusban' },
-      { title: 'És egy jó beszélgetés a világ dolgairól, ha épp arra van szükség' },
+      { title: 'És egy jó beszélgetés a technológiai világ dolgairól, ha épp arra van szükség' },
     ]}
   >
     <Fragment slot="title">Amit ehhez hozok</Fragment>

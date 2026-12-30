@@ -32,12 +32,14 @@ export const getCanonical = (path = ''): string => {
   return url;
 };
 
-/** External links and anchors are returned as they are; `type` puts the slug under the category or tag path. */
+/** External links and bare anchors are returned as they are; `type` puts the slug under the category or tag path. */
 export const getPermalink = (slug = '', type?: 'category' | 'tag'): string => {
   if (/^(https?:\/\/|:\/\/|#|javascript:)/.test(slug)) return slug;
 
   const prefix = type === 'category' ? CATEGORY_BASE : type === 'tag' ? TAG_BASE : '';
-  return createPath(BASE_PATHNAME, createPath(prefix, slug));
+  // the anchor of `/page#section` goes after the trailing slash
+  const [path = '', anchor] = slug.split('#');
+  return createPath(BASE_PATHNAME, createPath(prefix, path)) + (anchor ? `#${anchor}` : '');
 };
 
 export const getHomePermalink = (): string => getPermalink('/');

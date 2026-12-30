@@ -1,84 +1,217 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
+import ImageBanner from '~/components/widgets/ImageBanner.astro';
+import Statement from '~/components/widgets/Statement.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import ContactCta from '~/components/widgets/ContactCta.astro';
-import ContentHeading from '~/components/ui/ContentHeading.astro';
+import { LANDSCAPE, PORTRAIT } from '~/utils/images';
 
 const metadata = {
   title: 'AI kerekasztal: AI-bevezetés cégeknek',
   description:
-    'AI-bevezetés előadás helyett beszélgetésben: csoportvezetőkkel és döntéshozóval átnézzük, mely folyamatok automatizálhatók és melyeket nem éri meg.',
+    'AI-bevezetés cégeknek beszélgetéssorozatban: legalább három folyamatra javaslat, egy kidolgozva és kipróbálva, majd fokozatos, követhető bevezetés.',
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
-    image={{ src: '~/assets/images/ai-kerekasztal.jpg', alt: 'AI kerekasztal' }}
+    image={{ src: '~/assets/images/kerekasztal-asztal.jpg', alt: 'Vezetők beszélgetnek egy kerek asztal körül' }}
     title="AI kerekasztal"
-    subtitle="Nem előadás, hanem kerekasztal – standup-os lazasággal."
+    subtitle="Kötetlen, mégis alaposan előkészített beszélgetések arról, hol tud a mesterséges intelligencia valóban a csapatod segítségére lenni."
   />
 
-  <Content image={{ src: '~/assets/images/ai-kerekasztal-nincs-szinpad.jpg', alt: 'Nincs színpad, nincs taps' }}>
+  <Content
+    id="egyuttmukodes"
+    image={{
+      src: '~/assets/images/kerekasztal-kozos-munka.jpg',
+      alt: 'Csapat egy iratokkal teli asztal körül, felülnézetből',
+      ...PORTRAIT,
+    }}
+  >
+    <Fragment slot="title">Így dolgozunk együtt</Fragment>
     <Fragment slot="content">
-      <ContentHeading>Nincs színpad, nincs taps</ContentHeading>
       <p>
-        Ez nem száraz előadás, és nem is képzés – nincs kivetítő, nincs jegyzetelős hangulat, nincs „kérdés a végén”
-        blokk. Kerekasztal-beszélgetés van helyette, amelyre hivatalos minden csoportvezető, aki nap mint nap a
-        folyamatokkal dolgozik – és egy döntéshozó is, akinek az a szerepe, hogy{' '}
-        <strong>validálja és mederben tartsa az elhangzottakat</strong>. Mert szoktak lenni álmok: szinte mindenki fel
-        akar ülni az AI-vonatra, csak épp kevesen tudják, merre tart, és mi lesz a következő állomás.
+        Az AI kerekasztal <strong>kötetlen, mégis alaposan előkészített beszélgetéssorozat</strong>, amelyet a
+        vezetőiddel közösen folytatunk. Ennek során végigjárjuk azokat a mindennapi munkafolyamatokat, amelyek jelenleg
+        a legtöbb időt és figyelmet emésztik fel.
       </p>
-
-      <ContentHeading>Saját vonat, nem jegy</ContentHeading>
-      <p>
-        Mi ismerjük a menetrendet – mert nem jegyet váltunk egy közös vonatra, hanem{' '}
-        <strong>nektek épül egy saját</strong>. Ti döntitek el, mire használjátok a hibrid AI-megoldást, milyen
-        folyamatokat támogattok vele, és mit automatizáltok belőle. Ez nem egyszeri esemény, hanem folyamatos munka: az
-        automatizálás lépésről lépésre épül be a cég mindennapjaiba, jellemzően negyedévente egy újabb kerekasztallal,
-        ahol átbeszéljük, hova jutottunk, és mi jön ezután. Mindehhez nem kell külön csapatot felépítenetek és
-        fenntartanotok – ez az én dolgom marad.
+      <p class="mt-4">
+        Mivel a saját szakterületét nálatok mindenki jobban ismeri nálam, elsősorban{' '}
+        <strong>kérdezek és figyelek</strong>. Majd az elhangzottakra építve teszek néhány javaslatot arra, hol tudja a
+        mesterséges intelligencia levenni a terhet.
       </p>
-
-      <ContentHeading>Nem termék, hanem megoldás</ContentHeading>
-      <p>
-        Nincs polcról levehető, egy az egyben letelepíthető termékünk – helyette egyedi megoldás készül, ami mindig
-        <strong>a cég szellemi tulajdona marad</strong>, a cég saját infrastruktúráján fut, és kizárólag a cég érdekeit
-        szolgálja. Nem egy csillogó, hangzatos nevű, mindenkinek ugyanazt adó terméket telepítünk le: a saját LLM, a
-        hibrid AI és a RAG-adatok szinergiájából egy olyan öntanuló rendszer épül, ami{' '}
-        <strong>tényleg rátok van szabva</strong>. Az AI kerekasztal pont ennek az első lépése – elköteleződés nélküli
-        beszélgetés arról, mi lehetséges, mi nem éri meg, és milyen árazási keretek közt mozoghatunk, mindezt szigorúan
-        szem előtt tartva az adatbiztonságot.
+      <p class="mt-4">
+        Személyesen vagy Google Meeten találkozunk, több alkalommal, és így lépésről lépésre alakul ki az a{' '}
+        <strong>
+          <a class="link-accent" href={getPermalink('/ai-hibrid-megoldasok#harness')}>
+            közös alap
+          </a>
+        </strong>
+        , amelyre a bevezetés épülhet.
       </p>
     </Fragment>
   </Content>
 
-  <Steps
+  <Content
+    isReversed
     isTinted
-    title="Negyedéves ritmus"
+    image={{
+      src: '~/assets/images/kerekasztal-vezetok.jpg',
+      alt: 'Munkatársak egyeztetnek egy tárgyalóasztalnál',
+      ...LANDSCAPE,
+    }}
     items={[
       {
-        title: 'Első kerekasztal',
-        description: 'Hozzatok 3–4 valódi, mindennapi folyamatot – végigbeszéljük, mi automatizálható és mi nem.',
+        title: 'Az ügyvezető',
+        description: 'Ő a kapuőr, aki mérlegeli az ötleteket, és józan üzleti keretek között tartja a beszélgetést.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'A területi vezetők',
+        description:
+          'A kereskedelem, a marketing és a többi terület vezetői, hiszen ők látják, hol akad el nap mint nap a munka.',
         icon: 'tabler:users-group',
       },
       {
-        title: 'Fokozatos bevezetés',
-        description: 'Az automatizálások lépésről lépésre épülnek be a cég életébe.',
+        title: 'A végrehajtók és a felhasználók',
+        description:
+          'A későbbi körökben őket is megkérdezem, például a weboldalt gondozó kollégát arról, mi könnyítené meg a dolgát.',
+        icon: 'tabler:user-check',
+      },
+    ]}
+  >
+    <Fragment slot="title">Ki ül az asztalnál?</Fragment>
+    <Fragment slot="content">
+      <p>
+        Jellemzően egyedül érkezem, a céged oldaláról viszont azok vannak jelen, akik a{' '}
+        <strong>saját területük teljes tudását</strong> birtokolják.
+      </p>
+    </Fragment>
+  </Content>
+
+  <Statement>
+    <Fragment slot="tagline">Ígéret</Fragment>
+    <Fragment slot="title">Legalább három folyamatra konkrét javaslatot teszek.</Fragment>
+    <Fragment slot="subtitle">
+      Közülük legalább egyet, a 2–3 találkozó alatt, veled közösen teljesen kidolgozunk és kipróbálunk. Fontos látni,
+      hogy az AI nem mindenható, emiatt legalább egyről őszintén kimondjuk, hogy nem éri meg automatizálni.
+    </Fragment>
+  </Statement>
+
+  <Content
+    image={{
+      src: '~/assets/images/kerekasztal-teher.jpg',
+      alt: 'Kolléga iratok és jegyzetek halmai között',
+      ...PORTRAIT,
+    }}
+  >
+    <Fragment slot="title">Nem mindent érdemes automatizálni</Fragment>
+    <Fragment slot="content">
+      <p>
+        Az őszinte válasz néha az, hogy egy feladatot jobb változatlanul <strong>emberi kézben hagyni</strong>, mert a
+        gépesítése többe kerülne, mint amennyit visszahoz.
+      </p>
+      <p class="mt-4">
+        A célom az, hogy a kollégáid <strong>munkaideje hatékonyabban hasznosuljon</strong>, és lekerüljön róluk a
+        monoton terhek jó része. Így több figyelmük marad arra, amihez valóban emberi ítélőképesség, tapasztalat és
+        személyes kapcsolat kell.
+      </p>
+      <p class="mt-4">
+        Az AI még helyi modellekkel sincs ingyen, ezért fontos, hogy lépésenként haladjunk. Minden lépés előtt előre
+        látjuk, <strong>mennyi munka és pénz</strong> lesz a következő lépés megvalósítása.
+      </p>
+    </Fragment>
+  </Content>
+
+  <ImageBanner
+    image={{
+      src: '~/assets/images/kerekasztal-papireso.jpg',
+      alt: 'Szálló papírlapok egy irodában, középen egy kolléga',
+    }}
+    caption="Hozzatok 3–4 valódi, mindennapi folyamatot, és azokon keresztül mutatom meg, mi oldható meg, és milyen áron."
+  />
+
+  <Steps
+    id="utemterv"
+    isTinted
+    title="Lépésenként, a saját ütemetekben"
+    subtitle="Az Office 365 bevezetése sem annyiból áll, hogy minden kollégának veszünk egy előfizetést, és azt gondoljuk, hogy készen is vagyunk. Az AI bevezetése is fokozatosan, visszaellenőrzéssel működik."
+    items={[
+      {
+        title: 'Első kerekasztal',
+        description:
+          'Végigvesszük a hozott folyamatokat, és feltérképezzük, hol a legnagyobb a teher, illetve hol ígér valódi nyereséget az automatizálás.',
+        icon: 'tabler:users-group',
+      },
+      {
+        title: 'Javaslat és kidolgozás',
+        description:
+          'Legalább három folyamatra javaslatot teszek, egyet pedig 2–3 találkozó alatt közösen, részletesen is kidolgozunk.',
         icon: 'tabler:route',
       },
       {
-        title: 'Újra leülünk negyedévente',
-        description: 'Átbeszéljük, hova jutottunk, és mi legyen a következő állomás.',
+        title: 'Pilot',
+        description:
+          'A kidolgozott megoldást a gyakorlatban próbáljuk ki, majd a tapasztalatok alapján döntötök a folytatásról.',
+        icon: 'tabler:player-play',
+      },
+      {
+        title: 'Egyeztetés 2–4 hetente',
+        description: 'A bevezetés első időszakában sűrűn találkozunk, és minden alkalommal megnézzük, hova jutottunk.',
         icon: 'tabler:calendar-event',
+      },
+      {
+        title: 'Negyedéves stratégia',
+        description:
+          'Később negyedévről negyedévre jelöljük ki a céged hosszú távú terveit az AI bevezetésével kapcsolatban.',
+        icon: 'tabler:target-arrow',
       },
     ]}
   />
 
+  <Content
+    isReversed
+    image={{
+      src: '~/assets/images/kerekasztal-hangfelvetel.jpg',
+      alt: 'Megbeszélés hangrögzítő eszközzel az asztalon',
+      ...LANDSCAPE,
+    }}
+  >
+    <Fragment slot="title">Példa: a megbeszélés, ami nem vész el</Fragment>
+    <Fragment slot="content">
+      <p>
+        Kevés cég rögzíti a megbeszéléseit, pedig az ott elhangzottak <strong>rendkívül értékes tudást</strong>{' '}
+        hordoznak, különösen a személyes egyeztetéseken.
+      </p>
+      <p class="mt-4">
+        Ha tíz teendőről beszéltetek, de a Jirában csak hét jelenik meg, a saját{' '}
+        <a class="link-accent" href={getPermalink('/ai-hibrid-megoldasok#harness')}>
+          harnessetek
+        </a>{' '}
+        a leirat alapján <strong>jelezni tudja a hiányzó hármat</strong>.
+      </p>
+      <p class="mt-4">
+        Fél évvel később pedig egy cégnévre vagy témára rákeresve előkerül, hogy erről már egyeztettetek, és{' '}
+        <strong>ki mit tett hozzá</strong> akkor.
+      </p>
+      <p class="mt-4">
+        Az ilyen ötletek azt mutatják, hogy nem csupán a meglévő rendelési vagy szállítási folyamatok gyorsíthatók,
+        hanem <strong>egészen új lehetőségek</strong> is nyílnak.
+      </p>
+      <p class="mt-4 text-muted">
+        Felvétel csak a résztvevők előzetes tájékoztatásával és megfelelő jogalappal készülhet, ezt a bevezetésnél
+        együtt rendezzük.
+      </p>
+    </Fragment>
+  </Content>
+
   <ContactCta
-    title="A garancia"
-    subtitle="Minden kerekasztalról legalább 3 folyamattal távoztok úgy, hogy pontosan tudjátok, hogyan oldható meg – és legalább 1-ről együtt kimondjuk, ha nem éri meg automatizálni. Hozzatok 3–4 valódi, mindennapi folyamatot – a többit onnantól én viszem."
+    title="Üljünk le egy asztalhoz, és beszélgessünk!"
+    subtitle="Az első beszélgetés elköteleződés nélkül szól arról, mi lehetséges, mi nem éri meg, és milyen keretek között mozoghatunk."
+    button="Kérj egy egyeztetést"
   />
 </Layout>

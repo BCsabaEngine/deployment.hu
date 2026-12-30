@@ -53,7 +53,7 @@ const link = getPermalink(post.permalink);
       </h2>
     </header>
 
-    {post.excerpt && <p class="flex-grow text-muted text-lg">{post.excerpt}</p>}
+    {post.excerpt && <p class="flex-grow text-muted text-lg lg:text-base">{post.excerpt}</p>}
     {post.tags && (
       <footer class="mt-5">
         <PostTags tags={post.tags} />
