@@ -15,6 +15,7 @@
 
 ## Blogbejegyzések
 
+- [RSS hírcsatorna](https://deployment.hu/rss.xml): A blog bejegyzései géppel olvasható formában, hírolvasó programokban is követhetők.
 - [Miért éppen deployment.hu?](https://deployment.hu/blog/miert-deployment/): Miért a telepítést, üzembe állítást jelentő szó lett a domain neve, a repülőtéri szoftverfejlesztéstől az AI-infrastruktúráig.
 
 ## Profilok

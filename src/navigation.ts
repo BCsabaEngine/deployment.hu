@@ -1,5 +1,5 @@
 import { TAGLINE } from '~/config';
-import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
+import { getPermalink, getBlogPermalink, getAsset } from '~/utils/permalinks';
 
 export const headerData = {
   links: [
@@ -19,6 +19,7 @@ export const footerData = {
   secondaryLinks: [
     { text: 'ÁSZF', href: getPermalink('/aszf') },
     { text: 'Adatvédelem', href: getPermalink('/adatvedelem') },
+    { text: 'RSS', href: getAsset('/rss.xml') },
   ],
   openSourceLinks: [
     { text: 'chronocopy', href: 'https://chronocopy.github.io/' },
