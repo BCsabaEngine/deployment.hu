@@ -12,10 +12,10 @@ export interface Props {
   tagline: string;
   pageLinks: Array<Link>;
   secondaryLinks: Array<Link>;
-  openSourceLinks: Array<Link>;
+  projectLinks: Array<Link>;
 }
 
-const { tagline, pageLinks, secondaryLinks, openSourceLinks } = Astro.props;
+const { tagline, pageLinks, secondaryLinks, projectLinks } = Astro.props;
 
 const startYear = 2025;
 const year = new Date().getFullYear();
@@ -69,9 +69,9 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div class="col-span-12 sm:col-span-6 lg:col-span-3">
-        <div class="text-heading font-semibold mb-2">Nyílt forráskód</div>
+        <div class="text-heading font-semibold mb-2">Saját projektek</div>
         <ul class="text-sm space-y-1">
-          {openSourceLinks.map(({ text, href }) => (
+          {projectLinks.map(({ text, href }) => (
             <li>
               <ExternalLink class="text-muted link-subtle" href={href}>
                 {text}
