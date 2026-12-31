@@ -49,6 +49,16 @@ export default defineConfig({
         );
       },
     }),
+    // @astrojs/sitemap always writes an index plus numbered files: publish the only one as sitemap.xml
+    {
+      name: 'single-sitemap',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          fs.renameSync(new URL('sitemap-0.xml', dir), new URL('sitemap.xml', dir));
+          fs.rmSync(new URL('sitemap-index.xml', dir));
+        },
+      },
+    },
     mdx(),
     icon({
       include: {
