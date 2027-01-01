@@ -16,6 +16,7 @@
 ## Blogbejegyzések
 
 - [RSS hírcsatorna](https://deployment.hu/rss.xml): A blog bejegyzései géppel olvasható formában, hírolvasó programokban is követhetők.
+- [AI-szótár cégvezetőknek](https://deployment.hu/blog/ai-szotar-cegvezetoknek/): Az AI fogalmai magyarul és angolul, témák szerint csoportosítva: nyelvi modell, RAG, AI-ügynök, harness, adatkezelés és szoftverfejlesztés.
 - [Miért éppen deployment.hu?](https://deployment.hu/blog/miert-deployment/): Miért a telepítést, üzembe állítást jelentő szó lett a domain neve, a repülőtéri szoftverfejlesztéstől az AI-infrastruktúráig.
 
 ## Profilok

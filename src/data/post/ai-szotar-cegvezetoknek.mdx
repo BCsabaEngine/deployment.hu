@@ -1,0 +1,174 @@
+---
+title: AI-szótár cégvezetőknek
+draft: false
+publishDate: 2026-12-23
+excerpt: 'Token, RAG, harness, ügynök: az AI fogalmai magyarul és angolul, témák szerint csoportosítva, hogy cégvezetőként is könnyen eligazodj közöttük.'
+image: ~/assets/images/blog/ai-szotar-cegvezetoknek.jpg
+---
+
+import { getPermalink } from '~/utils/permalinks';
+
+Extrém sebességgel változik az AI világa. Hetente, sőt akár naponta érkeznek új fogalmak, és ugyanilyen tempóban változik meg a jelentésük. A tech világ most próbálkozási fázisban van, nem tudjuk még, hogy mi az ideális út, inkább sok próbálkozás után jutunk el a részben közmegegyezésen alapuló, hasznos megoldásokhoz.
+
+Ebben a blogbejegyzésben összegyűjtöttem azokat a fogalmakat, amelyek segíthetnek eligazodni a technológia értelmezésében. Nem ábécérendben, hanem aszerint csoportosítva, hogy melyik mikor kerül elő: [az alapok](#az-alapok), [a céged saját tudása](#a-céged-saját-tudása), [amikor az AI cselekszik is](#amikor-az-ai-cselekszik-is), [hol fut, és kié az adat](#hol-fut-és-kié-az-adat), valamint [amikor szoftver készül](#amikor-szoftver-készül).
+
+## Az alapok
+
+### Nagy nyelvi modell (LLM)
+
+A Large Language Model az a „motor”, amely a ChatGPT és a hozzá hasonló csevegőfelületek mögött dolgozik. A betanítása során rengeteg szöveget dolgoz fel, ezekből azonban a tényszerű adatokat kevésbé tanulja meg (majd utánanéz), inkább a működés jellegét sajátítja el: azt, hogyan folytassa értelmesen, amit leírsz neki.
+
+### Utasítás (prompt)
+
+Minden, amit a modellnek beírsz vagy bediktálsz: a kérdés, a háttérinformáció és az elvárt forma. Minél pontosabban mondod el, mit szeretnél, annál kevesebbet kell utólag javítanod, ugyanúgy, mint amikor egy új kollégának adsz feladatot.
+
+### Token
+
+A modell nem egész szavakban, hanem kisebb szövegdarabokban, tokenekben számol, és a felhasználás alapú díjazás is ezekre épül. A magyar szöveg jellemzően több tokenből áll, mint az ugyanazt jelentő angol, ezt a költségeknél érdemes fejben tartani.
+
+### Kontextusablak (context window)
+
+Ennyit képes a modell egyszerre szem előtt tartani a beszélgetésből és a csatolt dokumentumokból. Jellemző, hogy a kontextus vége felé elfelejtődik az eleje, eltompulnak az abban tárgyalt részletek, vagy akár a tényadatok is. Ezért érdemes már 40–50%-os kihasználtságnál új csevegést indítani, vagy összefoglalni (compress) az addigiakat.
+
+### Hallucináció (hallucination)
+
+Amikor a modell magabiztosan állít valamit, ami egyszerűen nem igaz: nem létező jogszabályhelyet, kitalált adatot vagy sosem volt forrást. Emiatt a fontos válaszokat nem szabad fenntartás nélkül elfogadni, és sokat segít, ha a rendszer meg is mutatja, miből dolgozott. Kódoló agent esetén az önellenőrzés triviális, de szöveges eredménynél is be tudunk építeni olyan gátakat, amelyek védenek a végtelen fantázia ellen.
+
+### Következtetés (inference)
+
+Így hívják azt, amikor a már betanított modell éppen választ ad. A betanítás a nagy AI-cégek dolga, ezt a lépést viszont saját hardveren is el tudod végezni. Téged elsősorban ez a futtatási oldal érint, hiszen ennek van díja, sebessége, és itt dől el az is, hol dolgozzák fel az adataidat.
+
+Ha ezeket a fogalmakat inkább a saját folyamataidon keresztül tisztáznád, erre való az <a href={getPermalink('/ai-kerekasztal')}>AI kerekasztal</a>.
+
+## A céged saját tudása
+
+### Visszakereséssel bővített válasz (RAG)
+
+A Retrieval-Augmented Generation lényege, hogy mielőtt a modell válaszolna, a rendszer előkeresi a céged irataiból a kérdéshez tartozó részeket, és azokat is odaadja neki. Így nem általánosságokat kapsz, hanem a saját szerződéseidre, levelezésedre vagy szabályzataidra épülő választ.
+
+### Beágyazás (embedding)
+
+A szöveget számsorrá alakítjuk úgy, hogy a hasonló jelentésű mondatok egymás közelében helyezkedjenek el. Ennek köszönhető, hogy a „felmondási határidő” keresésére az a bekezdés is előkerül, amelyik csak arról szól, mikor szüntethető meg a szerződés. Érdekes, hogy ez nyelvfüggetlenné is teszi a keresést: a felmondásról szóló magyar bekezdés akár németül („Kündigungsfrist”), akár angolul („notice period”) is kereshető.
+
+### Vektoradatbázis (vector database)
+
+Itt laknak a beágyazások. Ez lehet önálló rendszer, de sokszor a meglévő adatbázis kiegészítése is, és nem betű szerinti egyezést, hanem jelentésbeli hasonlóságot keres, méghozzá rengeteg irat között is gyorsan.
+
+### Dokumentumfeldolgozás (IDP, OCR)
+
+Az Intelligent Document Processing során a gép a beszkennelt számlából, szerződésből vagy űrlapból kiolvassa a szöveget (ez az OCR, az optikai karakterfelismerés), majd azt is felismeri, melyik szám az összeg, és melyik a fizetési határidő.
+
+### Beszédfelismerés (speech-to-text)
+
+Az elhangzott beszédből írott szöveg lesz, legyen szó diktált jegyzetről vagy egy teljes megbeszélésről. A leirat aztán ugyanúgy kereshető, mint bármelyik irat.
+
+### Szövegfelolvasás (text-to-speech)
+
+Az előző fordítottja: az írott szövegből lesz beszéd. Itt is fontos az AI, mert a régi, monoton megszólalás helyett hangsúlyok, lassítások, sőt még énekhang is szerepeltethető benne, és így sokkal életszerűbb lesz. Már magyarul is észrevehetetlen, hogy ez egy gép.
+
+Hogy ezekből hogyan lesz saját, kereshető céges tudástár, azt az <a href={getPermalink('/ai-hibrid-megoldasok')}>AI hibrid megoldások</a> oldalon mutatom be.
+
+## Amikor az AI cselekszik is
+
+### AI-ügynök (AI agent)
+
+A csevegő válaszol, az ügynök viszont dolgozik is: célt kap, azt maga bontja lépésekre, eszközöket használ, és például összeállítja a reggeli riportot vagy előkészíti a számlát. Hogy meddig mehet el egyedül, azt neked kell meghatároznod.
+
+### Harness
+
+Erre egyelőre nincs jó magyar szavam. Ez az az alkalmazás, amit ténylegesen használsz az AI-modelled eléréséhez. Ugyanez a keretrendszer köti a modellt a céged folyamataihoz, adataihoz és jogosultságaihoz, és ez mondja meg, mi történik először, mi következik utána, és mikor kell egy embernek is rábólintania.
+
+### MCP (Model Context Protocol)
+
+Nyílt szabvány arra, hogyan kapcsolódjon az AI más rendszerekhez, például az ERP-hez, a CRM-hez vagy a naptárhoz. Ha egy szoftver MCP-kompatibilis, az ügynök a szabad szöveggel megfogalmazott kérésed alapján tud vele dolgozni. Az MCP leírásából feltérképezi, mit lehet kérdezni, ebből kiválasztja az adott helyzethez illőt, majd eldönti, kell-e másik kérdést is feltennie. A kérdezés módját is az LLM határozza meg.
+
+### Emberi felügyelet (human-in-the-loop)
+
+A folyamat kijelölt pontjain a gép megáll, és egy ember jóváhagyására vár. Tipikusan ilyen a pénzmozgás, a kifelé menő levél vagy az aláírás: az előkészítés mehet magától, a döntés viszont a jogosult ember kezében marad.
+
+### Védőkorlátok (guardrails)
+
+Előre rögzített szabályok arról, mit nem tehet meg az AI: melyik adathoz nem férhet hozzá, milyen műveletet nem indíthat el. Jó rendszerben ezek nem csupán kérésként szerepelnek a promptban, hanem a harness be is tartatja őket.
+
+Az ügynökök, a jóváhagyások és a védőkorlátok a <a href={getPermalink('/ai-hibrid-megoldasok#harness')}>saját harnessedben</a> érnek össze.
+
+## Hol fut, és kié az adat?
+
+### Felhő (cloud)
+
+A modell a szolgáltató gépein fut, te pedig az interneten keresztül használod. Gyorsan indul, és nem kíván beruházást, viszont amit feltöltesz, az elhagyja a hálózatodat, ezért a szolgáltatás feltételeit érdemes alaposan elolvasni.
+
+### Helyben futó AI (on-premise)
+
+A modell a nálad álló gépen dolgozik, így a dokumentumok nem hagyják el a céges hálózatot. Cserébe a hardvert meg kell venni és karban kell tartani, ami nem kis egyszeri költség, bár dokumentumfeldolgozásra sokszor már egy kisebb gép is elegendő.
+
+### Hibrid megoldás (hybrid)
+
+A kettő közötti út: a harness nálad épül fel, a modellhez szükséges erőforrást pedig európai uniós szolgáltatótól vesszük igénybe. Nem kell újra és újra erősebb hardvert venned, a feldolgozás egy része viszont a hálózatodon kívül történik.
+
+### Nyílt súlyú modell (open-weight)
+
+A készítője közzéteszi a betanított modell paramétereit, vagyis a súlyait, így saját gépen vagy bérelt szerveren is futtatható. Ez még nem jelent feltétlenül teljes nyílt forráskódot, a felhasználás feltételeit pedig a licenc határozza meg.
+
+### Szuverén adatkezelés (data sovereignty)
+
+Te döntöd el, hol fut a modell, merre utazhat az adat, és ki férhet hozzá. A hibrid megoldásoknál ez nálam azt is jelenti, hogy a feldolgozás mindvégig az uniós jog keretei között marad.
+
+### Szolgáltatói bezártság (vendor lock-in)
+
+Amikor egy cég annyira ráépül egyetlen szolgáltató termékére, hogy a váltás már aránytalanul drága vagy körülményes. Ha a harness a tiéd, egy jobb modell megjelenésekor elég a mögötte lévő elemet lecserélni.
+
+### Árnyék-AI (shadow AI)
+
+Amikor a kollégák saját fiókból, a cég tudta nélkül kezdik használni a mesterséges intelligenciát. Pusztán tiltással ezt nehéz kezelni, sokkal többet ér, ha közös, szabályozott megoldást kapnak a kezükbe, amelyhez szívesen is nyúlnak.
+
+### AI-jártasság (AI literacy)
+
+Annak ismerete, mire jó az AI, hol szokott tévedni, és mit nem szabad rábízni. Ennek támogatását az EU AI Act is elvárja az AI-t használó cégektől, szerintem pedig a saját, mindennapi feladatokon lehet a legjobban megszerezni.
+
+A három futtatási módot az <a href={getPermalink('/ai-hibrid-megoldasok#szintek')}>AI hibrid megoldások</a> között vetem össze, a jártasság építése pedig az <a href={getPermalink('/ai-kerekasztal#egyuttmukodes')}>AI kerekasztal</a> része.
+
+## Amikor szoftver készül
+
+Ezek a fogalmak akkor kerülnek elő, amikor a cégednél fejlesztők dolgoznak, vagy valaki az AI segítségével maga kezd alkalmazást építeni.
+
+### Vibe coding
+
+Szabad szövegben elmondod, mit szeretnél, a kódot pedig a nyelvi modell írja meg. Ötletek kipróbálására remek, de ami a mindennapi munkát szolgálja, annak stabilan kell futnia, és valakinek tudnia kell, hol van, és hogyan tartható karban.
+
+### Ágens-alapú fejlesztés (agentic coding)
+
+AI-ügynökök írják, futtatják és javítják a kódot, a fejlesztő pedig tervet ad nekik, ellenőrzi a munkájukat, és felelősséget vállal az eredményért. A vibe codinggal gyakran összemossák, holott ez jóval fegyelmezettebb munkamód.
+
+### Tech lead
+
+A fejlesztőcsapat szakmai irányítója, aki kijelöli a technológiai irányt, mentorál, és szükség esetén maga is kódol. Nem feltétlenül kell heti 40 órában jelen lennie, ezért ezt a szerepet bérelni is lehet.
+
+### Belső fejlesztői platform (IDP)
+
+Az Internal Developer Platform az a közös alap, amelyre a cég alkalmazásai épülnek: a telepítés, a naplózás és a szabályok egyszer készülnek el, nem projektenként újra. A rövidítése megegyezik a dokumentumfeldolgozáséval, de semmi köze hozzá.
+
+### DevOps
+
+A fejlesztés és az üzemeltetés összekapcsolása: aki a szoftvert írja, és aki futtatja, közös eljárásokkal és automatizált telepítéssel dolgozik. Hogy nekem miért fontos ez a terület, azt a <a href={getPermalink('/blog/miert-deployment')}>deployment.hu névválasztásáról</a> szóló írásomban meséltem el.
+
+### Megfigyelhetőség (observability)
+
+A futó rendszer naplói, mérőszámai és riasztásai alapján látod, mi történik benne, lehetőleg még azelőtt, hogy egy felhasználó telefonálna. Ezt nem az átadás után, hanem már fejlesztés közben érdemes beépíteni, a vibe codingból viszont ez már ki szokott maradni.
+
+### Technikai adósság (tech debt)
+
+A sietve, „majd később rendbe tesszük” alapon hozott megoldások összessége. Ennek kamata is van: minden új fejlesztés lassabb és drágább lesz tőle, egészen addig, amíg valaki le nem törleszti. Az adósságot ráadásul nem csak ledolgozni kell: a gyors, apró módosítások tömeges végrehajtása után rendszeresen keresni is.
+
+Ha fejlesztőcsapatod van, ezekben a <a href={getPermalink('/tech-lead-berles')}>Tech-Lead bérlés</a> és a <a href={getPermalink('/platform-epites')}>Platform-építés</a> keretében tudok segíteni.
+
+## Merre tovább?
+
+Ez a lista biztosan nem teljes, és a jelentések is tovább fognak vándorolni. Ha hiányzik belőle valami, vagy szeretnéd tudni, hogy egy-egy fogalom a te cégednél mit jelentene a gyakorlatban, <a href={getPermalink('/kapcsolat')}>kérj egy egyeztetést</a>. Addig is itt találod, hol érdemes elkezdened:
+
+- <a href={getPermalink('/ai-kerekasztal')}>AI kerekasztal</a>: ha még keresed, hol tud az AI valóban segíteni nálad
+- <a href={getPermalink('/ai-hibrid-megoldasok')}>AI hibrid megoldások</a>: ha saját rendszerben, szuverén
+  adatkezeléssel gondolkodsz
+- <a href={getPermalink('/tech-lead-berles')}>Tech-Lead bérlés</a>: ha a fejlesztőcsapatodnak szakmai irányra van
+  szüksége
+- <a href={getPermalink('/platform-epites')}>Platform-építés</a>: ha több projektnek kell közös, erős alap
