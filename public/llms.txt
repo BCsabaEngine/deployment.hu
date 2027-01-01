@@ -1,14 +1,14 @@
 # deployment.hu
 
-> Egyedi AI-megoldások, Tech-Lead bérlés és platform-építés – Balázs Csaba szabadúszó termékfejlesztő oldala.
+> Egyedi AI-megoldások kisvállalkozásoknak, Tech-Lead bérlés és platform-építés fejlesztőcsapatoknak – Balázs Csaba szabadúszó termékfejlesztő oldala.
 
 ## Oldalak
 
-- [Főoldal](https://deployment.hu/): Áttekintés a szolgáltatásokról és arról, kinek szól az oldal.
-- [AI kerekasztal](https://deployment.hu/ai-kerekasztal/): Beszélgetéssorozat cégvezetőknek: legalább három folyamatra javaslat, egy kidolgozva és kipróbálva, fokozatos bevezetés.
-- [AI hibrid megoldások](https://deployment.hu/ai-hibrid-megoldasok/): Saját harness a céges folyamatokra; teljes felhő, uniós szolgáltatónál futó hibrid és saját gépen futó privát megoldás összehasonlítása.
-- [Tech-Lead bérlés](https://deployment.hu/tech-lead-berles/): Tapasztalt tech lead ideiglenes bérlése, aki mentorálja a csapatot és garantálja, hogy a rendszer stabil, éles környezetig jut.
-- [Platform-építés](https://deployment.hu/platform-epites/): Közös platformalap kiépítése, hogy minden csapat egyformán gyorsan haladhasson.
+- [Főoldal](https://deployment.hu/): Áttekintés a szolgáltatásokról, elsősorban termelő és irodai kisvállalkozásoknak, valamint scrum vagy más agilis módon működő fejlesztőcsapatoknak.
+- [AI kerekasztal](https://deployment.hu/ai-kerekasztal/): Beszélgetéssorozat kisvállalkozások vezetőinek: legalább három folyamatra javaslat, egy kidolgozva és kipróbálva, fokozatos bevezetés.
+- [AI hibrid megoldások](https://deployment.hu/ai-hibrid-megoldasok/): Saját harness a kisvállalkozások folyamataira; teljes felhő, saját gépen futó privát és uniós szolgáltatónál futó hibrid megoldás összehasonlítása.
+- [Tech-Lead bérlés](https://deployment.hu/tech-lead-berles/): Tapasztalt tech lead ideiglenes bérlése fejlesztőcsapatoknak: mentorálja a csapatot és garantálja, hogy a rendszer stabil, éles környezetig jut.
+- [Platform-építés](https://deployment.hu/platform-epites/): Közös platformalap fejlesztőcsapatoknak, hogy a következő projekt és az új kolléga se nulláról induljon.
 - [Rólam](https://deployment.hu/rolam/): Balázs Csaba szakmai útja és háttere.
 - [Blog](https://deployment.hu/blog/): Írások AI bevezetésről, tech lead munkáról és platform-építésről.
 - [Kapcsolat](https://deployment.hu/kapcsolat/): Elérhetőségek és egyeztetés kérése egy online találkozóra.

@@ -22,7 +22,7 @@ const metadata = {
   <Hero
     image={{ src: '~/assets/images/platform.jpg', alt: 'Platform-építés' }}
     title="Platform-építés"
-    subtitle="Egy erős alap, amin minden csapat egyformán gyorsan halad."
+    subtitle="Egy erős alap, amelyre egyetlen csapat és több párhuzamos projekt is biztosan építhet."
   />
 
   <Content
@@ -51,17 +51,17 @@ const metadata = {
       <p>
         Kevés cég épít ma már egyetlen terméket. A legtöbb rendszer microservice- vagy nanoservice-halmaz: önálló
         forráskód, párhuzamos vagy éppen időben nagyon eltolt fejlesztéssel. Mégis{' '}
-        <strong>közös nevezőre kell hozni</strong> őket – különben minden csapat a saját nyelvét beszéli, és a
+        <strong>közös nevezőre kell hozni</strong> őket – különben minden projekt a saját nyelvét beszéli, és a
         fenntartás lassan ellehetetlenül.
       </p>
       <p class="mt-4">
         A platform-építés erről szól: egy közös alap lerakásáról, amitől minden elkészült alkalmazás – legyen akár vibe
-        kódolt, akár hagyományos szoftverfejlesztéssel készült – egyforma jellegű és minőségű lesz. Ha ez megvan,
-        bármely cross-functional csapat az üzleti leírás alapján{' '}
-        <strong>hozzá tud nyúlni egy másik csapat kódjához</strong>.
+        kódolt, akár hagyományos szoftverfejlesztéssel készült – egyforma jellegű és minőségű lesz. Ha ez megvan, a
+        csapat bármelyik tagja az üzleti leírás alapján <strong>hozzá tud nyúlni egy másik projekt kódjához</strong>, és
+        az új kolléga sem nulláról indul.
       </p>
       <p class="mt-4">
-        Ennek az alapnak a vázát én tervezem meg, majd a csapataiddal együtt segítek fel is építeni, hogy a közös
+        Ennek az alapnak a vázát én tervezem meg, majd a fejlesztőiddel együtt segítek fel is építeni, hogy a közös
         szabályok ne csak papíron létezzenek.
       </p>
     </Fragment>
@@ -103,6 +103,10 @@ const metadata = {
         <em>érteni</em> is kell, miért. A platform csapat ezért <strong>folyamatosan egyeztet a DevOps-szal</strong>,
         nemcsak akkor, ha baj van, hanem a mindennapi működés részeként is.
       </p>
+      <p class="mt-4">
+        Ahol nincs külön platformcsapat, ott ezt a szerepet én tervezem meg, majd lépésről lépésre átadom a
+        fejlesztőknek.
+      </p>
       <ContentHeading>Dokumentáció, ami a cég vagyona</ContentHeading>
       <p>
         A platform csapat szigorúbban dokumentál, mint egy fejlesztői csapat valaha is fog. A hónapokkal vagy akár
@@ -121,7 +125,7 @@ const metadata = {
     <Fragment slot="title">A guild-modell</Fragment>
     <Fragment slot="content">
       <p>
-        Egyre több platform csapat guild-ként működik: egy{' '}
+        Több csapattal dolgozó cégeknél a platform csapat egyre gyakrabban guild-ként működik: egy{' '}
         <a class="link-accent" href={getPermalink('/tech-lead-berles#tech-lead')}>
           vezető irányítása
         </a>{' '}
@@ -129,6 +133,9 @@ const metadata = {
         <strong>csökkenti a kiégést és a fluktuációt</strong>, az üzleti tapasztalat visszaszivárog a platformba, a
         kollégák pedig testközelből tanulják meg, miért számít a low-level réteg. Aki egyszer megélte ezt a rotációt,
         másképp tekint a saját csapata munkájára is.
+      </p>
+      <p class="mt-4">
+        Egyetlen csapatnál ugyanez a gondolat úgy valósul meg, hogy a fejlesztők felváltva foglalkoznak a platformmal.
       </p>
     </Fragment>
   </Content>

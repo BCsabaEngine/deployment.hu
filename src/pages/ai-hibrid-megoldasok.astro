@@ -13,7 +13,7 @@ import { LANDSCAPE, PORTRAIT } from '~/utils/images';
 const metadata = {
   title: 'AI hibrid megoldások: saját vagy EU-s modell',
   description:
-    'Egyedi AI-megoldás cégeknek: saját gépen vagy uniós szolgáltatónál futó nyelvi modell, RAG a céges adatokra. A forráskód a megrendelő tulajdona.',
+    'Egyedi AI-megoldás kisvállalkozásoknak: saját gépen vagy uniós szolgáltatónál futó nyelvi modell, RAG a céges adatokra. A forráskód a tiéd.',
 };
 ---
 
@@ -199,16 +199,16 @@ const metadata = {
         icon: 'tabler:cloud',
       },
       {
-        title: 'Hibrid',
-        description:
-          'A harness nálatok épül fel, a modellt pedig szigorúan európai uniós szolgáltatótól vesszük igénybe. Nem kell a hardvert folyamatosan bővítened újabb és újabb modellek futtatásához. Egy kisebb gép is elegendő, amely kiegészül a külső szolgáltatótól vett erőforrásokkal. Ezek a cég igényeinek megfelelően lehetnek fix havidíjasak vagy óradíj alapúak. A feldolgozás egy része viszont a hálózatodon kívül történik.',
-        icon: 'tabler:cloud-lock',
-      },
-      {
         title: 'Privát',
         description:
           'A saját harness a nálatok álló gépen futtatja az AI-modellt is. A dokumentumok így nem hagyják el a céges hálózatot. Cserébe a hardverberuházás nem kis egyszeri költséget jelent.',
         icon: 'tabler:server-2',
+      },
+      {
+        title: 'Hibrid',
+        description:
+          'A harness nálatok épül fel, a modellt pedig szigorúan európai uniós szolgáltatótól vesszük igénybe. Nem kell a hardvert folyamatosan bővítened újabb és újabb modellek futtatásához. Egy kisebb gép is elegendő, amely kiegészül a külső szolgáltatótól vett erőforrásokkal. Ezek a cég igényeinek megfelelően lehetnek fix havidíjasak, óradíj vagy felhasználás alapúak. A feldolgozás egy része viszont a hálózatodon kívül történik.',
+        icon: 'tabler:cloud-lock',
       },
     ]}
   />
@@ -224,7 +224,7 @@ const metadata = {
       {
         title: 'Kizárólag uniós szolgáltatás',
         description:
-          'Hibrid megoldást csak az Európai Unión belül maradó adatkezeléssel építek, jellemzően francia vagy finn adatközpontokra.',
+          'Hibrid megoldást csak az Európai Unión belül maradó adatkezeléssel építek, jellemzően francia, német vagy finn adatközpontokra.',
       },
       {
         title: 'Szerződésben rögzített keretek',
@@ -236,17 +236,19 @@ const metadata = {
     <Fragment slot="content">
       <p>
         Ha nagyobb teljesítményű modellre van szükség, nem feltétlenül kell hardvert vásárolni. Olyan szolgáltatóktól,
-        mint az OVHcloud vagy a Scaleway, <strong>havidíjért vagy óradíjért</strong> vehetünk igénybe nyílt vagy félig
-        nyílt modelleket.
+        mint az OVHcloud, a Scaleway és az IONOS, vagy mint az európai piacvezető Mistral,{' '}
+        <strong>havidíjért, óradíjért vagy a felhasználás arányában</strong> vehetünk igénybe nyílt vagy félig nyílt
+        modelleket. A Hetznertől pedig GPU-s gépet bérelhetünk, amelyen magunk futtatjuk a modellt.
       </p>
       <p class="mt-4">
-        Nagyságrendi példa: az egymillió forint körüli saját hardver árát egy havi ötvenezer forintos díj{' '}
-        <strong>húsz hónap alatt</strong> éri el. Hogy melyik az olcsóbb, azt a várható használat és a tervezett időtáv
+        Nagyságrendi példa: az 1–2 millió forintos saját hardver árát egy havi 50–75 ezer forintos díj nagyjából{' '}
+        <strong>18–24 hónap alatt</strong> éri el. Hogy melyik az olcsóbb, azt a várható használat és a tervezett időtáv
         dönti el.
       </p>
       <p class="mt-4">
         Fontos, hogy tisztán lásd: a feldolgozás idejére a dokumentum tartalma <strong>elhagyja a hálózatodat</strong>.
-        Ezért olyan partnert választunk, akinek a futtatás az üzlete, nem a modellépítés, és nem tanít a tartalmadból.
+        Ezért elsősorban olyan partnert választunk, akinek a futtatás az üzlete, nem a modellépítés, és mindegyiküknél
+        alapfeltétel, hogy ne tanítson a tartalmadból.
       </p>
     </Fragment>
   </Content>

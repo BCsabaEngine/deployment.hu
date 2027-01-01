@@ -16,7 +16,7 @@ import { serviceJsonLd } from '~/utils/structuredData';
 const mediumUrl = getSocialUrl('Medium');
 
 const description =
-  'Egyedi AI-megoldások, Tech-Lead bérlés és platform-építés cégeknek. Balázs Csaba szabadúszó, aki a döntéstől az éles működésig veled marad.';
+  'Egyedi AI-megoldások kisvállalkozásoknak, Tech-Lead bérlés és platform-építés fejlesztőcsapatoknak. Balázs Csaba szabadúszó, aki végig veled marad.';
 
 const metadata = {
   ignoreTitleTemplate: true,
@@ -46,15 +46,19 @@ const metadata = {
     ]}
   >
     <p>
-      Balázs Csaba vagyok, szabadúszó termékfejlesztő – a Ferihegy 1-es kezdetektől egy hazai ERP-cég alapításán át a
-      bankszektorig, ahol ma is folyamatos, hosszú távú szerződéssel dolgozom tech leadként. Erre a tapasztalatra
-      alapozva ma elsősorban abban segítek cégeknek, hogy a{' '}
+      Balázs Csaba vagyok, szabadúszó termékfejlesztő – a ferihegyi 1-es terminálon töltött kezdetektől egy hazai
+      ERP-cég alapításán át a bankszektorig, ahol ma is folyamatos, hosszú távú szerződéssel dolgozom tech leadként.
+    </p>
+    <p class="mt-4">
+      Az ERP-s években kisebb és nagyobb vállalkozásokkal egyaránt dolgoztam. Ma elsősorban termelő és irodai
+      kisvállalkozásoknak segítek abban, hogy a{' '}
       <strong>
         <a class="link-accent" href={getPermalink('/ai-kerekasztal#utemterv')}>
           mesterséges intelligenciát átgondoltan
         </a>
       </strong>{' '}
-      vezessék be.
+      vezessék be. A scrum vagy más agilis módon működő fejlesztőcsapatokat pedig szakmai irányítással támogatom. Ha nem
+      pont ebbe a körbe tartozol, attól még szívesen beszélgetek veled.
     </p>
   </AboutStats>
 
@@ -62,7 +66,7 @@ const metadata = {
     title="Amiben segíteni tudok"
     items={[
       {
-        tag: 'AI szolgáltatás',
+        tag: 'Kisvállalkozásoknak',
         title: 'AI kerekasztal',
         lead: 'Tudod már, hogyan vezesd be az AI-t a cégedben?',
         description: 'Beszélgetéssorozat a vezetőiddel arról, mely folyamatokon tud az AI valóban könnyíteni.',
@@ -70,7 +74,7 @@ const metadata = {
         image: { src: '~/assets/images/kerekasztal-vezetok.jpg', alt: '' },
       },
       {
-        tag: 'AI szolgáltatás',
+        tag: 'Kisvállalkozásoknak',
         title: 'AI hibrid megoldások',
         lead: 'Eleged van a sablonos chat AI-okból?',
         description: 'Saját folyamatokra szabott rendszer, házon belül vagy uniós szolgáltatónál futó modellel.',
@@ -78,7 +82,7 @@ const metadata = {
         image: { src: '~/assets/images/ai-hibrid-folyamat.jpg', alt: '' },
       },
       {
-        tag: 'Szakmai szolgáltatás',
+        tag: 'Fejlesztőcsapatoknak',
         title: 'Tech-Lead bérlés',
         lead: 'Irányt keres a fejlesztőcsapatod?',
         description:
@@ -87,10 +91,10 @@ const metadata = {
         image: { src: '~/assets/images/tech-lead.jpg', alt: '' },
       },
       {
-        tag: 'Szakmai szolgáltatás',
+        tag: 'Fejlesztőcsapatoknak',
         title: 'Platform-építés',
         lead: 'Közös platformra van szükséged?',
-        description: 'Közös alap, amitől minden csapat egyformán gyorsan halad.',
+        description: 'Közös alap, hogy a következő projekt és az új kolléga se nulláról induljon.',
         href: getPermalink('/platform-epites'),
         image: { src: '~/assets/images/platform.jpg', alt: '' },
       },
