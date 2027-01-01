@@ -32,7 +32,7 @@ const metadata = {
     words={['TERMÉK', 'FEJLESZTŐ']}
     subtitle={TAGLINE}
     image={{ src: '~/assets/images/portre-cutout.png', alt: 'Balázs Csaba, szabadúszó termékfejlesztő portréja' }}
-    action={{ variant: 'primary', text: 'Foglalj időpontot', href: getPermalink('/kapcsolat') }}
+    action={{ variant: 'primary', text: 'Kérj egy egyeztetést', href: getPermalink('/kapcsolat') }}
   />
 
   <AboutStats
@@ -62,32 +62,34 @@ const metadata = {
     title="Amiben segíteni tudok"
     items={[
       {
-        tag: 'AI szerepkör',
-        title: 'AI kerekasztal.',
+        tag: 'AI szolgáltatás',
+        title: 'AI kerekasztal',
         lead: 'Tudod már, hogyan vezesd be az AI-t a cégedben?',
         description: 'Beszélgetéssorozat a vezetőiddel arról, mely folyamatokon tud az AI valóban könnyíteni.',
         href: getPermalink('/ai-kerekasztal'),
         image: { src: '~/assets/images/kerekasztal-vezetok.jpg', alt: '' },
       },
       {
-        tag: 'AI szerepkör',
-        title: 'AI hibrid megoldás.',
+        tag: 'AI szolgáltatás',
+        title: 'AI hibrid megoldások',
         lead: 'Eleged van a sablonos chat AI-okból?',
         description: 'Saját folyamatokra szabott rendszer, házon belül vagy uniós szolgáltatónál futó modellel.',
         href: getPermalink('/ai-hibrid-megoldasok'),
         image: { src: '~/assets/images/ai-hibrid-folyamat.jpg', alt: '' },
       },
       {
-        tag: 'Szakmai szerepkör',
-        title: 'Mi az a tech lead?',
+        tag: 'Szakmai szolgáltatás',
+        title: 'Tech-Lead bérlés',
+        lead: 'Irányt keres a fejlesztőcsapatod?',
         description:
           'Szakmai irányító, karmester, aki a csapatot emberileg is vezeti – és garantálja, hogy a rendszer stabilan élesbe is kerül.',
         href: getPermalink('/tech-lead-berles'),
         image: { src: '~/assets/images/tech-lead.jpg', alt: '' },
       },
       {
-        tag: 'Szakmai szerepkör',
-        title: 'Platform csapatra van szükséged?',
+        tag: 'Szakmai szolgáltatás',
+        title: 'Platform-építés',
+        lead: 'Közös platformra van szükséged?',
         description: 'Közös alap, amitől minden csapat egyformán gyorsan halad.',
         href: getPermalink('/platform-epites'),
         image: { src: '~/assets/images/platform.jpg', alt: '' },
@@ -107,7 +109,6 @@ const metadata = {
 
   <ContactCta
     title="Elérhető vagyok új projektekre"
-    subtitle="Kérj egy 15–30 perces online találkozót – ismerjük meg egymást, mielőtt bármit is eldöntenénk."
-    button="Beszéljünk"
+    subtitle="Kérj egy 15–30 perces online egyeztetést – ismerjük meg egymást, mielőtt bármit is eldöntenénk."
   />
 </Layout>

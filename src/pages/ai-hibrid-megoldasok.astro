@@ -11,7 +11,7 @@ import ContactCta from '~/components/widgets/ContactCta.astro';
 import { LANDSCAPE, PORTRAIT } from '~/utils/images';
 
 const metadata = {
-  title: 'AI hibrid megoldások: helyben futó LLM',
+  title: 'AI hibrid megoldások: saját vagy EU-s modell',
   description:
     'Egyedi AI-megoldás cégeknek: saját gépen vagy uniós szolgáltatónál futó nyelvi modell, RAG a céges adatokra. A forráskód a megrendelő tulajdona.',
 };
@@ -164,8 +164,8 @@ const metadata = {
         él, és mindegyiknek más a felülete.
       </p>
       <p class="mt-4">
-        Ha a saját harness össze van kötve velük, mindez egy helyre kerül, és mostantól elsődlegesen az{' '}
-        <strong>AI által kezelt és felügyelt</strong> funkció lesz. Elég elmondanod vagy leírnod, mit szeretnél.
+        Ha a saját harness össze van kötve velük, mindez egy helyről érhető el, a műveleteket pedig elsősorban{' '}
+        <strong>az AI kezeli és felügyeli</strong>. Elég elmondanod vagy leírnod, mit szeretnél.
       </p>
       <p class="mt-4">
         Bár manapság divat a vibe coding,{' '}
@@ -199,45 +199,22 @@ const metadata = {
         icon: 'tabler:cloud',
       },
       {
-        title: 'Privát',
-        description:
-          'A saját harness a nálatok álló gépen futtatja az AI-modellt is. A dokumentumok így nem hagyják el a céges hálózatot. Cserébe a hardverberuházás nem kis egyszeri költséget jelent.',
-        icon: 'tabler:server-2',
-      },
-      {
         title: 'Hibrid',
         description:
           'A harness nálatok épül fel, a modellt pedig szigorúan európai uniós szolgáltatótól vesszük igénybe. Nem kell a hardvert folyamatosan bővítened újabb és újabb modellek futtatásához. Egy kisebb gép is elegendő, amely kiegészül a külső szolgáltatótól vett erőforrásokkal. Ezek a cég igényeinek megfelelően lehetnek fix havidíjasak vagy óradíj alapúak. A feldolgozás egy része viszont a hálózatodon kívül történik.',
         icon: 'tabler:cloud-lock',
+      },
+      {
+        title: 'Privát',
+        description:
+          'A saját harness a nálatok álló gépen futtatja az AI-modellt is. A dokumentumok így nem hagyják el a céges hálózatot. Cserébe a hardverberuházás nem kis egyszeri költséget jelent.',
+        icon: 'tabler:server-2',
       },
     ]}
   />
 
   <Content
     isTinted
-    image={{
-      src: '~/assets/images/ai-hibrid-sajat-gep.jpg',
-      alt: 'Kis számítógép az íróasztal alatt, egy irodai sarokban',
-      ...PORTRAIT,
-    }}
-  >
-    <Fragment slot="title">Privát: saját gép az iroda sarkában</Fragment>
-    <Fragment slot="content">
-      <p>
-        Dokumentumfeldolgozásra sokszor már egy <strong>24 GB memóriás Mac mini</strong> is elegendő. Ez csendben
-        dolgozik az iroda egyik szegletében, és gondoskodik arról, hogy az érzékeny iratok a céges infrastruktúrán belül
-        maradjanak.
-      </p>
-      <p class="mt-4">
-        Ha a körülmények engedik, ebből <strong>saját, intranetes felhő</strong> is kinőhet, amelyet a kollégáid belső
-        rendszerként érnek el. Ezt az utat azoknak javaslom, akiknél az adat érzékenysége minden más szempontnál előrébb
-        való.
-      </p>
-    </Fragment>
-  </Content>
-
-  <Content
-    isReversed
     image={{
       src: '~/assets/images/ai-hibrid-eu-adatkozpont.jpg',
       alt: 'Szerverszekrények egy adatközpontban',
@@ -274,6 +251,29 @@ const metadata = {
     </Fragment>
   </Content>
 
+  <Content
+    isReversed
+    image={{
+      src: '~/assets/images/ai-hibrid-sajat-gep.jpg',
+      alt: 'Kis számítógép az íróasztal alatt, egy irodai sarokban',
+      ...PORTRAIT,
+    }}
+  >
+    <Fragment slot="title">Privát: saját gép az iroda sarkában</Fragment>
+    <Fragment slot="content">
+      <p>
+        Dokumentumfeldolgozásra sokszor már egy <strong>24 GB memóriás Mac mini</strong> is elegendő. Ez csendben
+        dolgozik az iroda egyik szegletében, és gondoskodik arról, hogy az érzékeny iratok a céges infrastruktúrán belül
+        maradjanak.
+      </p>
+      <p class="mt-4">
+        Ha a körülmények engedik, ebből <strong>saját, intranetes felhő</strong> is kinőhet, amelyet a kollégáid belső
+        rendszerként érnek el. Ezt az utat azoknak javaslom, akiknél az adat érzékenysége minden más szempontnál előrébb
+        való.
+      </p>
+    </Fragment>
+  </Content>
+
   <ImageBanner
     image={{
       src: '~/assets/images/ai-hibrid-tudastar.jpg',
@@ -293,7 +293,7 @@ const metadata = {
     <Fragment slot="title">Az adatod a saját tudástáradba kerül</Fragment>
     <Fragment slot="content">
       <p>
-        Vegyük példának a megbeszélések jegyzetelését. Előfizethetsz egy nyilvános szolgáltatásra óradíjért, vagy
+        Vegyük példának a megbeszélések jegyzetelését. Igénybe vehetsz egy nyilvános szolgáltatást óradíjért, vagy
         egyszeri beruházásból <strong>saját jegyzetelőt</strong> építek neked, amely a te hardveredet használja.
       </p>
       <p class="mt-4">
@@ -318,8 +318,8 @@ const metadata = {
     <Fragment slot="tagline">Tulajdon</Fragment>
     <Fragment slot="title">Az eredmény mindig a megrendelő tulajdona marad.</Fragment>
     <Fragment slot="subtitle">
-      Nyílt forráskódú elemekből is építkezhetünk, ám az, ahogyan ezeket a saját harnessed összeköti, kizárólag a te
-      céged értéke.
+      Nyílt forráskódú elemekből is építkezhetünk, ám az, ahogyan ezeket a saját harnessed összeköti, a díj
+      kiegyenlítése után a te céged tulajdona. A korábban kialakított saját eszközeim és moduljaim az enyémek maradnak.
     </Fragment>
   </Statement>
 
@@ -358,6 +358,5 @@ const metadata = {
   <ContactCta
     title="Szeretnéd tudni, mi automatizálható nálatok biztonságosan?"
     subtitle="Végigvesszük a három szintet a saját folyamataidon, és megnézzük, melyik illik hozzád a legjobban."
-    button="Kérj egy egyeztetést"
   />
 </Layout>

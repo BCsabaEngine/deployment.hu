@@ -13,7 +13,7 @@ const { titleTag } = Astro.props;
 <Contact
   title="Beszéljünk!"
   titleTag={titleTag}
-  subtitle="Vedd fel velem a kapcsolatot, hívj fel, vagy kérj egy időpontot egy 15–30 perces online egyeztetésre. Ismerjük meg egymást nulladik lépésben – utána hívj meg egy mélyebb beszélgetésre."
+  subtitle="Vedd fel velem a kapcsolatot, hívj fel, vagy kérj egy 15–30 perces online egyeztetést. Ismerjük meg egymást nulladik lépésben – utána hívj meg egy mélyebb beszélgetésre."
   inputs={[
     { type: 'text', name: 'name', label: 'Név', autocomplete: 'name', required: true, maxlength: 100 },
     { type: 'email', name: 'email', label: 'E-mail', autocomplete: 'email', required: true },
@@ -22,6 +22,7 @@ const { titleTag } = Astro.props;
       name: 'reason',
       label: 'Miért keresel?',
       options: [
+        { value: '', label: 'Válassz témát' },
         { value: 'kerekasztal', label: 'AI kerekasztal' },
         { value: 'ai-megoldas', label: 'AI-megoldás kialakítása (helyi/hibrid)' },
         { value: 'tech-lead', label: 'Tech-Lead bérlés / mentorálás' },

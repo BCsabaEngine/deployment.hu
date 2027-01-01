@@ -6,12 +6,12 @@
 
 - [Főoldal](https://deployment.hu/): Áttekintés a szolgáltatásokról és arról, kinek szól az oldal.
 - [AI kerekasztal](https://deployment.hu/ai-kerekasztal/): Beszélgetéssorozat cégvezetőknek: legalább három folyamatra javaslat, egy kidolgozva és kipróbálva, fokozatos bevezetés.
-- [AI hibrid megoldások](https://deployment.hu/ai-hibrid-megoldasok/): Saját harness a céges folyamatokra; teljes felhő, privát (saját gépen) és uniós szolgáltatónál futó hibrid megoldás összehasonlítása.
+- [AI hibrid megoldások](https://deployment.hu/ai-hibrid-megoldasok/): Saját harness a céges folyamatokra; teljes felhő, uniós szolgáltatónál futó hibrid és saját gépen futó privát megoldás összehasonlítása.
 - [Tech-Lead bérlés](https://deployment.hu/tech-lead-berles/): Tapasztalt tech lead ideiglenes bérlése, aki mentorálja a csapatot és garantálja, hogy a rendszer stabil, éles környezetig jut.
 - [Platform-építés](https://deployment.hu/platform-epites/): Közös platformalap kiépítése, hogy minden csapat egyformán gyorsan haladhasson.
 - [Rólam](https://deployment.hu/rolam/): Balázs Csaba szakmai útja és háttere.
-- [Blog](https://deployment.hu/blog/): Írások AI bevezetésről, tech-lead munkáról és platform-építésről.
-- [Kapcsolat](https://deployment.hu/kapcsolat/): Elérhetőségek és időpontfoglalás egy online találkozóra.
+- [Blog](https://deployment.hu/blog/): Írások AI bevezetésről, tech lead munkáról és platform-építésről.
+- [Kapcsolat](https://deployment.hu/kapcsolat/): Elérhetőségek és egyeztetés kérése egy online találkozóra.
 
 ## Blogbejegyzések
 
