@@ -44,7 +44,9 @@ const image = await findImage(post.image);
     </div>
 
     <div class="mt-3 flex items-start justify-between gap-3">
-      <h3 class="font-heading text-lg font-medium leading-snug text-heading">{post.title}</h3>
+      <h3 class="font-heading text-lg font-medium leading-snug text-heading">
+        <span class="title-mark-hover">{post.title}</span>
+      </h3>
       <ArrowDot class={index ? 'size-9 bg-heading text-page' : 'size-9'} />
     </div>
   </a>

@@ -190,8 +190,14 @@
   @apply text-xl sm:text-2xl lg:text-xl font-semibold leading-tight tracking-tight mb-2 font-heading text-heading;
 }
 
-@utility card-link {
-  @apply inline-block hover:underline decoration-primary decoration-2 underline-offset-4;
+/* marker behind a title, repeated on every wrapped line; the shift keeps the text aligned with the column */
+@utility title-mark {
+  @apply relative -left-1.5 rounded-sm px-1.5 box-decoration-clone;
+}
+
+/* the marker shows only while the surrounding `group` link is hovered */
+@utility title-mark-hover {
+  @apply title-mark group-hover:bg-primary group-hover:text-on-primary;
 }
 
 @utility media-frame {

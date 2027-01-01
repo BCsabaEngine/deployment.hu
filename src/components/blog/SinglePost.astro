@@ -29,7 +29,9 @@ const { post, url } = Astro.props;
         </p>
       </div>
 
-      <h1 class="article-column section-title">{post.title}</h1>
+      <h1 class="article-column section-title leading-[1.3]">
+        <span class="title-mark bg-primary text-on-primary">{post.title}</span>
+      </h1>
       {post.subtitle && (
         <h2 class="article-column mt-3 text-2xl md:text-3xl lg:text-2xl font-semibold tracking-tight font-heading text-muted">
           {post.subtitle}
