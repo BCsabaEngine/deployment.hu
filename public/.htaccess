@@ -1,5 +1,12 @@
 ErrorDocument 404 /404.html
 
+# pages keep their names across deploys: always revalidate (unchanged ones get a 304)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
