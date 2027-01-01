@@ -12,9 +12,9 @@ import { LANDSCAPE, PORTRAIT } from '~/utils/images';
 import ContentHeading from '~/components/ui/ContentHeading.astro';
 
 const metadata = {
-  title: 'Platform-építés: DevOps, felhő, Kubernetes',
+  title: 'Platform-építés: platform engineering és DevOps',
   description:
-    'Platform-építés fejlesztőcsapatoknak: közös alap Kubernetesen, AWS-en vagy Azure-ban, egységes logolás, CI/CD, telepítés és dokumentáció.',
+    'Platform engineering fejlesztőcsapatoknak: belső fejlesztői platform Kubernetesen, AWS-en vagy Azure-ban, CI/CD, logolás és dokumentáció.',
 };
 ---
 
@@ -55,10 +55,11 @@ const metadata = {
         fenntartás lassan ellehetetlenül.
       </p>
       <p class="mt-4">
-        A platform-építés erről szól: egy közös alap lerakásáról, amitől minden elkészült alkalmazás – legyen akár vibe
-        kódolt, akár hagyományos szoftverfejlesztéssel készült – egyforma jellegű és minőségű lesz. Ha ez megvan, a
-        csapat bármelyik tagja az üzleti leírás alapján <strong>hozzá tud nyúlni egy másik projekt kódjához</strong>, és
-        az új kolléga sem nulláról indul.
+        A platform-építés (platform engineering) egy{' '}
+        <strong>belső fejlesztői platform (Internal Developer Platform)</strong> lerakásáról szól. Ettől minden
+        alkalmazás – akár vibe kódolt, akár hagyományosan fejlesztett – egyforma jellegű és minőségű lesz. Ha ez megvan,
+        a csapat bármelyik tagja az üzleti leírás alapján <strong>hozzá tud nyúlni egy másik projekt kódjához</strong>,
+        és az új kolléga sem nulláról indul.
       </p>
       <p class="mt-4">
         Ennek az alapnak a vázát én tervezem meg, majd a fejlesztőiddel együtt segítek fel is építeni, hogy a közös
@@ -165,6 +166,10 @@ const metadata = {
       <p class="mt-4">
         A fejlesztőnek ilyenkor <strong>az üzleti logika megfogalmazására</strong> marad ideje. Hogy mi hol fut, hogyan
         települ és hogyan felügyelhető, az mind a platform feladata.
+      </p>
+      <p class="mt-4">
+        A beépített <strong>védőkorlátok (guardrails)</strong> pedig az AI által írt kódot is a közös szabályok között
+        tartják.
       </p>
     </Fragment>
   </Content>

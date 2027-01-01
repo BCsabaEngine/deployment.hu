@@ -11,9 +11,9 @@ import ContactCta from '~/components/widgets/ContactCta.astro';
 import { LANDSCAPE, PORTRAIT } from '~/utils/images';
 
 const metadata = {
-  title: 'AI hibrid megoldások: saját vagy EU-s modell',
+  title: 'AI hibrid megoldások: szuverén adatkezelés',
   description:
-    'Egyedi AI-megoldás kisvállalkozásoknak: saját gépen vagy uniós szolgáltatónál futó nyelvi modell, RAG a céges adatokra. A forráskód a tiéd.',
+    'AI-alapú folyamatautomatizálás szuverén adatkezeléssel: helyben vagy uniós szolgáltatónál futó modell, AI-ügynökök, RAG. A forráskód a tiéd.',
 };
 ---
 
@@ -21,7 +21,7 @@ const metadata = {
   <Hero
     image={{ src: '~/assets/images/ai-hibrid-fogaskerekek.jpg', alt: 'Egymásba kapcsolódó fogaskerekek közelről' }}
     title="AI hibrid megoldások"
-    subtitle="Egyedi, a céged folyamataira szabott mesterséges intelligencia, amelynél te döntöd el, hol fut a modell, és merre utazhat az adat."
+    subtitle="A céged folyamataira szabott AI, szuverén adatkezeléssel (data sovereignty): te döntöd el, hol fut a modell, és merre utazhat az adat."
   />
 
   <Content
@@ -42,6 +42,10 @@ const metadata = {
         Pusztán előfizetésekből ugyanis jellemzően apró segédeszközök és ötletes, de elszigetelt részmegoldások
         születnek. Ha azt szeretnéd, hogy a rutinmunka valóban lekerüljön a csapatod válláról, akkor{' '}
         <strong>saját elemekből felépített rendszerre</strong> van szükség.
+      </p>
+      <p class="mt-4">
+        Ahol nincs közös megoldás, ott a kollégák gyakran saját fiókból, a cég tudta nélkül kezdik használni a
+        mesterséges intelligenciát. Ezt nevezik <strong>árnyék-AI-nak (shadow AI)</strong>.
       </p>
       <p class="mt-4">
         Erre többféle technikai út is létezik, és ezek ára, biztonsága és mozgástere jelentősen eltér egymástól. Abban
@@ -71,7 +75,7 @@ const metadata = {
       <p>
         <strong>A harness az a keretrendszer</strong>, amely a nyelvi modellt a céged folyamataihoz, adataihoz és
         jogosultságaihoz köti. Ez mondja meg, mi történik először, mi következik utána, és mikor kell egy embernek is
-        rábólintania.
+        rábólintania. Ez utóbbi az <strong>emberi felügyelet (human-in-the-loop)</strong>.
       </p>
       <p class="mt-4">
         A mai csevegős harnessek is kínálnak segédeszközöket, időzített feladatokat és reggel felébredő
@@ -101,7 +105,7 @@ const metadata = {
       {
         title: 'Céges tudástár (RAG)',
         description:
-          'A kérdéseidre a saját irataitokból és adataitokból kapsz választ. Ide tartozik a számlák, szerződések és űrlapok gépi feldolgozása is. A felhasználók csak a saját jogosultságaik mentén férnek hozzá ezekhez az adatokhoz. Az adatszivárgást és az illetéktelen hozzáférést természetesen rendszerszinten kezeljük.',
+          'A kérdéseidre a saját irataitokból és adataitokból kapsz választ. Ide tartozik az intelligens dokumentumfeldolgozás is: a számlák, szerződések és űrlapok gépi kiolvasása. A felhasználók csak a saját jogosultságaik mentén férnek hozzá ezekhez az adatokhoz. Az adatszivárgást és az illetéktelen hozzáférést természetesen rendszerszinten kezeljük.',
         icon: 'tabler:books',
       },
       {
@@ -119,7 +123,7 @@ const metadata = {
       {
         title: 'Éjszakai automatizmusok',
         description:
-          'Reggelre e-mailben vagy mobilon várnak a teendők és a riportok. Éjjel a levelek gazdára találnak, lefut a szerződés- és megfelelőség-ellenőrzés, gond esetén pedig jelzés érkezik. Az AI soha nem alszik: ezt kihasználva éjszaka rendszerezzük a céges információkat, hogy a következő munkanap tiszta lappal induljon.',
+          'Reggelre e-mailben vagy mobilon várnak a teendők és a riportok. Éjjel AI-ügynökök (AI agents) juttatják tulajdonosukhoz a leveleket, lefut a szerződés- és megfelelőség-ellenőrzés, gond esetén jelzés érkezik. Az AI soha nem alszik: ezt kihasználva éjszaka rendszerezzük a céges információkat, hogy a következő munkanap tiszta lappal induljon.',
         icon: 'tabler:moon-stars',
       },
     ]}
@@ -165,7 +169,7 @@ const metadata = {
       </p>
       <p class="mt-4">
         Ha a saját harness össze van kötve velük, mindez egy helyről érhető el, a műveleteket pedig elsősorban{' '}
-        <strong>az AI kezeli és felügyeli</strong>. Elég elmondanod vagy leírnod, mit szeretnél.
+        <strong>AI-ügynökök kezelik és felügyelik</strong>. Elég elmondanod vagy leírnod, mit szeretnél.
       </p>
       <p class="mt-4">
         Bár manapság divat a vibe coding,{' '}
@@ -201,7 +205,7 @@ const metadata = {
       {
         title: 'Privát',
         description:
-          'A saját harness a nálatok álló gépen futtatja az AI-modellt is. A dokumentumok így nem hagyják el a céges hálózatot. Cserébe a hardverberuházás nem kis egyszeri költséget jelent.',
+          'Helyben futó AI (on-premise): a saját harness a nálatok álló gépen futtatja a modellt is. A dokumentumok így nem hagyják el a céges hálózatot. Cserébe a hardverberuházás nem kis egyszeri költséget jelent.',
         icon: 'tabler:server-2',
       },
       {
@@ -224,7 +228,7 @@ const metadata = {
       {
         title: 'Kizárólag uniós szolgáltatás',
         description:
-          'Hibrid megoldást csak az Európai Unión belül maradó adatkezeléssel építek, jellemzően francia, német vagy finn adatközpontokra.',
+          'Hibrid megoldást csak az Európai Unión belül maradó adatkezeléssel építek, jellemzően francia, német vagy finn adatközpontokra. A szuverén adatkezelés itt annyit jelent, hogy a feldolgozás az uniós jog keretei között történik.',
       },
       {
         title: 'Szerződésben rögzített keretek',
@@ -237,7 +241,7 @@ const metadata = {
       <p>
         Ha nagyobb teljesítményű modellre van szükség, nem feltétlenül kell hardvert vásárolni. Olyan szolgáltatóktól,
         mint az OVHcloud, a Scaleway és az IONOS, vagy mint az európai piacvezető Mistral,{' '}
-        <strong>havidíjért, óradíjért vagy a felhasználás arányában</strong> vehetünk igénybe nyílt vagy félig nyílt
+        <strong>havidíjért, óradíjért vagy a felhasználás arányában</strong> vehetünk igénybe nyílt súlyú (open-weight)
         modelleket. A Hetznertől pedig GPU-s gépet bérelhetünk, amelyen magunk futtatjuk a modellt.
       </p>
       <p class="mt-4">
@@ -261,7 +265,7 @@ const metadata = {
       ...PORTRAIT,
     }}
   >
-    <Fragment slot="title">Privát: saját gép az iroda sarkában</Fragment>
+    <Fragment slot="title">Privát: helyben futó AI az iroda sarkában</Fragment>
     <Fragment slot="content">
       <p>
         Dokumentumfeldolgozásra sokszor már egy <strong>24 GB memóriás Mac mini</strong> is elegendő. Ez csendben
@@ -344,7 +348,8 @@ const metadata = {
       },
       {
         title: 'Megmaradó mozgástér',
-        description: 'Ha jobb modell jelenik meg, a harness marad, én pedig csak a mögötte lévő elemet cserélem le.',
+        description:
+          'Nincs szolgáltatói bezártság (vendor lock-in): ha jobb modell jelenik meg, a harness marad, én pedig csak a mögötte lévő elemet cserélem le.',
       },
     ]}
   >
